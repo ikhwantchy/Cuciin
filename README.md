@@ -296,4 +296,4 @@ This project is open-sourced software licensed under the MIT license.
 
 ## 🆘 Support
 
-For support, email: support@laundrypro.com or create an issue in the repository.
+For support, email: admin@cuciin.my.id or create an issue in the repository.

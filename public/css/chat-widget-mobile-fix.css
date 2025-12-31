@@ -1,0 +1,14 @@
+/* ========================================
+   CHAT WIDGET MOBILE FIX
+   Force chat widget above bottom navigation
+   ======================================== */
+@media (max-width: 768px) {
+
+    .chat-widget-button,
+    .chat-button,
+    .chat-widget,
+    #chatWidget {
+        bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+        z-index: 999 !important;
+    }
+}

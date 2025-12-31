@@ -1,0 +1,460 @@
+/**
+ * Responsive CSS - Mobile-First Design
+ * Makes all pages mobile-friendly
+ */
+
+/* ==================== GLOBAL RESPONSIVE ==================== */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+}
+
+/* ==================== TABLET (768px - 1024px) ==================== */
+@media (max-width: 1024px) {
+
+    /* Tables */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Cards Grid */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ==================== MOBILE (< 768px) ==================== */
+@media (max-width: 768px) {
+
+    /* Typography */
+    h1 {
+        font-size: 24px !important;
+    }
+
+    h2 {
+        font-size: 20px !important;
+    }
+
+    h3 {
+        font-size: 18px !important;
+    }
+
+    /* Cards */
+    .card {
+        margin-bottom: 16px;
+    }
+
+    .card-body {
+        padding: 16px !important;
+    }
+
+    /* Cards Grid - Single Column */
+    .card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* Stats Grid - Single Column */
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 10px 16px !important;
+        font-size: 14px !important;
+    }
+
+    .btn-group {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .btn-group .btn {
+        width: 100% !important;
+    }
+
+    /* Forms */
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-row {
+        flex-direction: column !important;
+    }
+
+    .form-row .form-group {
+        width: 100% !important;
+    }
+
+    /* Tables - Card View */
+    .table-mobile-card {
+        display: block !important;
+    }
+
+    .table-mobile-card thead {
+        display: none;
+    }
+
+    .table-mobile-card tbody {
+        display: block;
+    }
+
+    .table-mobile-card tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
+        background: white;
+    }
+
+    .table-mobile-card td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0 !important;
+        border: none !important;
+    }
+
+    .table-mobile-card td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    /* Modals */
+    .modal-dialog {
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .modal-content {
+        border-radius: 0 !important;
+        min-height: 100vh;
+    }
+
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .pagination .page-link {
+        padding: 6px 10px !important;
+        font-size: 13px !important;
+    }
+
+    /* Spacing */
+    .mb-4 {
+        margin-bottom: 16px !important;
+    }
+
+    .mt-4 {
+        margin-top: 16px !important;
+    }
+
+    .p-4 {
+        padding: 16px !important;
+    }
+}
+
+/* ==================== CUSTOMER DASHBOARD ==================== */
+@media (max-width: 768px) {
+    .customer-container {
+        display: block !important;
+    }
+
+    .customer-sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: 1000;
+        transition: left 0.3s;
+    }
+
+    .customer-sidebar.mobile-open {
+        left: 0;
+    }
+
+    .customer-main-wrapper {
+        width: 100%;
+        margin-left: 0 !important;
+    }
+
+    .customer-content {
+        padding: 16px !important;
+    }
+
+    /* Order Cards */
+    .order-card {
+        padding: 16px !important;
+    }
+
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+    }
+
+    /* Timeline */
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 30px !important;
+    }
+}
+
+/* ==================== ADMIN DASHBOARD ==================== */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: 1000;
+        transition: left 0.3s;
+    }
+
+    .admin-sidebar.mobile-open {
+        left: 0;
+    }
+
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 16px !important;
+    }
+
+    /* Dashboard Stats */
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-card {
+        padding: 16px !important;
+    }
+
+    /* Charts */
+    .chart-container {
+        height: 250px !important;
+    }
+}
+
+/* ==================== AUTH PAGES ==================== */
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column !important;
+    }
+
+    .auth-left,
+    .auth-right {
+        width: 100% !important;
+        min-height: auto !important;
+    }
+
+    .auth-left {
+        display: none;
+        /* Hide slider on mobile */
+    }
+
+    .auth-form {
+        padding: 24px !important;
+    }
+
+    .auth-logo {
+        font-size: 24px !important;
+    }
+}
+
+/* ==================== ORDER PAGES ==================== */
+@media (max-width: 768px) {
+
+    /* Order List */
+    .order-filters {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .order-filter-group {
+        width: 100% !important;
+    }
+
+    /* Order Detail */
+    .order-detail-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .order-summary {
+        position: static !important;
+        margin-top: 20px;
+    }
+
+    /* Payment Section */
+    .payment-methods {
+        grid-template-columns: 1fr !important;
+    }
+
+    .payment-method-card {
+        padding: 16px !important;
+    }
+}
+
+/* ==================== UTILITIES ==================== */
+@media (max-width: 768px) {
+
+    /* Hide on Mobile */
+    .d-none-mobile {
+        display: none !important;
+    }
+
+    /* Show on Mobile Only */
+    .d-block-mobile {
+        display: block !important;
+    }
+
+    /* Flex Column on Mobile */
+    .flex-column-mobile {
+        flex-direction: column !important;
+    }
+
+    /* Full Width on Mobile */
+    .w-100-mobile {
+        width: 100% !important;
+    }
+
+    /* Text Align */
+    .text-center-mobile {
+        text-align: center !important;
+    }
+
+    /* Padding */
+    .p-0-mobile {
+        padding: 0 !important;
+    }
+
+    .px-3-mobile {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* Margin */
+    .m-0-mobile {
+        margin: 0 !important;
+    }
+
+    .mb-3-mobile {
+        margin-bottom: 16px !important;
+    }
+}
+
+/* ==================== SMALL MOBILE (< 480px) ==================== */
+@media (max-width: 480px) {
+
+    /* Typography */
+    h1 {
+        font-size: 20px !important;
+    }
+
+    h2 {
+        font-size: 18px !important;
+    }
+
+    h3 {
+        font-size: 16px !important;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+
+    /* Cards */
+    .card-body {
+        padding: 12px !important;
+    }
+
+    /* Forms */
+    .form-control {
+        font-size: 14px !important;
+    }
+
+    /* Tables */
+    .table {
+        font-size: 13px !important;
+    }
+
+    /* Badges */
+    .badge {
+        font-size: 11px !important;
+        padding: 3px 6px !important;
+    }
+}
+
+/* ==================== LANDSCAPE MOBILE ==================== */
+@media (max-width: 768px) and (orientation: landscape) {
+
+    .customer-sidebar,
+    .admin-sidebar {
+        width: 240px;
+    }
+
+    .modal-content {
+        min-height: auto;
+    }
+}
+
+/* ==================== PRINT ==================== */
+@media print {
+
+    .customer-sidebar,
+    .admin-sidebar,
+    .sidebar-overlay,
+    .chat-button,
+    .chat-popup,
+    .btn,
+    .pagination {
+        display: none !important;
+    }
+
+    .customer-main-wrapper,
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== DARK MODE (Optional) ==================== */
+@media (prefers-color-scheme: dark) {
+    /* Add dark mode styles if needed */
+}

@@ -1,0 +1,513 @@
+@extends('layouts.customer')
+
+@section('page-title', 'Detail Pesanan')
+
+@section('content')
+    @php
+        $statusColors = [
+            'menunggu_penjemputan' => 'warning',
+            'sedang_dijemput' => 'info',
+            'sedang_ditimbang' => 'info',
+            'menunggu_pembayaran' => 'warning',
+            'dalam_proses' => 'primary',
+            'siap_diantar' => 'info',
+            'dalam_pengantaran' => 'info',
+            'selesai' => 'success',
+            'batal' => 'danger',
+        ];
+        
+        $statusLabels = [
+            'menunggu_penjemputan' => 'Menunggu Penjemputan',
+            'sedang_dijemput' => 'Sedang Dijemput',
+            'sedang_ditimbang' => 'Sedang Ditimbang',
+            'menunggu_pembayaran' => 'Menunggu Pembayaran',
+            'dalam_proses' => 'Dalam Proses',
+            'siap_diantar' => 'Siap Diantar',
+            'dalam_pengantaran' => 'Dalam Pengantaran',
+            'selesai' => 'Selesai',
+            'batal' => 'Dibatalkan',
+        ];
+
+        $paymentColors = [
+            'belum_dihitung' => 'secondary',
+            'belum_dibayar' => 'warning',
+            'menunggu_verifikasi' => 'info',
+            'lunas' => 'success',
+            'ditolak' => 'danger',
+        ];
+        
+        $paymentLabels = [
+            'belum_dihitung' => 'Belum Dihitung',
+            'belum_dibayar' => 'Belum Dibayar',
+            'menunggu_verifikasi' => 'Menunggu Verifikasi',
+            'lunas' => 'Lunas',
+            'ditolak' => 'Ditolak',
+        ];
+    @endphp
+
+    <div style="margin-bottom: 1.5rem;">
+        <a href="{{ route('customer.orders.index') }}" style="color: #64748b; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Pesanan Saya
+        </a>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1 class="page-title">Pesanan #{{ $order->order_number }}</h1>
+                <p class="page-subtitle">{{ $order->created_at->format('d F Y, H:i') }}</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                @if($order->status != 'menunggu_penjemputan' && $order->status != 'sedang_dijemput' && $order->status != 'sedang_ditimbang')
+                    <a href="{{ route('customer.orders.invoice', $order) }}" class="btn-secondary" target="_blank">
+                        <i class="fa-solid fa-print"></i> Cetak Invoice
+                    </a>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    {{-- Timeline --}}
+    <div class="customer-card mb-4">
+        <div class="timeline">
+            @foreach(['menunggu_penjemputan', 'sedang_ditimbang', 'menunggu_pembayaran', 'dalam_proses', 'selesai'] as $step)
+                @php
+                    $isActive = false;
+                    $isCompleted = false;
+                    
+                    // Simple logic for timeline active/completed state
+                    // This is a simplified view, real logic might be more complex based on status order
+                    $statusOrder = [
+                        'menunggu_penjemputan' => 1,
+                        'sedang_dijemput' => 1,
+                        'sedang_ditimbang' => 2,
+                        'menunggu_pembayaran' => 3,
+                        'dalam_proses' => 4,
+                        'siap_diantar' => 4,
+                        'dalam_pengantaran' => 4,
+                        'selesai' => 5
+                    ];
+                    
+                    $currentStep = $statusOrder[$order->status] ?? 0;
+                    $stepIndex = $statusOrder[$step] ?? 0;
+                    
+                    if ($currentStep == $stepIndex) $isActive = true;
+                    if ($currentStep > $stepIndex) $isCompleted = true;
+                @endphp
+                <div class="timeline-item {{ $isActive ? 'active' : '' }} {{ $isCompleted ? 'completed' : '' }}">
+                    <div class="timeline-icon">
+                        @if($isCompleted)
+                            <i class="fa-solid fa-check"></i>
+                        @else
+                            <div class="timeline-dot"></div>
+                        @endif
+                    </div>
+                    <div class="timeline-label">{{ $statusLabels[$step] ?? ucfirst(str_replace('_', ' ', $step)) }}</div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        {{-- Order Info --}}
+        <div class="customer-card">
+            <h3 class="customer-card-title">Informasi Pesanan</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Status Pesanan</span>
+                    <span class="badge badge-{{ $statusColors[$order->status] ?? 'secondary' }}">
+                        {{ $statusLabels[$order->status] ?? ucfirst(str_replace('_', ' ', $order->status)) }}
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Status Pembayaran</span>
+                    <span class="badge badge-{{ $paymentColors[$order->payment_status] ?? 'secondary' }}">
+                        {{ $paymentLabels[$order->payment_status] ?? ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Metode Pembayaran</span>
+                    <span style="font-weight: 500; color: #334155;">
+                        @if($order->paymentMethod)
+                            {{ $order->paymentMethod->name }}
+                        @else
+                            -
+                        @endif
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Tanggal Masuk</span>
+                    <span style="font-weight: 500; color: #334155;">{{ $order->pickup_date ? \Carbon\Carbon::parse($order->pickup_date)->format('d M Y') : '-' }}</span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Order Items & Payment --}}
+        <div class="customer-card">
+            <h3 class="customer-card-title">Rincian & Pembayaran</h3>
+            
+            @if($order->payment_status == 'belum_dihitung')
+                <div style="text-align: center; padding: 2rem 1rem; background: #f8fafc; border-radius: 0.5rem; border: 1px dashed #cbd5e1;">
+                    <i class="fa-solid fa-scale-balanced" style="font-size: 2rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+                    <p style="color: #64748b; margin-bottom: 0;">Total harga akan muncul setelah pakaian ditimbang di outlet.</p>
+                </div>
+            @else
+                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th>Layanan</th>
+                                <th>Berat/Qty</th>
+                                <th>Harga</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($order->items as $item)
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 500; color: #334155;">{{ $item->item_name }}</div>
+                                    </td>
+                                    <td>{{ $item->quantity }} {{ $item->service && $item->service->type == 'kg' ? 'Kg' : 'Pcs' }}</td>
+                                    <td>Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}</td>
+                                    <td style="font-weight: 600;">Rp {{ number_format($item->total_price, 0, ',', '.') }}</td>
+                                </tr>
+                            @endforeach
+                            @if($order->additional_charge > 0)
+                                <tr>
+                                    <td colspan="3">Biaya Tambahan</td>
+                                    <td style="font-weight: 600;">Rp {{ number_format($order->additional_charge, 0, ',', '.') }}</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="text-align: right; font-weight: 600; color: #64748b; padding-top: 1rem;">Total Tagihan</td>
+                                <td style="font-weight: 700; color: #3b82f6; font-size: 1.125rem; padding-top: 1rem;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                {{-- Payment Action --}}
+                @if($order->status == 'menunggu_pembayaran' && $order->payment_status == 'belum_dibayar')
+                    <div style="background: #fff7ed; border: 1px solid #ffedd5; padding: 1.5rem; border-radius: 0.5rem;">
+                        <h4 style="color: #9a3412; font-size: 1rem; margin-bottom: 1rem; font-weight: 600;">Selesaikan Pembayaran</h4>
+                        
+                        @if($order->paymentMethod && $order->paymentMethod->type == 'transfer')
+                            <div style="margin-bottom: 1.5rem;">
+                                <p style="margin-bottom: 0.5rem; color: #4b5563;">Silakan transfer ke rekening berikut:</p>
+                                <div style="background: white; padding: 1rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; display: flex; align-items: center; gap: 1rem;">
+                                    @if($order->paymentMethod->logo_path)
+                                        <img src="{{ $order->paymentMethod->logo_url }}" alt="{{ $order->paymentMethod->provider }}" style="height: 30px; object-fit: contain;">
+                                    @else
+                                        <i class="fa-solid fa-building-columns" style="font-size: 1.5rem; color: #64748b;"></i>
+                                    @endif
+                                    <div>
+                                        <div style="font-weight: 700; color: #1f2937; font-size: 1.1rem;">{{ $order->paymentMethod->account_number }}</div>
+                                        <div style="font-size: 0.875rem; color: #6b7280;">a.n {{ $order->paymentMethod->account_name }}</div>
+                                    </div>
+                                </div>
+                                @if($order->paymentMethod->instructions)
+                                    <div style="margin-top: 1rem; font-size: 0.875rem; color: #6b7280;">
+                                        <strong>Instruksi:</strong><br>
+                                        {{ $order->paymentMethod->instructions }}
+                                    </div>
+                                @endif
+                            </div>
+
+                            <form action="{{ route('customer.orders.upload-proof', $order) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="payment_proof" class="form-label">Upload Bukti Transfer</label>
+                                    <input type="file" name="payment_proof" id="payment_proof" class="form-control" accept="image/*" required>
+                                </div>
+                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                                    <i class="fa-solid fa-upload"></i> Upload Bukti Pembayaran
+                                </button>
+                            </form>
+                        @else
+                            <div style="text-align: center; padding: 1rem;">
+                                <i class="fa-solid fa-money-bill-wave" style="font-size: 2rem; color: #16a34a; margin-bottom: 0.5rem;"></i>
+            <h3 class="customer-card-title">Catatan Pesanan</h3>
+            <p style="color: #64748b; line-height: 1.6;">{{ $order->notes }}</p>
+        </div>
+    @endif
+
+    <style>
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 1rem 0 2rem;
+            padding: 0 1rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .timeline-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 20%;
+        }
+        .timeline-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            background: #cbd5e1;
+            border-radius: 50%;
+        }
+        .timeline-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .timeline-item.active .timeline-icon {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .timeline-item.active .timeline-dot {
+            background: #3b82f6;
+        }
+        .timeline-item.active .timeline-label {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+                    <div class="timeline-label">{{ $statusLabels[$step] ?? ucfirst(str_replace('_', ' ', $step)) }}</div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        {{-- Order Info --}}
+        <div class="customer-card">
+            <h3 class="customer-card-title">Informasi Pesanan</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Status Pesanan</span>
+                    <span class="badge badge-{{ $statusColors[$order->status] ?? 'secondary' }}">
+                        {{ $statusLabels[$order->status] ?? ucfirst(str_replace('_', ' ', $order->status)) }}
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Status Pembayaran</span>
+                    <span class="badge badge-{{ $paymentColors[$order->payment_status] ?? 'secondary' }}">
+                        {{ $paymentLabels[$order->payment_status] ?? ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Metode Pembayaran</span>
+                    <span style="font-weight: 500; color: #334155;">
+                        @if($order->paymentMethod)
+                            {{ $order->paymentMethod->name }}
+                        @else
+                            -
+                        @endif
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
+                    <span style="color: #64748b;">Tanggal Masuk</span>
+                    <span style="font-weight: 500; color: #334155;">{{ $order->pickup_date ? \Carbon\Carbon::parse($order->pickup_date)->format('d M Y') : '-' }}</span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Order Items & Payment --}}
+        <div class="customer-card">
+            <h3 class="customer-card-title">Rincian & Pembayaran</h3>
+            
+            @if($order->payment_status == 'belum_dihitung')
+                <div style="text-align: center; padding: 2rem 1rem; background: #f8fafc; border-radius: 0.5rem; border: 1px dashed #cbd5e1;">
+                    <i class="fa-solid fa-scale-balanced" style="font-size: 2rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+                    <p style="color: #64748b; margin-bottom: 0;">Total harga akan muncul setelah pakaian ditimbang di outlet.</p>
+                </div>
+            @else
+                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th>Layanan</th>
+                                <th>Berat/Qty</th>
+                                <th>Harga</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($order->items as $item)
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 500; color: #334155;">{{ $item->item_name }}</div>
+                                    </td>
+                                    <td>{{ $item->quantity }} {{ $item->service && $item->service->type == 'kg' ? 'Kg' : 'Pcs' }}</td>
+                                    <td>Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}</td>
+                                    <td style="font-weight: 600;">Rp {{ number_format($item->total_price, 0, ',', '.') }}</td>
+                                </tr>
+                            @endforeach
+                            @if($order->additional_charge > 0)
+                                <tr>
+                                    <td colspan="3">Biaya Tambahan</td>
+                                    <td style="font-weight: 600;">Rp {{ number_format($order->additional_charge, 0, ',', '.') }}</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="text-align: right; font-weight: 600; color: #64748b; padding-top: 1rem;">Total Tagihan</td>
+                                <td style="font-weight: 700; color: #3b82f6; font-size: 1.125rem; padding-top: 1rem;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                {{-- Payment Action --}}
+                @if($order->status == 'menunggu_pembayaran' && $order->payment_status == 'belum_dibayar')
+                    <div style="background: #fff7ed; border: 1px solid #ffedd5; padding: 1.5rem; border-radius: 0.5rem;">
+                        <h4 style="color: #9a3412; font-size: 1rem; margin-bottom: 1rem; font-weight: 600;">Selesaikan Pembayaran</h4>
+                        
+                        @if($order->paymentMethod && $order->paymentMethod->type == 'transfer')
+                            <div style="margin-bottom: 1.5rem;">
+                                <p style="margin-bottom: 0.5rem; color: #4b5563;">Silakan transfer ke rekening berikut:</p>
+                                <div style="background: white; padding: 1rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; display: flex; align-items: center; gap: 1rem;">
+                                    @if($order->paymentMethod->logo_path)
+                                        <img src="{{ $order->paymentMethod->logo_url }}" alt="{{ $order->paymentMethod->provider }}" style="height: 30px; object-fit: contain;">
+                                    @else
+                                        <i class="fa-solid fa-building-columns" style="font-size: 1.5rem; color: #64748b;"></i>
+                                    @endif
+                                    <div>
+                                        <div style="font-weight: 700; color: #1f2937; font-size: 1.1rem;">{{ $order->paymentMethod->account_number }}</div>
+                                        <div style="font-size: 0.875rem; color: #6b7280;">a.n {{ $order->paymentMethod->account_name }}</div>
+                                    </div>
+                                </div>
+                                @if($order->paymentMethod->instructions)
+                                    <div style="margin-top: 1rem; font-size: 0.875rem; color: #6b7280;">
+                                        <strong>Instruksi:</strong><br>
+                                        {{ $order->paymentMethod->instructions }}
+                                    </div>
+                                @endif
+                            </div>
+
+                            <form action="{{ route('customer.orders.upload-proof', $order) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="payment_proof" class="form-label">Upload Bukti Transfer</label>
+                                    <input type="file" name="payment_proof" id="payment_proof" class="form-control" accept="image/*" required>
+                                </div>
+                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                                    <i class="fa-solid fa-upload"></i> Upload Bukti Pembayaran
+                                </button>
+                            </form>
+                        @else
+                            <div style="text-align: center; padding: 1rem;">
+                                <i class="fa-solid fa-money-bill-wave" style="font-size: 2rem; color: #16a34a; margin-bottom: 0.5rem;"></i>
+            <h3 class="customer-card-title">Catatan Pesanan</h3>
+            <p style="color: #64748b; line-height: 1.6;">{{ $order->notes }}</p>
+        </div>
+    @endif
+
+    <style>
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 1rem 0 2rem;
+            padding: 0 1rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .timeline-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 20%;
+        }
+        .timeline-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            background: #cbd5e1;
+            border-radius: 50%;
+        }
+        .timeline-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .timeline-item.active .timeline-icon {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .timeline-item.active .timeline-dot {
+            background: #3b82f6;
+        }
+        .timeline-item.active .timeline-label {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .timeline-item.completed .timeline-icon {
+            border-color: #10b981;
+            background: #10b981;
+            color: white;
+        }
+        .timeline-item.completed .timeline-label {
+            color: #10b981;
+        }
+
+        .bank-option:has(input:checked) {
+            border-color: #3b82f6 !important;
+            background-color: #eff6ff !important;
+        }
+    </style>
+
+    <script>
+        function toggleVaForm() {
+            const vaForm = document.getElementById('vaForm');
+            vaForm.style.display = vaForm.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+@endsection

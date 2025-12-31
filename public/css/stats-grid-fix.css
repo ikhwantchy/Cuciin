@@ -1,0 +1,74 @@
+/* ========================================
+   STATS GRID 4x1 FIT IN SCREEN
+   Make 4 stats cards fit in one row
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .stats-grid,
+    .dashboard-stats {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 0.5rem !important;
+    }
+
+    .stat-card {
+        padding: 0.75rem 0.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.5rem !important;
+    }
+
+    .stat-icon {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1rem !important;
+        margin: 0 auto !important;
+    }
+
+    .stat-info {
+        width: 100% !important;
+    }
+
+    .stat-info h3 {
+        font-size: 0.625rem !important;
+        margin: 0 !important;
+        color: #6b7280 !important;
+        line-height: 1.2 !important;
+    }
+
+    .stat-info p {
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        color: #1f2937 !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .stats-grid,
+    .dashboard-stats {
+        gap: 0.375rem !important;
+    }
+
+    .stat-card {
+        padding: 0.625rem 0.375rem !important;
+    }
+
+    .stat-icon {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.875rem !important;
+    }
+
+    .stat-info h3 {
+        font-size: 0.5625rem !important;
+    }
+
+    .stat-info p {
+        font-size: 1.125rem !important;
+    }
+}

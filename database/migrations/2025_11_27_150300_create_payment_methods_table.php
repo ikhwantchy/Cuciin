@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('payment_methods', function (Blueprint $table) {
+            $table->id();
+            $table->string('name'); // e.g., "Transfer BCA", "QRIS BCA"
+            $table->enum('type', ['transfer', 'qris', 'va', 'ewallet', 'cash']); // Payment type
+            $table->string('provider')->nullable(); // e.g., "BCA", "Mandiri", "GoPay"
+            $table->string('account_number')->nullable(); // Nomor rekening/VA
+            $table->string('account_name')->nullable(); // Atas nama
+            $table->string('logo_path')->nullable(); // Path to logo image
+            $table->text('instructions')->nullable(); // Instruksi pembayaran
+            $table->boolean('is_active')->default(true);
+            $table->integer('sort_order')->default(0);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('payment_methods');
+    }
+};

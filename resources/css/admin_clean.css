@@ -1,0 +1,70 @@
+﻿/* ========================================
+   Admin Panel Design System
+   Modern Soft Dashboard Styling
+   ======================================== */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ========================================
+   CSS Custom Properties (Design Tokens)
+   ======================================== */
+:root {
+    /* Color Palette - Blue Theme */
+    --admin-primary: #3b82f6;
+    --admin-primary-dark: #2563eb;
+    --admin-primary-light: #60a5fa;
+    --admin-accent-green: #10b981;
+    --admin-accent-green-dark: #059669;
+
+    /* Neutral Colors */
+    --admin-bg-outer: #F5F5F8;
+    --admin-bg-white: #FFFFFF;
+    --admin-text-dark: #111827;
+    --admin-text-body: #1F2937;
+    --admin-text-muted: #6B7280;
+    --admin-text-light: #9CA3AF;
+
+    /* Status Colors */
+    --admin-success: #22C55E;
+    --admin-warning: #F59E0B;
+    --admin-danger: #EF4444;
+    --admin-info: #3B82F6;
+
+    /* Border Radius */
+    --admin-radius-sm: 8px;
+    --admin-space-lg: 1.5rem;
+    --admin-space-xl: 2rem;
+    --admin-space-2xl: 3rem;
+
+    /* Typography */
+    --admin-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --admin-font-size-xs: 0.75rem;
+    --admin-font-size-sm: 0.875rem;
+    --admin-font-size-base: 1rem;
+    --admin-font-size-lg: 1.125rem;
+    --admin-font-size-xl: 1.25rem;
+    --admin-font-size-2xl: 1.5rem;
+    --admin-font-size-3xl: 1.875rem;
+    font-weight: 700;
+    color: var(--admin-text-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--admin-space-sm);
+}
+
+.topbar-title-icon {
+    color: var(--admin-primary);
+}
+
+.topbar-center {
+    flex: 1;
+    max-width: 500px;
+}
+
+.topbar-search {
+    position: relative;
+}
+
+.topbar-search-input {

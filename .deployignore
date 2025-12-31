@@ -1,0 +1,132 @@
+# ============================================
+# DEPLOYMENT IGNORE LIST
+# ============================================
+# File ini berisi daftar file/folder yang TIDAK PERLU di-upload ke VPS
+# Gunakan sebagai referensi saat upload via FTP/SFTP/SCP
+
+# ============================================
+# FOLDER YANG TIDAK PERLU DI-UPLOAD
+# ============================================
+node_modules/          # Install ulang di server dengan: npm install
+vendor/                # Install ulang di server dengan: composer install --no-dev
+.agent/                # Development workflow files
+.idea/                 # PhpStorm IDE settings
+.vscode/               # VS Code settings
+.fleet/                # Fleet IDE settings
+.nova/                 # Nova IDE settings
+.zed/                  # Zed IDE settings
+docs/                  # Dokumentasi (optional, bisa di-upload kalau mau)
+tests/                 # Unit tests (optional untuk production)
+storage/pail/          # Development logs
+.phpunit.cache/        # PHPUnit cache
+
+# ============================================
+# FILE YANG TIDAK PERLU DI-UPLOAD
+# ============================================
+
+# Development & Debug Scripts
+check-last-payments.php
+check-midtrans-config.php
+debug-midtrans.php
+debug_price.php
+quick-pay.php
+reset_admin_password.php
+simulate-payment.php
+update-payment-type.php
+update_customer_codes.php
+run-chat-migration.bat
+
+# Archives
+laundry-system.tar.gz
+vendor.zip
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Temporary Files
+admin_temp.css
+*.bak
+*.tmp
+*.swp
+
+# Environment Files (JANGAN UPLOAD .env local!)
+.env                   # Buat .env baru di server
+.env.backup
+.env.production
+
+# IDE & Editor Files
+.editorconfig
+.gitattributes
+.gitignore
+.phpactor.json
+.phpunit.result.cache
+phpunit.xml
+auth.json
+
+# Certificate (sudah ada di server biasanya)
+cacert.pem
+
+# Database (gunakan database server)
+database/database.sqlite
+*.sqlite
+*.db
+
+# Build artifacts (build ulang di server)
+public/build/
+public/hot
+
+# Logs
+*.log
+storage/*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# ============================================
+# FOLDER YANG WAJIB DI-UPLOAD
+# ============================================
+✅ app/
+✅ bootstrap/
+✅ config/
+✅ database/migrations/
+✅ database/seeders/
+✅ database/factories/
+✅ public/ (kecuali build/ dan hot)
+✅ resources/
+✅ routes/
+✅ storage/ (buat folder kosong, set permission 775)
+
+# ============================================
+# FILE YANG WAJIB DI-UPLOAD
+# ============================================
+✅ artisan
+✅ composer.json
+✅ composer.lock
+✅ package.json
+✅ package-lock.json
+✅ vite.config.js
+✅ README.md (optional)
+✅ deploy.sh (optional - deployment script)
+
+# ============================================
+# YANG HARUS DILAKUKAN DI SERVER
+# ============================================
+# 1. Upload semua file yang ✅ di atas
+# 2. Buat file .env baru (copy dari .env.example)
+# 3. Set permission:
+#    chmod -R 775 storage bootstrap/cache
+#    chown -R www-data:www-data storage bootstrap/cache
+# 4. Install dependencies:
+#    composer install --no-dev --optimize-autoloader
+#    npm install
+#    npm run build
+# 5. Generate key & migrate:
+#    php artisan key:generate
+#    php artisan migrate --force
+#    php artisan storage:link
+# 6. Clear cache:
+#    php artisan config:cache
+#    php artisan route:cache
+#    php artisan view:cache

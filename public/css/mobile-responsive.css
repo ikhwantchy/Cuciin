@@ -1,0 +1,811 @@
+/**
+ * Mobile Responsive CSS - Comprehensive
+ * Covers ALL pages: Customer, Admin, Employee, Public
+ * Mobile-First Approach for Perfect Mobile Experience
+ */
+
+/* ==================== BASE MOBILE FIXES ==================== */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== TABLET (768px - 1024px) ==================== */
+@media (max-width: 1024px) {
+
+    /* Container */
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    /* Grid Layouts */
+    .stats-grid,
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Tables */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        font-size: 0.875rem;
+    }
+}
+
+/* ==================== MOBILE (< 768px) ==================== */
+@media (max-width: 768px) {
+
+    /* ===== TYPOGRAPHY ===== */
+    h1,
+    .page-title,
+    .customer-topbar-title,
+    .admin-topbar-title {
+        font-size: 1.25rem !important;
+        line-height: 1.4 !important;
+    }
+
+    h2,
+    .customer-card-title {
+        font-size: 1.125rem !important;
+        line-height: 1.4 !important;
+    }
+
+    h3 {
+        font-size: 1rem !important;
+    }
+
+    h4 {
+        font-size: 0.925rem !important;
+    }
+
+    p,
+    .page-subtitle {
+        font-size: 0.875rem !important;
+    }
+
+    /* ===== LAYOUT CONTAINERS ===== */
+    .customer-container,
+    .admin-container {
+        display: block !important;
+    }
+
+    /* ===== SIDEBARS ===== */
+    .customer-sidebar,
+    .admin-sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: 9999;
+        transition: left 0.3s ease;
+        padding: 12px;
+    }
+
+    .customer-sidebar.mobile-open,
+    .admin-sidebar.mobile-open {
+        left: 0;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9998;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .customer-main-wrapper,
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .customer-content,
+    .admin-content {
+        padding: 1rem !important;
+    }
+
+    /* ===== TOPBAR ===== */
+    .customer-topbar,
+    .admin-topbar {
+        padding: 1rem !important;
+        gap: 0.75rem !important;
+    }
+
+    .mobile-sidebar-toggle {
+        display: flex !important;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        background: #f3f4f6;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #111827;
+        font-size: 1.125rem;
+    }
+
+    .user-name {
+        display: none !important;
+    }
+
+    .customer-user-avatar,
+    .admin-user-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* ===== CARDS ===== */
+    .customer-card,
+    .admin-card,
+    .card {
+        padding: 1rem !important;
+        margin-bottom: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    .card-header {
+        padding: 0.75rem 1rem !important;
+    }
+
+    /* ===== STATS GRID ===== */
+    .stats-grid,
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+
+    .stat-card {
+        padding: 1rem !important;
+    }
+
+    .stat-icon {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 1rem !important;
+    }
+
+    .stat-info h3 {
+        font-size: 0.75rem !important;
+    }
+
+    .stat-info p {
+        font-size: 1.25rem !important;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .btn-success {
+        padding: 0.625rem 1rem !important;
+        font-size: 0.875rem !important;
+    }
+
+    .btn-group {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+
+    .btn-group .btn {
+        width: 100% !important;
+    }
+
+    /* Action buttons in cards */
+    .card-actions,
+    .order-actions {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+
+    .card-actions .btn,
+    .order-actions .btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* ===== TABLES ===== */
+    .customer-table,
+    .admin-table,
+    .table {
+        font-size: 0.8125rem !important;
+    }
+
+    /* Convert tables to cards on mobile */
+    .table-mobile-cards {
+        display: block !important;
+    }
+
+    .table-mobile-cards thead {
+        display: none !important;
+    }
+
+    .table-mobile-cards tbody {
+        display: block !important;
+    }
+
+    .table-mobile-cards tr {
+        display: block !important;
+        margin-bottom: 1rem !important;
+        border: 1px solid #e5e7eb !important;
+        border-radius: 12px !important;
+        padding: 1rem !important;
+        background: white !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    .table-mobile-cards td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0.5rem 0 !important;
+        border: none !important;
+        border-bottom: 1px solid #f3f4f6 !important;
+    }
+
+    .table-mobile-cards td:last-child {
+        border-bottom: none !important;
+    }
+
+    .table-mobile-cards td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6b7280;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* Table scroll fallback */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -1rem;
+        padding: 0 1rem;
+    }
+
+    /* ===== FORMS ===== */
+    .form-group {
+        margin-bottom: 1rem !important;
+    }
+
+    .form-label {
+        font-size: 0.875rem !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .form-control,
+    .form-select,
+    input,
+    textarea,
+    select {
+        font-size: 0.875rem !important;
+        padding: 0.625rem !important;
+    }
+
+    .form-row {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    .form-row .form-group {
+        width: 100% !important;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-dialog {
+        margin: 0 !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+    }
+
+    .modal-content {
+        border-radius: 0 !important;
+        min-height: 100vh !important;
+        border: none !important;
+    }
+
+    .modal-header {
+        padding: 1rem !important;
+    }
+
+    .modal-body {
+        padding: 1rem !important;
+    }
+
+    .modal-footer {
+        padding: 1rem !important;
+        flex-direction: column-reverse !important;
+        gap: 0.5rem !important;
+    }
+
+    .modal-footer .btn {
+        width: 100% !important;
+    }
+
+    /* ===== BADGES ===== */
+    .badge {
+        font-size: 0.6875rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    /* ===== PAGINATION ===== */
+    .pagination {
+        flex-wrap: wrap !important;
+        gap: 0.25rem !important;
+        justify-content: center !important;
+    }
+
+    .pagination .page-link {
+        padding: 0.375rem 0.625rem !important;
+        font-size: 0.8125rem !important;
+    }
+
+    .pagination .page-item:not(.active):not(.disabled) {
+        display: none;
+    }
+
+    .pagination .page-item.active,
+    .pagination .page-item:first-child,
+    .pagination .page-item:last-child {
+        display: block;
+    }
+
+    /* ===== FILTERS & SEARCH ===== */
+    .filter-section,
+    .search-section {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+
+    .filter-group,
+    .search-group {
+        width: 100% !important;
+    }
+
+    /* ===== ORDER PAGES ===== */
+    .order-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.75rem !important;
+    }
+
+    .order-detail-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .order-summary {
+        position: static !important;
+        margin-top: 1rem !important;
+    }
+
+    .order-timeline {
+        padding-left: 1rem !important;
+    }
+
+    .timeline-item {
+        padding-left: 1.5rem !important;
+    }
+
+    /* ===== PAYMENT METHODS ===== */
+    .payment-methods {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+
+    .payment-method-card {
+        padding: 1rem !important;
+    }
+
+    /* ===== INVOICE ===== */
+    .invoice-container {
+        padding: 1rem !important;
+    }
+
+    .invoice-header {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    /* ===== DASHBOARD CHARTS ===== */
+    .chart-container {
+        height: 250px !important;
+    }
+
+    canvas {
+        max-height: 250px !important;
+    }
+
+    /* ===== CONTENT MANAGEMENT ===== */
+    .content-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .content-tabs {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+
+    .content-tab {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* ===== CHAT WIDGET ===== */
+    .chat-popup {
+        width: 100% !important;
+        height: 100vh !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .chat-button {
+        bottom: 20px !important;
+        right: 20px !important;
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    /* ===== ADMIN LIVE CHAT ===== */
+    .live-chat-container {
+        flex-direction: column !important;
+    }
+
+    .chat-sidebar {
+        width: 100% !important;
+        max-height: 40vh !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+    .chat-main {
+        width: 100% !important;
+    }
+
+    /* ===== LANDING PAGE ===== */
+    .hero-section {
+        padding: 3rem 1rem !important;
+    }
+
+    .hero-title {
+        font-size: 1.75rem !important;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem !important;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .banner-slider {
+        height: 250px !important;
+    }
+
+    /* ===== AUTH PAGES ===== */
+    .auth-container {
+        flex-direction: column !important;
+    }
+
+    .auth-left {
+        display: none !important;
+    }
+
+    .auth-right {
+        width: 100% !important;
+        min-height: 100vh !important;
+    }
+
+    .auth-form {
+        padding: 1.5rem !important;
+        max-width: 100% !important;
+    }
+
+    .auth-logo {
+        font-size: 1.25rem !important;
+    }
+
+    /* ===== UTILITIES ===== */
+    .d-none-mobile {
+        display: none !important;
+    }
+
+    .d-block-mobile {
+        display: block !important;
+    }
+
+    .d-flex-mobile {
+        display: flex !important;
+    }
+
+    .flex-column-mobile {
+        flex-direction: column !important;
+    }
+
+    .w-100-mobile {
+        width: 100% !important;
+    }
+
+    .text-center-mobile {
+        text-align: center !important;
+    }
+
+    .gap-1-mobile {
+        gap: 0.5rem !important;
+    }
+
+    .gap-2-mobile {
+        gap: 1rem !important;
+    }
+
+    .p-0-mobile {
+        padding: 0 !important;
+    }
+
+    .p-1-mobile {
+        padding: 0.5rem !important;
+    }
+
+    .p-2-mobile {
+        padding: 1rem !important;
+    }
+
+    .m-0-mobile {
+        margin: 0 !important;
+    }
+
+    .mb-1-mobile {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .mb-2-mobile {
+        margin-bottom: 1rem !important;
+    }
+}
+
+/* ==================== SMALL MOBILE (< 480px) ==================== */
+@media (max-width: 480px) {
+
+    /* Typography */
+    h1,
+    .page-title {
+        font-size: 1.125rem !important;
+    }
+
+    h2 {
+        font-size: 1rem !important;
+    }
+
+    h3 {
+        font-size: 0.925rem !important;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.8125rem !important;
+    }
+
+    /* Cards */
+    .customer-card,
+    .admin-card,
+    .card {
+        padding: 0.75rem !important;
+    }
+
+    /* Stats */
+    .stat-icon {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .stat-info p {
+        font-size: 1.125rem !important;
+    }
+
+    /* Forms */
+    .form-control {
+        font-size: 0.8125rem !important;
+    }
+
+    /* Tables */
+    .table-mobile-cards td {
+        font-size: 0.75rem !important;
+    }
+
+    .table-mobile-cards td:before {
+        font-size: 0.6875rem !important;
+    }
+
+    /* Content */
+    .customer-content,
+    .admin-content {
+        padding: 0.75rem !important;
+    }
+
+    /* Topbar */
+    .customer-topbar,
+    .admin-topbar {
+        padding: 0.75rem !important;
+    }
+
+    /* Sidebar */
+    .customer-sidebar,
+    .admin-sidebar {
+        width: 260px;
+    }
+
+    /* Chat */
+    .chat-button {
+        width: 52px !important;
+        height: 52px !important;
+    }
+}
+
+/* ==================== LANDSCAPE MOBILE ==================== */
+@media (max-width: 768px) and (orientation: landscape) {
+
+    .customer-sidebar,
+    .admin-sidebar {
+        width: 240px;
+    }
+
+    .modal-content {
+        min-height: auto !important;
+    }
+
+    .chat-popup {
+        height: 100vh !important;
+    }
+}
+
+/* ==================== TOUCH IMPROVEMENTS ==================== */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Larger touch targets */
+    .btn,
+    button,
+    a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Better spacing for touch */
+    .btn-group .btn {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Prevent text selection on buttons */
+    .btn,
+    button {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+
+    .customer-sidebar,
+    .admin-sidebar,
+    .sidebar-overlay,
+    .mobile-sidebar-toggle,
+    .chat-button,
+    .chat-popup,
+    .btn,
+    .pagination,
+    .customer-topbar,
+    .admin-topbar {
+        display: none !important;
+    }
+
+    .customer-main-wrapper,
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .customer-content,
+    .admin-content {
+        padding: 0 !important;
+    }
+
+    .card,
+    .customer-card,
+    .admin-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+    }
+
+    body {
+        background: white !important;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==================== HIGH CONTRAST MODE ==================== */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor !important;
+    }
+
+    .card,
+    .customer-card,
+    .admin-card {
+        border: 2px solid #000 !important;
+    }
+}
+
+/* ==================== SAFE AREA (iPhone X+) ==================== */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+    }
+
+    .customer-topbar,
+    .admin-topbar {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .chat-button {
+        bottom: max(20px, env(safe-area-inset-bottom));
+        right: max(20px, env(safe-area-inset-right));
+    }
+}

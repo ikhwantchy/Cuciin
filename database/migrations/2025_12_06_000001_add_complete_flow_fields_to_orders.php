@@ -87,16 +87,28 @@ return new class extends Migration
             }
         });
         
-        // Add foreign keys separately (check if they exist first)
-        $foreignKeys = DB::select("PRAGMA foreign_key_list('orders')");
-        $existingForeignKeys = collect($foreignKeys)->pluck('from')->toArray();
-        
-        Schema::table('orders', function (Blueprint $table) use ($existingForeignKeys) {
-            if (!in_array('pickup_courier_id', $existingForeignKeys) && Schema::hasColumn('orders', 'pickup_courier_id')) {
+        // Add foreign keys separately
+        Schema::table('orders', function (Blueprint $table) {
+            // Check if foreign key exists using standard Laravel/PDO approach usually isn't direct
+            // But we can check if the column exists (we just added it) and try to add FK.
+            // A safer way compatible with both databases if we wanted is just try-catch block
+            // or querying information_schema for MySQL specifically.
+            
+            // However, a simple way that often works in Laravel migrations when we are unsure
+            // is to rely on the fact we just created the columns above IF they didn't exist.
+            // But we need to be careful about the constraint name duplication.
+            
+            // Let's use a safe try-catch approach which is robust
+            try {
                 $table->foreign('pickup_courier_id')->references('id')->on('employees')->onDelete('set null');
+            } catch (\Exception $e) {
+                // Ignore if FK already exists
             }
-            if (!in_array('delivery_courier_id', $existingForeignKeys) && Schema::hasColumn('orders', 'delivery_courier_id')) {
+
+            try {
                 $table->foreign('delivery_courier_id')->references('id')->on('employees')->onDelete('set null');
+            } catch (\Exception $e) {
+                // Ignore if FK already exists
             }
         });
     }

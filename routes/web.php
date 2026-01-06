@@ -19,7 +19,7 @@ Route::post('/register', [RegisterController::class, 'register']);
 // Public Customer Routes
 Route::get('/', function () {
     $banners = \App\Models\Banner::active()->orderBy('sort_order')->get();
-    $services = \App\Models\Service::where('is_active', true)->get();
+    $services = \App\Models\Service::where('status', 'active')->get();
     return view('welcome', compact('banners', 'services'));
 })->name('home');
 

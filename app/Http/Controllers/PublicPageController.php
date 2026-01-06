@@ -9,7 +9,7 @@ class PublicPageController extends Controller
 {
     public function services()
     {
-        $services = Service::where('is_active', true)->orderBy('name')->get();
+        $services = Service::where('status', 'active')->orderBy('name')->get();
         return view('public.services', compact('services'));
     }
 

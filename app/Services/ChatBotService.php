@@ -90,7 +90,7 @@ class ChatBotService
     private function getServicePrices(): string
     {
         try {
-            $services = Service::where('is_active', true)->orderBy('name')->get();
+            $services = Service::where('status', 'active')->orderBy('name')->get();
 
             if ($services->isEmpty()) {
                 // Fallback jika tidak ada data di database

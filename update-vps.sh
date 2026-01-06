@@ -35,9 +35,16 @@ php artisan view:cache
 # 5. Restart Queue (optional but recommended if you use queues)
 # php artisan queue:restart
 
-# 6. Reload PHP-FPM (to clear opcode cache)
+# 6. Reload PHP-FPM (Automatic Version Detection)
 echo "🔄 Reloading PHP-FPM..."
-sudo systemctl reload php8.3-fpm
+PHP_VERSION=$(php -r "echo PHP_MAJOR_VERSION.'.'.PHP_MINOR_VERSION;")
+if systemctl list-units --full -all | grep -q "php$PHP_VERSION-fpm.service"; then
+    sudo systemctl reload "php$PHP_VERSION-fpm"
+    echo "✅ PHP $PHP_VERSION-fpm reloaded"
+else
+    echo "⚠️  PHP FPM service not found. Skipping reload."
+    echo "   (You might want to check your PHP installation: php -v)"
+fi
 
 echo ""
 echo "============================================"

@@ -8,7 +8,7 @@
     {{-- Header Section (inside card) --}}
     <div style="padding: 24px 24px 20px 24px; border-bottom: 1px solid #f1f5f9;">
         <div class="d-flex align-items-center gap-3">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem;">
                 <i class="fa-solid fa-comments"></i>
             </div>
             <div>
@@ -21,7 +21,7 @@
     {{-- Tab Pills (inside card) --}}
     <div style="padding: 0 24px; background: white;">
         <div class="d-flex gap-2" style="padding-top: 16px;">
-            <button class="tab-pill active" data-tab="chat" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: #005ceb; color: white; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
+            <button class="tab-pill active" data-tab="chat" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: #047857; color: white; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-comments"></i>
                 Live Chat
                 <span class="badge" style="background: rgba(255, 255, 255, 0.25); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; min-width: 20px; text-align: center;" id="chat-badge">0</span>
@@ -40,7 +40,7 @@
         <div class="tab-content-panel active" id="chat-content">
             <div style="padding: 20px 24px 24px 24px; border-top: 1px solid #f1f5f9;">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <i class="fa-solid fa-comments" style="color: #005ceb; font-size: 1.1rem;"></i>
+                    <i class="fa-solid fa-comments" style="color: #047857; font-size: 1.1rem;"></i>
                     <h5 style="margin: 0; font-weight: 600; font-size: 1rem; color: #1e293b;">Live Chat</h5>
                 </div>
                 <p style="margin: 0 0 20px 0; font-size: 0.875rem; color: #64748b;">Kelola percakapan dengan customer secara real-time</p>
@@ -53,7 +53,7 @@
         <div class="tab-content-panel" id="notifications-content" style="display: none;">
             <div style="padding: 20px 24px 24px 24px; border-top: 1px solid #f1f5f9;">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <i class="fa-solid fa-bell" style="color: #005ceb; font-size: 1.1rem;"></i>
+                    <i class="fa-solid fa-bell" style="color: #047857; font-size: 1.1rem;"></i>
                     <h5 style="margin: 0; font-weight: 600; font-size: 1rem; color: #1e293b;">Push Notifications</h5>
                 </div>
                 <p style="margin: 0 0 20px 0; font-size: 0.875rem; color: #64748b;">Kirim notifikasi ke pengguna aplikasi</p>
@@ -67,9 +67,9 @@
 @push('styles')
 <style>
     .tab-pill.active {
-        background: #005ceb !important;
+        background: #047857 !important;
         color: white !important;
-        box-shadow: 0 2px 8px rgba(0, 92, 235, 0.3) !important;
+        box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3) !important;
         border-color: transparent !important;
     }
     
@@ -79,9 +79,9 @@
     }
     
     .tab-pill:not(.active):hover {
-        background: #e0f2fe !important;
-        border-color: #005ceb !important;
-        color: #005ceb !important;
+        background: #d1fae5 !important;
+        border-color: #047857 !important;
+        color: #047857 !important;
     }
     
     .tab-content-panel {
@@ -122,7 +122,7 @@
             });
             
             this.classList.add('active');
-            this.style.background = '#005ceb';
+            this.style.background = '#047857';
             this.style.color = 'white';
             const activeBadge = this.querySelector('.badge');
             if (activeBadge) {

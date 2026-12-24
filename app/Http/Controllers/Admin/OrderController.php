@@ -28,11 +28,7 @@ class OrderController extends Controller
         $counts = [
             'semua' => Order::count(),
             'penjemputan' => Order::where('status', 'diterima')->count(),
-            'diproses' => Order::whereIn('status', [
-                'dalam_pengerjaan',
-                'siap_diambil_diantar',
-                'dalam_pengantaran'
-            ])->count(),
+            'diproses' => Order::whereIn('status', Order::PROCESSING_STATUSES)->count(),
             'selesai' => Order::where('status', 'selesai')->count(),
             'batal' => Order::where('status', 'batal')->count(),
         ];
@@ -53,11 +49,7 @@ class OrderController extends Controller
                 $query->where('status', 'diterima');
             })
             ->when($tab == 'diproses', function($query) {
-                $query->whereIn('status', [
-                    'dalam_pengerjaan',
-                    'siap_diambil_diantar',
-                    'dalam_pengantaran'
-                ]);
+                $query->whereIn('status', Order::PROCESSING_STATUSES);
             })
             ->when($tab == 'selesai', function($query) {
                 $query->where('status', 'selesai');
@@ -76,7 +68,7 @@ class OrderController extends Controller
     {
         $customers = Customer::orderBy('name')->get();
         $employees = Employee::orderBy('name')->get();
-        $services = Service::where('status', 'active')->orderBy('name')->get();
+        $services = Service::orderable()->get();
         $paymentMethods = PaymentMethod::active()->ordered()->get();
         
         return view('admin.orders.create', compact('customers', 'employees', 'services', 'paymentMethods'));
@@ -93,6 +85,7 @@ class OrderController extends Controller
             'items' => 'required|array|min:1',
             'items.*.service_id' => 'required|exists:services,id',
             'items.*.price' => 'required|numeric|min:0',
+            'items.*.material' => ['nullable', Rule::in(config('dosbros.materials'))],
             'items.*.quantity' => 'required|numeric|min:0.1',
             'pickup_date' => 'required|date',
             'estimated_completion' => 'nullable|date',
@@ -213,6 +206,7 @@ class OrderController extends Controller
                         'order_id' => $order->id,
                         'service_id' => $itemData['service_id'],
                         'item_name' => $service->name,
+                        'material' => $itemData['material'] ?? null,
                         'quantity' => $service->type == 'piece' ? $quantity : 1,
                         'weight' => $service->type == 'kg' ? $quantity : 0,
                         'price_per_unit' => $price,
@@ -468,7 +462,7 @@ class OrderController extends Controller
     public function generateQris(Order $order, MidtransService $midtrans, OrderPaymentService $payments)
     {
         if ($order->payment_status === 'lunas' || $order->status === 'batal' || $payments->outstanding($order) <= 0) {
-            return response()->json(['success' => false, 'message' => 'Order ini tidak punya tagihan. Simpan berat dan harganya dulu.'], 422);
+            return response()->json(['success' => false, 'message' => 'Order ini tidak punya tagihan. Konfirmasi harganya dulu.'], 422);
         }
 
         try {

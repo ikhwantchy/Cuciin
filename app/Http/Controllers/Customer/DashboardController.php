@@ -21,7 +21,7 @@ class DashboardController extends Controller
 
         $totalOrders = $customer->orders()->count();
         $pendingOrders = $customer->orders()->where('status', 'diterima')->count();
-        $processingOrders = $customer->orders()->whereIn('status', ['dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'])->count();
+        $processingOrders = $customer->orders()->whereIn('status', \App\Models\Order::PROCESSING_STATUSES)->count();
         $completedOrders = $customer->orders()->where('status', 'selesai')->count();
 
         $recentOrders = $customer->orders()

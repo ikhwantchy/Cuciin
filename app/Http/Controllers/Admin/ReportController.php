@@ -83,7 +83,7 @@ class ReportController extends Controller
         // Order status breakdown (NEW 5-status system)
         $statusBreakdown = [
             'diterima' => (clone $ordersQuery)->where('status', 'diterima')->count(),
-            'dalam_pengerjaan' => (clone $ordersQuery)->where('status', 'dalam_pengerjaan')->count(),
+            'dalam_pengerjaan' => (clone $ordersQuery)->whereIn('status', ['dijemput', 'dicek', 'dalam_pengerjaan'])->count(),
             'siap_diambil_diantar' => (clone $ordersQuery)->where('status', 'siap_diambil_diantar')->count(),
             'dalam_pengantaran' => (clone $ordersQuery)->where('status', 'dalam_pengantaran')->count(),
             'selesai' => (clone $ordersQuery)->where('status', 'selesai')->count(),
@@ -181,7 +181,7 @@ class ReportController extends Controller
         $orders = $ordersQuery->orderBy('order_date', 'desc')->get();
 
         // Generate CSV
-        $filename = 'laporan-laundrypro-' . now()->format('Ymd-His') . '.csv';
+        $filename = 'laporan-dosbros-' . now()->format('Ymd-His') . '.csv';
 
         $callback = function() use ($orders) {
             $file = fopen('php://output', 'w');

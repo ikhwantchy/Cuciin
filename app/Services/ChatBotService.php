@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Conversation;
 use App\Models\Order;
 use App\Models\Service;
+use App\Models\SiteSetting;
 
 /**
  * ChatBot Service - Rule-based bot untuk menjawab pertanyaan user
@@ -25,50 +26,32 @@ class ChatBotService
      */
     public function respond(User $user, Conversation $conversation, string $message): ?string
     {
-        $message = strtolower(trim($message));
-
-        // 1. Check untuk pertanyaan harga/layanan
-        if ($this->containsKeywords($message, ['harga', 'biaya', 'tarif', 'price'])) {
-            return $this->getServicePrices();
-        }
-
-        // 2. Check untuk status order
-        if ($this->containsKeywords($message, ['status', 'pesanan', 'order', 'laundry'])) {
+        if ($this->containsKeywords(strtolower($message), ['status', 'pesanan saya', 'order saya', 'sampai mana'])) {
             return $this->getOrderStatus($user);
         }
 
-        // 3. Check untuk jam operasional
-        if ($this->containsKeywords($message, ['jam', 'buka', 'tutup', 'operasional'])) {
-            return "Kami buka setiap hari:\n🕐 Senin - Jumat: 08:00 - 20:00\n🕐 Sabtu - Minggu: 09:00 - 18:00";
-        }
+        return $this->publicReply($message);
+    }
 
-        // 4. Check untuk lokasi/alamat
-        if ($this->containsKeywords($message, ['alamat', 'lokasi', 'dimana', 'tempat'])) {
-            return "📍 Alamat kami:\nJl. Contoh No. 123, Jakarta\n\nAnda juga bisa menggunakan layanan pickup & delivery kami!";
-        }
+    /**
+     * Answers that need no account. Null means an admin has to reply.
+     */
+    public function publicReply(string $message): ?string
+    {
+        $message = strtolower(trim($message));
+        $site = SiteSetting::values();
 
-        // 5. Check untuk cara order
-        if ($this->containsKeywords($message, ['cara', 'pesan', 'order', 'bagaimana'])) {
-            return "Cara pesan mudah:\n1️⃣ Klik 'Buat Pesanan Baru'\n2️⃣ Pilih layanan yang diinginkan\n3️⃣ Tentukan jadwal pickup\n4️⃣ Tunggu kurir menjemput\n5️⃣ Bayar setelah ditimbang";
-        }
-
-        // 6. Check untuk pembayaran
-        if ($this->containsKeywords($message, ['bayar', 'payment', 'transfer', 'qris'])) {
-            return "Metode pembayaran kami:\n💳 QRIS (semua e-wallet)\n🏦 Virtual Account (BCA, BNI, BRI, Mandiri, Permata)\n💰 Cash on Delivery (COD)\n📱 Invoice/Snap Midtrans";
-        }
-
-        // 7. Greeting responses
-        if ($this->containsKeywords($message, ['halo', 'hai', 'hello', 'hi', 'pagi', 'siang', 'malam'])) {
-            return "Halo! 👋 Saya Min-Ci, Virtual Assistant Cuciin.\n\nAda yang bisa saya bantu?\n\nAnda bisa tanya tentang:\n• Harga layanan\n• Status pesanan\n• Jam operasional\n• Cara pemesanan";
-        }
-
-        // 8. Thank you responses
-        if ($this->containsKeywords($message, ['terima kasih', 'thanks', 'makasih', 'thank you'])) {
-            return "Sama-sama! 😊 Senang bisa membantu. Ada yang lain?";
-        }
-
-        // Jika tidak ada yang cocok, return null (butuh admin)
-        return null;
+        return match (true) {
+            $this->containsKeywords($message, ['harga', 'biaya', 'tarif', 'price']) => $this->getServicePrices(),
+            $this->containsKeywords($message, ['status', 'lacak', 'sampai mana']) => "Cek status pesanan di menu Lacak Pesanan dengan kode ORD-xxxxxxxx.",
+            $this->containsKeywords($message, ['jam buka', 'jam operasional', 'jam berapa', 'buka', 'tutup']) => "Jam buka kami:\n{$site['hours']}",
+            $this->containsKeywords($message, ['alamat', 'lokasi', 'dimana', 'di mana', 'jemput']) => "Alamat outlet:\n{$site['address']}\n\n{$site['pickup_area']}.",
+            $this->containsKeywords($message, ['bayar', 'payment', 'transfer', 'qris']) => "Metode pembayaran:\n- QRIS\n- Virtual Account (BCA, BNI, BRI, Mandiri, Permata)\n- Tunai ke kurir atau di outlet",
+            $this->containsKeywords($message, ['cara', 'pesan', 'order', 'bagaimana']) => "Cara pesan:\n1. Buka menu Pesan, pilih layanan dan jumlahnya\n2. Pilih dijemput atau antar sendiri\n3. Isi alamat dan jadwal, lalu lihat totalnya\n4. Masuk atau daftar, lalu pilih cara bayar",
+            $this->containsKeywords($message, ['halo', 'hai', 'hello', 'pagi', 'siang', 'malam']) => "Halo! Saya Asisten Virtual Dosbros.\n\nAnda bisa tanya tentang harga layanan, jam buka, alamat outlet, cara pesan, atau pembayaran.",
+            $this->containsKeywords($message, ['terima kasih', 'thanks', 'makasih', 'thank you']) => 'Sama-sama! Ada lagi yang bisa dibantu?',
+            default => null,
+        };
     }
 
     /**
@@ -89,36 +72,17 @@ class ChatBotService
      */
     private function getServicePrices(): string
     {
-        try {
-            $services = Service::where('status', 'active')->orderBy('name')->get();
+        $lines = Service::orderable()->get()->map(fn (Service $service) => sprintf(
+            '- %s: %sRp %s/%s',
+            $service->name,
+            $service->price_from ? 'mulai ' : '',
+            number_format($service->price, 0, ',', '.'),
+            $service->unit
+        ));
 
-            if ($services->isEmpty()) {
-                // Fallback jika tidak ada data di database
-                return "💰 Daftar Harga Layanan:\n\n" .
-                       "• Cuci Aja: Rp 5.000/kg\n" .
-                       "• Cuci + Setrika: Rp 7.000/kg\n" .
-                       "• Setrika Aja: Rp 4.000/kg\n" .
-                       "• Cuci Sepatu: Rp 25.000/pasang\n" .
-                       "• Cuci Karpet: Rp 15.000/m²\n\n" .
-                       "📝 Harga final akan dihitung setelah penimbangan.\n\n" .
-                       "💡 Untuk info lebih detail, silakan hubungi admin kami.";
-            }
-
-            $response = "💰 Daftar Harga Layanan:\n\n";
-
-            foreach ($services as $service) {
-                $price = number_format($service->price, 0, ',', '.');
-                $unit = $service->type === 'kg' ? '/kg' : '/pcs';
-                $response .= "• {$service->name}: Rp {$price}{$unit}\n";
-            }
-
-            $response .= "\n📝 Harga final akan dihitung setelah penimbangan.";
-
-            return $response;
-        } catch (\Exception $e) {
-            // Jika ada error, return pesan fallback
-            return "Maaf, terjadi kesalahan saat mengambil data harga. Silakan hubungi admin untuk info lebih lanjut.";
-        }
+        return $lines->isEmpty()
+            ? 'Daftar harga sedang diperbarui. Admin kami akan membantu Anda.'
+            : "Daftar harga:\n" . $lines->implode("\n") . "\n\nHarga \"mulai\" dipastikan setelah barang kami cek.";
     }
 
     /**

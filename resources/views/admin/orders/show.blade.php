@@ -15,7 +15,7 @@
                 
                 {{-- 1. Invoice Header Card (Blue Gradient) --}}
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 position-relative">
-                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #047857 0%, #064e3b 100%);">
                         {{-- Decorators --}}
                         <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
                         <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
@@ -24,7 +24,7 @@
                             <div>
                                 <div class="d-flex align-items-center gap-3 mb-4">
                                     <div class="rounded-pill bg-white text-primary d-flex align-items-center justify-content-center shadow-sm" style="width: 48px; height: 48px; font-size: 1.5rem;">
-                                        <i class="fa-solid fa-shirt"></i>
+                                        <i class="fa-solid fa-shoe-prints"></i>
                                     </div>
                                     <div>
                                         <h5 class="mb-0 fw-bold">Detail Pesanan</h5>
@@ -53,14 +53,18 @@
                                         <small class="text-uppercase opacity-75 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Petugas</small>
                                         <p class="mb-0 fw-medium mt-1">{{ $order->employee->name ?? 'Belum ditetapkan' }}</p>
                                     </div>
+                                    <div class="col-auto">
+                                        <small class="text-uppercase opacity-75 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Penyerahan</small>
+                                        <p class="mb-0 fw-medium mt-1">{{ $order->handover_label }}{{ $order->pickup_time ? ', ' . $order->pickup_time : '' }}</p>
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="text-end">
                                 <small class="text-uppercase opacity-75 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Billed To</small>
                                 <h5 class="fw-bold mt-2 mb-1">{{ $order->customer->name ?? 'Tamu' }}</h5>
-                                <p class="mb-0 opacity-75 small">{{ $order->customer->address ?? 'Alamat tidak tersedia' }}</p>
-                                <p class="mb-0 opacity-75 small">+62 {{ $order->customer->phone ?? '-' }}</p>
+                                <p class="mb-0 opacity-75 small">{{ $order->address->full_address ?? $order->customer->address ?? 'Alamat tidak tersedia' }}</p>
+                                <p class="mb-0 opacity-75 small">{{ $order->customer->phone ?? '-' }}</p>
                             </div>
                         </div>
                     </div>
@@ -82,7 +86,7 @@
                                     <tr>
                                         <th style="min-width: 200px;">Nama Item</th>
                                         <th class="text-center" style="width: 150px;">Tarif</th>
-                                        <th class="text-center" style="width: 120px;">Qty/Berat</th>
+                                        <th class="text-center" style="width: 120px;">Jumlah</th>
                                         <th class="text-end" style="width: 120px;">Total</th>
                                         <th style="width: 50px;"></th>
                                     </tr>
@@ -94,12 +98,12 @@
                                             <input type="hidden" name="items[{{ $index }}][id]" value="{{ $item->id }}">
                                             <input type="hidden" name="items[{{ $index }}][service_id]" value="{{ $item->service_id }}">
                                             <div class="d-flex align-items-center gap-3">
-                                                <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #f0f7ff;">
-                                                    <i class="fa-solid fa-jug-detergent"></i>
+                                                <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #ecfdf5;">
+                                                    <i class="fa-solid fa-shoe-prints"></i>
                                                 </div>
                                                 <div>
                                                     <h6 class="mb-0 fw-bold text-dark small">{{ $item->service->name ?? 'Layanan' }}</h6>
-                                                    <small class="text-muted service-type" style="font-size: 0.75rem;">{{ ucfirst($item->service->type ?? 'kg') }} Service</small>
+                                                    <small class="text-muted service-type" style="font-size: 0.75rem;">per {{ $item->service->unit ?? 'pcs' }}{{ $item->material ? ', ' . $item->material : '' }}{{ ($item->service->price_from ?? false) ? ', harga mulai dari' : '' }}</small>
                                                 </div>
                                             </div>
                                         </td>
@@ -109,9 +113,8 @@
                                                 <input 
                                                     type="number" 
                                                     name="items[{{ $index }}][price]" 
-                                                    class="form-control border-start-0 text-center fw-bold bg-light item-price" 
+                                                    class="form-control border-start-0 text-center fw-bold item-price" 
                                                     value="{{ $item->price_per_unit > 0 ? $item->price_per_unit : ($item->service->type == 'piece' ? $item->service->price_per_piece : ($item->service->price_per_kg ?? $item->service->price_per_piece)) ?? 0 }}"
-                                                    readonly
                                                     required
                                                 >
                                             </div>
@@ -128,11 +131,11 @@
                                                 type="number" 
                                                 name="items[{{ $index }}][quantity]" 
                                                 class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
-                                                style="background-color: #eff6ff;"
+                                                style="background-color: #ecfdf5;"
                                                 step="{{ $item->service->type == 'piece' ? '1' : 'any' }}" 
                                                 min="{{ $item->service->type == 'piece' ? '1' : '0.1' }}" 
                                                 value="{{ old('items.'.$index.'.quantity', $displayQty) }}"
-                                                {{ $order->status === 'batal' ? '' : 'required' }}
+                                                {{ $order->status === 'batal' || $order->payment_status === 'belum_dihitung' ? '' : 'required' }}
                                                 placeholder="{{ $item->service->type == 'piece' ? '0' : 'kg' }}"
                                             >
                                         </td>
@@ -186,8 +189,14 @@
                                 
                                 <div class="d-flex justify-content-between align-items-center pt-3 border-top">
                                     <span class="fw-bold text-dark">Total Amount</span>
-                                    <span class="fw-bold text-primary fs-5" id="final-total">Rp {{ number_format($order->final_amount ?? 0, 0, ',', '.') }}</span>
+                                    <span class="fw-bold text-primary fs-5" id="final-total">Rp {{ number_format($order->final_amount ?: $order->estimatedTotal(), 0, ',', '.') }}</span>
                                 </div>
+                                @if($order->payment_status === 'belum_dihitung')
+                                <div class="form-check mt-3 p-3 ps-5 rounded-3 bg-warning-subtle">
+                                    <input class="form-check-input" type="checkbox" name="confirm_price" value="1" id="confirmPrice" @checked(old('confirm_price'))>
+                                    <label class="form-check-label" for="confirmPrice"><strong>Harga ini sudah final</strong><br><small>Centang setelah barang dicek dan tarif disesuaikan. Pelanggan langsung bisa bayar setelah disimpan.</small></label>
+                                </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -224,8 +233,8 @@
                         
                         <div class="d-flex align-items-center justify-content-between mb-4">
                              <div>
-                                <label class="small text-muted fw-bold mb-1">TOTAL TAGIHAN</label>
-                                <h3 class="fw-bold text-dark mb-0" id="sidebar-total">Rp {{ number_format($order->final_amount ?? 0, 0, ',', '.') }}</h3>
+                                <label class="small text-muted fw-bold mb-1">{{ $order->payment_status === 'belum_dihitung' ? 'PERKIRAAN' : 'TOTAL TAGIHAN' }}</label>
+                                <h3 class="fw-bold text-dark mb-0" id="sidebar-total">Rp {{ number_format($order->final_amount ?: $order->estimatedTotal(), 0, ',', '.') }}</h3>
                              </div>
                              <div class="text-end">
                                 <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3">
@@ -364,13 +373,14 @@
                     <label class="form-label fw-bold">Pilih Layanan</label>
                     <select class="form-select" id="newServiceSelect">
                         <option value="">-- Pilih Layanan --</option>
-                        @foreach(\App\Models\Service::where('status', 'active')->get() as $service)
+                        @foreach(\App\Models\Service::orderable()->get() as $service)
                             <option value="{{ $service->id }}" 
                                     data-name="{{ $service->name }}" 
                                     data-type="{{ $service->type }}"
+                                    data-unit="{{ $service->unit }}"
                                     data-price-kg="{{ $service->price_per_kg }}"
                                     data-price-piece="{{ $service->price_per_piece }}">
-                                {{ $service->name }} - {{ ucfirst($service->type) }}
+                                {{ $service->name }}
                             </option>
                         @endforeach
                     </select>
@@ -389,12 +399,12 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
             {{-- Header --}}
-            <div class="modal-header border-0 pb-0" style="background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%);">
+            <div class="modal-header border-0 pb-0" style="background: linear-gradient(135deg, #047857 0%, #064e3b 100%);">
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" id="closeQrisModal"></button>
             </div>
             
             {{-- Body --}}
-            <div class="modal-body text-center px-4 pb-4" style="background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%);">
+            <div class="modal-body text-center px-4 pb-4" style="background: linear-gradient(135deg, #047857 0%, #064e3b 100%);">
                 {{-- Loading State --}}
                 <div id="qrisModalLoading" style="display: none;">
                     <div class="spinner-border text-white mb-3" role="status">
@@ -411,7 +421,7 @@
                     {{-- Success Icon --}}
                     <div class="mb-3">
                         <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white shadow-sm" style="width: 80px; height: 80px;">
-                            <i class="fa-solid fa-qrcode" style="font-size: 2.5rem; color: #005ceb;"></i>
+                            <i class="fa-solid fa-qrcode" style="font-size: 2.5rem; color: #047857;"></i>
                         </div>
                     </div>
 
@@ -440,7 +450,7 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="text-muted">Total</span>
-                                <span class="fw-bold fs-5" style="color: #005ceb;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</span>
+                                <span class="fw-bold fs-5" style="color: #047857;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</span>
                             </div>
                         </div>
                     </div>
@@ -509,12 +519,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     <input type="hidden" name="items[${itemIndex}][service_id]" value="${serviceId}">
                     <input type="hidden" name="items[${itemIndex}][is_new]" value="1">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #f0f7ff;">
-                            <i class="fa-solid fa-jug-detergent"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #ecfdf5;">
+                            <i class="fa-solid fa-shoe-prints"></i>
                         </div>
                         <div>
                             <h6 class="mb-0 fw-bold text-dark small">${serviceName}</h6>
-                            <small class="text-muted service-type" style="font-size: 0.75rem;">${serviceType.charAt(0).toUpperCase() + serviceType.slice(1)} Service</small>
+                            <small class="text-muted service-type" style="font-size: 0.75rem;">per ${selectedOption.dataset.unit}</small>
                         </div>
                     </div>
                 </td>
@@ -524,9 +534,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <input 
                             type="number" 
                             name="items[${itemIndex}][price]" 
-                            class="form-control border-start-0 text-center fw-bold bg-light item-price" 
+                            class="form-control border-start-0 text-center fw-bold item-price" 
                             value="${price}"
-                            readonly
                             required
                         >
                     </div>
@@ -536,10 +545,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         type="number" 
                         name="items[${itemIndex}][quantity]" 
                         class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
-                        style="background-color: #eff6ff;"
+                        style="background-color: #ecfdf5;"
                         step="${serviceType === 'piece' ? '1' : 'any'}" 
                         min="${serviceType === 'piece' ? '1' : '0.1'}" 
-                        value="0"
+                        value="1"
                         required
                         placeholder="0"
                     >
@@ -582,11 +591,11 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.replaceWith(input.cloneNode(true));
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.addEventListener('input', calculateTotal);
         });
     }
@@ -642,10 +651,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('showQrisBtn')?.addEventListener('click', () => generateQRIS());
     let qrisCheckInterval;
 
-    // An order can be cancelled before it was weighed.
-    document.getElementById('orderStatusSelect').addEventListener('change', function() {
-        document.querySelectorAll('.item-quantity').forEach(input => { input.required = this.value !== 'batal'; });
-    });
+    // Quantities are only needed once the price is being set.
+    const confirmPrice = document.getElementById('confirmPrice');
+    function updateRequired() {
+        const required = document.getElementById('orderStatusSelect').value !== 'batal' && (!confirmPrice || confirmPrice.checked);
+        document.querySelectorAll('.item-quantity').forEach(input => { input.required = required; });
+    }
+    document.getElementById('orderStatusSelect').addEventListener('change', updateRequired);
+    confirmPrice?.addEventListener('change', updateRequired);
 
     // Payment Method Handler
     const paymentMethodSelect = document.getElementById('paymentMethodSelect');
@@ -862,7 +875,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <style>
-.bg-alice-blue { background-color: #f0f7ff !important; }
+.bg-alice-blue { background-color: #ecfdf5 !important; }
 textarea { resize: none; }
 </style>
 @endpush

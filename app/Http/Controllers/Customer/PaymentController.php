@@ -65,15 +65,16 @@ class PaymentController extends Controller
     {
         $this->ensurePayable($order);
 
-        $this->payments->choosePending($order, 'cod', ['notes' => 'Bayar di tempat (COD)']);
+        $method = $order->isDropoff() ? 'cash' : 'cod';
+        $this->payments->choosePending($order, $method, ['notes' => $order->isDropoff() ? 'Bayar tunai di outlet' : 'Bayar di tempat (COD)']);
         $order->update([
-            'payment_method' => 'cod',
+            'payment_method' => $method,
             'payment_status' => 'belum_dibayar',
             'midtrans_order_id' => null,
         ]);
 
         return redirect()->route('customer.orders.show', $order)
-            ->with('success', 'Metode pembayaran COD dipilih. Bayar saat pesanan diantar.');
+            ->with('success', $order->isDropoff() ? 'Bayar tunai di outlet dipilih.' : 'Metode pembayaran COD dipilih. Bayar saat pesanan diantar.');
     }
 
     public function resetPaymentMethod(Order $order)
@@ -204,7 +205,7 @@ class PaymentController extends Controller
             $message = match (true) {
                 $order->payment_status === 'lunas' => 'Order sudah dibayar.',
                 $order->status === 'batal' => 'Order sudah dibatalkan.',
-                $order->payment_status === 'belum_dihitung' || $order->final_amount <= 0 => 'Order belum ditimbang. Silakan tunggu admin menimbang pakaian Anda.',
+                $order->payment_status === 'belum_dihitung' || $order->final_amount <= 0 => 'Harga akhir belum keluar. Tunggu admin selesai mengecek pesanan Anda.',
                 default => 'Pembayaran order ini sedang diproses admin.',
             };
 

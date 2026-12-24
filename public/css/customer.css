@@ -19,7 +19,7 @@
 
 /* Header Styles */
 .customer-header {
-    background: linear-gradient(135deg, #005ef7, #0066ff);
+    background: linear-gradient(135deg, #047857, #047857);
     border-bottom: none;
     padding: 0 1.5rem;
     height: 70px;
@@ -29,7 +29,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    box-shadow: 0 4px 12px rgba(10, 36, 114, 0.3);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.3);
 }
 
 .customer-header-left {
@@ -95,7 +95,7 @@ p.page-subtitle {
 
 /* Buttons */
 .btn-primary {
-    background: linear-gradient(135deg, #005ef7, #0066ff);
+    background: linear-gradient(135deg, #047857, #047857);
     color: white;
     padding: 0.625rem 1.25rem;
     border-radius: 0.5rem;
@@ -110,9 +110,9 @@ p.page-subtitle {
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #0052d9, #005ef7);
+    background: linear-gradient(135deg, #047857, #047857);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(10, 36, 114, 0.4);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.4);
 }
 
 .btn-secondary {
@@ -177,8 +177,8 @@ p.page-subtitle {
 }
 
 .badge-processing {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #ecfdf5;
+    color: #064e3b;
 }
 
 .badge-completed {
@@ -214,8 +214,8 @@ p.page-subtitle {
 
 .form-control:focus {
     outline: none;
-    border-color: #0066ff;
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
 }
 
 /* Stats Cards */
@@ -305,7 +305,7 @@ p.page-subtitle {
     width: 36px;
     height: 36px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #005ef7, #0066ff);
+    background: linear-gradient(135deg, #047857, #047857);
     /* Blue theme for customer */
     display: flex;
     align-items: center;
@@ -364,7 +364,7 @@ p.page-subtitle {
 }
 
 .customer-sidebar-link.active .customer-sidebar-link-dot {
-    background: #0066ff;
+    background: #047857;
 }
 
 .customer-sidebar-icon {
@@ -405,9 +405,9 @@ p.page-subtitle {
 }
 
 .customer-sidebar-logout:hover {
-    background: #eef2ff;
+    background: #ecfdf5;
     color: #111827;
-    border-color: #c7d2fe;
+    border-color: #a7f3d0;
 }
 
 /* Main Content Area */
@@ -481,7 +481,7 @@ p.page-subtitle {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #005ef7, #0066ff);
+    background: linear-gradient(135deg, #047857, #047857);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -610,11 +610,11 @@ p.page-subtitle {
 
 /* Promotional Banner Styles (matching design) */
 .promo-banner {
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     border-radius: 20px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 10px 30px rgba(10, 36, 114, 0.2);
+    box-shadow: 0 10px 30px rgba(6, 78, 59, 0.2);
     position: relative;
     overflow: hidden;
     display: flex;
@@ -703,8 +703,8 @@ p.page-subtitle {
 
 .service-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(30, 58, 138, 0.2);
-    border-color: #0066ff;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.2);
+    border-color: #047857;
 }
 
 .service-icon {
@@ -716,14 +716,14 @@ p.page-subtitle {
     align-items: center;
     justify-content: center;
     font-size: 1.75rem;
-    background: linear-gradient(135deg, #005ef7, #0066ff);
+    background: linear-gradient(135deg, #047857, #047857);
     color: white;
-    box-shadow: 0 4px 12px rgba(10, 36, 114, 0.3);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.3);
 }
 
 .service-card.secondary .service-icon {
-    background: linear-gradient(135deg, #005ef7, #0066ff);
-    box-shadow: 0 4px 12px rgba(10, 36, 114, 0.3);
+    background: linear-gradient(135deg, #047857, #047857);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.3);
 }
 
 .service-card.accent .service-icon {

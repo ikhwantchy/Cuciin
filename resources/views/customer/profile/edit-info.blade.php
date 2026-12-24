@@ -77,12 +77,12 @@
         width: 100px;
         height: 100px;
         border-radius: 50%;
-        background: #e3f2fd;
+        background: #d1fae5;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 2.5rem;
-        color: #005ceb;
+        color: #047857;
         border: 3px solid #e0e0e0;
     }
 
@@ -93,7 +93,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: 2px solid white;
         display: flex;
@@ -121,7 +121,7 @@
     }
 
     .btn-upload {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
 
@@ -167,14 +167,14 @@
 
     .form-control:focus {
         outline: none;
-        border-color: #005ceb;
-        box-shadow: 0 0 0 3px rgba(0, 92, 235, 0.1);
+        border-color: #047857;
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
     }
 
     .btn-submit {
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -186,7 +186,7 @@
     }
 
     .btn-submit:hover {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .alert {

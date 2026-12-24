@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice #{{ $order->order_number }} - Cuciin</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Invoice #{{ $order->order_number }} - Dosbros</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -31,7 +32,7 @@
         .invoice-logo {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #3b82f6;
+            color: #10b981;
         }
         .invoice-details {
             text-align: right;
@@ -88,13 +89,13 @@
         .total-value {
             font-weight: 700;
             font-size: 1.25rem;
-            color: #3b82f6;
+            color: #10b981;
         }
         .print-btn {
             display: block;
             width: 100%;
             padding: 1rem;
-            background: #3b82f6;
+            background: #10b981;
             color: white;
             text-align: center;
             text-decoration: none;
@@ -115,8 +116,9 @@
     <div class="invoice-container">
         <div class="invoice-header">
             <div>
-                <div class="invoice-logo">Cuciin</div>
-                <p>Jalan Laundry No. 123<br>Jakarta, Indonesia</p>
+                <div class="invoice-logo">Dosbros</div>
+                @php $site = \App\Models\SiteSetting::values(); @endphp
+                <p>{{ $site['address'] }}<br>WhatsApp {{ $site['whatsapp'] }}</p>
             </div>
             <div class="invoice-details">
                 <h1 style="margin: 0; font-size: 1.5rem; color: #1e293b;">INVOICE</h1>
@@ -130,12 +132,12 @@
                 <h3>Ditagihkan Kepada</h3>
                 <p>{{ $order->customer->name }}</p>
                 <p>{{ $order->customer->phone }}</p>
-                <p>{{ $order->customer->address ?? '-' }}</p>
+                <p>{{ $order->address->full_address ?? $order->customer->address ?? '-' }}</p>
             </div>
             <div class="info-group" style="text-align: right;">
                 <h3>Status Pembayaran</h3>
                 <p style="color: {{ $order->payment_status == 'lunas' ? '#15803d' : '#c2410c' }}; font-weight: 700;">
-                    {{ strtoupper(str_replace('_', ' ', $order->payment_status)) }}
+                    {{ strtoupper($order->payment_status_label) }}
                 </p>
             </div>
         </div>
@@ -152,7 +154,7 @@
             <tbody>
                 @foreach($order->items as $item)
                     <tr>
-                        <td>{{ $item->item_name }}</td>
+                        <td>{{ $item->item_name }}{{ $item->material ? ' (' . $item->material . ')' : '' }}</td>
                         <td>{{ $item->amount_label }}</td>
                         <td>Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}</td>
                         <td style="text-align: right;">Rp {{ number_format($item->total_price, 0, ',', '.') }}</td>

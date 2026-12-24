@@ -133,16 +133,16 @@
         </div>
 
         {{-- Preview Section --}}
-        <div class="mt-5 p-4" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 16px; border: 2px solid #bae6fd;">
+        <div class="mt-5 p-4" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-radius: 16px; border: 2px solid #a7f3d0;">
             <div class="d-flex align-items-center mb-3">
                 <i class="fa-solid fa-eye text-primary me-2" style="font-size: 1.25rem;"></i>
-                <h5 class="mb-0 fw-bold" style="color: #0369a1;">Preview Notifikasi</h5>
+                <h5 class="mb-0 fw-bold" style="color: #0f766e;">Preview Notifikasi</h5>
             </div>
             
             <div class="notification-preview" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
                 <div style="display: flex; gap: 16px; align-items: start;">
                     {{-- Icon --}}
-                    <div style="width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+                    <div style="width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
                         <i class="fa-solid fa-gift" id="preview-icon"></i>
                     </div>
                     
@@ -156,7 +156,7 @@
                         
                         {{-- Type Badge --}}
                         <div class="mt-2">
-                            <span class="badge" id="preview-type-badge" style="background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
+                            <span class="badge" id="preview-type-badge" style="background: #d1fae5; color: #064e3b; padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
                                 🎁 Promo
                             </span>
                         </div>
@@ -170,7 +170,7 @@
             <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-lg" style="border-radius: 12px; padding: 12px 32px;">
                 <i class="fa-solid fa-times"></i> Batal
             </a>
-            <button type="submit" class="btn btn-primary btn-lg" onclick="return confirm('Yakin ingin mengirim notifikasi ini ke semua pengguna?')" style="border-radius: 12px; padding: 12px 32px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+            <button type="submit" class="btn btn-primary btn-lg" onclick="return confirm('Yakin ingin mengirim notifikasi ini ke semua pengguna?')" style="border-radius: 12px; padding: 12px 32px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
                 <i class="fa-solid fa-paper-plane"></i> Kirim Notifikasi
             </button>
         </div>
@@ -210,8 +210,8 @@
     typeSelect.addEventListener('change', function() {
         if (this.value === 'promo') {
             previewTypeBadge.innerHTML = '🎁 Promo';
-            previewTypeBadge.style.background = '#dbeafe';
-            previewTypeBadge.style.color = '#1e40af';
+            previewTypeBadge.style.background = '#d1fae5';
+            previewTypeBadge.style.color = '#064e3b';
         } else {
             previewTypeBadge.innerHTML = '⚙️ System';
             previewTypeBadge.style.background = '#f3f4f6';

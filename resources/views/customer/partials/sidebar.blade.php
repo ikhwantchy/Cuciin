@@ -3,7 +3,7 @@
     <div class="customer-sidebar-inner">
         {{-- Logo Section --}}
         <div class="customer-sidebar-logo">
-            <img src="{{ asset('images/logo-blue.png') }}" alt="Cuciin" style="height: 40px; width: auto; margin-bottom: 1rem;">
+            <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros" style="height: 64px; width: auto; margin-bottom: 1rem;">
         </div>
 
         {{-- Section Label --}}
@@ -26,7 +26,7 @@
             </a>
 
             <a href="{{ route('customer.orders.create') }}" 
-               class="customer-sidebar-link {{ request()->routeIs('customer.orders.create') ? 'active' : '' }}">
+               class="customer-sidebar-link {{ request()->routeIs('order.form') ? 'active' : '' }}">
                 <span class="customer-sidebar-link-dot"></span>
                 <i class="fa-solid fa-plus-circle customer-sidebar-icon"></i>
                 <span class="customer-sidebar-text">Buat Pesanan Baru</span>

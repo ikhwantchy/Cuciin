@@ -82,7 +82,7 @@
                                 <div class="accordion-body">
                                     <p class="mb-2"><strong>Bank BCA</strong></p>
                                     <p class="mb-1">No. Rekening: <strong>1234567890</strong></p>
-                                    <p class="mb-3">Atas Nama: <strong>Cuciin</strong></p>
+                                    <p class="mb-3">Atas Nama: <strong>Dosbros</strong></p>
                                     
                                     <div class="alert alert-warning">
                                         <small>

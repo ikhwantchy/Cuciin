@@ -62,9 +62,9 @@ class CustomerAddress extends Model
     public function getColorAttribute()
     {
         $colors = [
-            'Rumah' => '#005ceb',
-            'Kantor' => '#0047b3',
-            'Kost' => '#0284c7',
+            'Rumah' => '#047857',
+            'Kantor' => '#064e3b',
+            'Kost' => '#0f766e',
             'Apartemen' => '#7c3aed',
             'Lainnya' => '#757575',
         ];

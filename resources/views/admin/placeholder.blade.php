@@ -8,7 +8,7 @@
     <div class="admin-card text-center">
         <div class="admin-card-body" style="padding: var(--admin-space-2xl) var(--admin-space-xl);">
             {{-- Icon --}}
-            <div style="width: 100px; height: 100px; margin: 0 auto var(--admin-space-xl); background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05)); border-radius: var(--admin-radius-full); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 100px; height: 100px; margin: 0 auto var(--admin-space-xl); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-radius: var(--admin-radius-full); display: flex; align-items: center; justify-content: center;">
                 <i class="fas {{ $icon ?? 'fa-wrench' }} fa-3x" style="color: var(--admin-primary);"></i>
             </div>
 
@@ -31,7 +31,7 @@
     </div>
 
     {{-- Info Card --}}
-    <div class="admin-card mt-4" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(59, 130, 246, 0.02)); border: 1px solid rgba(59, 130, 246, 0.1);">
+    <div class="admin-card mt-4" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02)); border: 1px solid rgba(16, 185, 129, 0.1);">
         <div class="admin-card-body">
             <div class="d-flex align-items-start gap-3">
                 <i class="fas fa-info-circle fa-lg" style="color: var(--admin-primary); margin-top: 2px;"></i>

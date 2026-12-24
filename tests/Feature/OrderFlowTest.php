@@ -43,9 +43,9 @@ class OrderFlowTest extends TestCase
     private function placeOrder(): Order
     {
         $address = CustomerAddress::create(['customer_id' => $this->customer->id, 'label' => 'Rumah', 'recipient_name' => 'Budi', 'phone' => '0811', 'address' => 'Jl. A', 'city' => 'Depok']);
-        $this->actingAs($this->buyer)->post('/customer/orders', [
-            'service_id' => $this->service->id, 'address_id' => $address->id,
-            'pickup_date' => now()->toDateString(), 'pickup_time' => '09:00-12:00', 'notes' => '',
+        $this->actingAs($this->buyer)->post('/pesan', [
+            'items' => [['service_id' => $this->service->id, 'quantity' => 1]], 'handover' => 'pickup', 'address_id' => $address->id,
+            'pickup_date' => now()->addDay()->toDateString(), 'pickup_time' => '09:00-12:00', 'notes' => '',
         ])->assertSessionHasNoErrors();
 
         return Order::latest('id')->firstOrFail();
@@ -59,7 +59,7 @@ class OrderFlowTest extends TestCase
             'original_status' => $order->status, 'original_payment_status' => $order->payment_status,
             'items' => $order->items->map(fn ($item) => ['id' => $item->id, 'service_id' => $item->service_id, 'price' => 12000, 'quantity' => $quantity])->all(),
             'notes' => '', 'admin_fee' => 0, 'delivery_fee' => 0, 'discount' => 0,
-            'status' => $order->status, 'payment_status' => $order->payment_status,
+            'status' => $order->status, 'payment_status' => $order->payment_status, 'confirm_price' => 1,
         ];
         if (!$order->isOnline()) {
             $form += ['payment_method' => $order->payment_method];
@@ -89,7 +89,7 @@ class OrderFlowTest extends TestCase
         $order = $this->placeOrder();
         $this->save($order)->assertSessionHasNoErrors();
 
-        $this->assertSame(['dalam_pengerjaan', 'belum_dibayar'], [$order->status, $order->payment_status]);
+        $this->assertSame(['dicek', 'belum_dibayar'], [$order->status, $order->payment_status]);
         $this->assertEquals(36000, $order->final_amount);
         $this->assertNotNull($order->weighed_at);
 
@@ -244,7 +244,7 @@ class OrderFlowTest extends TestCase
 
         $this->postJson('/midtrans/notification', $sign('test-key'))->assertOk();
         $this->postJson('/midtrans/notification', $sign('test-key'))->assertOk();
-        $this->assertSame(['dalam_pengerjaan', 'lunas'], [$order->refresh()->status, $order->payment_status]);
+        $this->assertSame(['dicek', 'lunas'], [$order->refresh()->status, $order->payment_status]);
         $this->assertSame(1, $order->payments()->count());
     }
 
@@ -258,7 +258,7 @@ class OrderFlowTest extends TestCase
         $this->save($paid);
         $this->save($paid, ['payment_status' => 'lunas']);
         $this->actingAs($this->buyer)->post("/customer/orders/{$paid->id}/cancel")->assertSessionHas('error');
-        $this->assertSame('dalam_pengerjaan', $paid->refresh()->status);
+        $this->assertSame('dicek', $paid->refresh()->status);
     }
 
     public function test_public_status_pages_work(): void

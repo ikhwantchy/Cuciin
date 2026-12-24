@@ -86,7 +86,7 @@
     }
 
     .va-number-card {
-        background: #e3f2fd;
+        background: #d1fae5;
         padding: 1.5rem;
         border-radius: 12px;
         margin-bottom: 1.5rem;
@@ -95,7 +95,7 @@
 
     .va-number-label {
         font-size: 0.875rem;
-        color: #005ceb;
+        color: #047857;
         margin-bottom: 0.75rem;
         font-weight: 600;
     }
@@ -103,7 +103,7 @@
     .va-number {
         font-size: 1.75rem;
         font-weight: 700;
-        color: #005ceb;
+        color: #047857;
         font-family: 'Courier New', monospace;
         letter-spacing: 2px;
         margin-bottom: 1rem;
@@ -112,8 +112,8 @@
 
     .btn-copy {
         background: white;
-        color: #005ceb;
-        border: 2px solid #005ceb;
+        color: #047857;
+        border: 2px solid #047857;
         padding: 0.5rem 1.5rem;
         border-radius: 8px;
         font-size: 0.875rem;
@@ -123,7 +123,7 @@
     }
 
     .btn-copy:hover {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
 
@@ -152,7 +152,7 @@
 
     .payment-value.total {
         font-size: 1.125rem;
-        color: #005ceb;
+        color: #047857;
     }
 
     .instructions {
@@ -206,8 +206,8 @@
         width: 100%;
         padding: 0.875rem;
         background: white;
-        color: #005ceb;
-        border: 2px solid #005ceb;
+        color: #047857;
+        border: 2px solid #047857;
         border-radius: 8px;
         font-size: 0.9375rem;
         font-weight: 600;
@@ -220,7 +220,7 @@
     }
 
     .btn-back-order:hover {
-        background: #005ceb;
+        background: #047857;
         color: white;
         text-decoration: none;
     }
@@ -228,7 +228,7 @@
     .btn-check-status {
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -240,7 +240,7 @@
     }
 
     .btn-check-status:hover:not(:disabled) {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .btn-check-status:disabled {
@@ -394,8 +394,8 @@ function showCopySuccess(btn, originalText) {
     setTimeout(() => {
         btn.innerHTML = originalText;
         btn.style.background = 'white';
-        btn.style.borderColor = '#005ceb';
-        btn.style.color = '#005ceb';
+        btn.style.borderColor = '#047857';
+        btn.style.color = '#047857';
     }, 2000);
 }
 

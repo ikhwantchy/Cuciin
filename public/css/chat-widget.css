@@ -9,13 +9,13 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    box-shadow: 0 4px 12px rgba(10, 36, 114, 0.4);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.4);
     cursor: pointer;
     z-index: 998;
     transition: all 0.3s ease;
@@ -24,11 +24,11 @@
 
 .chat-button:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 16px rgba(10, 36, 114, 0.5);
+    box-shadow: 0 6px 16px rgba(6, 78, 59, 0.5);
 }
 
 .chat-button.active {
-    background: linear-gradient(135deg, #0052d9 0%, #005ef7 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
 }
 
 .chat-badge {
@@ -65,7 +65,7 @@
 }
 
 .chat-header {
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     color: white;
     padding: 16px;
     display: flex;
@@ -158,7 +158,7 @@
 }
 
 .chat-message.user .message-avatar {
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     color: white;
 }
 
@@ -189,7 +189,7 @@
 }
 
 .chat-message.user .message-bubble {
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     color: white;
 }
 
@@ -257,14 +257,14 @@
 }
 
 .chat-input:focus {
-    border-color: #0066ff;
+    border-color: #047857;
 }
 
 .chat-send-btn {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #047857 0%, #047857 100%);
     color: white;
     border: none;
     display: flex;

@@ -55,7 +55,7 @@
     .qris-icon {
         width: 80px;
         height: 80px;
-        background: #e3f2fd;
+        background: #d1fae5;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -65,7 +65,7 @@
 
     .qris-icon i {
         font-size: 2.5rem;
-        color: #005ceb;
+        color: #047857;
     }
 
     .qris-title {
@@ -98,7 +98,7 @@
     }
 
     .payment-info {
-        background: #e3f2fd;
+        background: #d1fae5;
         padding: 1rem;
         border-radius: 8px;
         margin-bottom: 1rem;
@@ -106,14 +106,14 @@
 
     .payment-amount {
         font-size: 0.875rem;
-        color: #005ceb;
+        color: #047857;
         margin-bottom: 0.25rem;
     }
 
     .payment-total {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #005ceb;
+        color: #047857;
     }
 
     .timer-warning {
@@ -168,8 +168,8 @@
         width: 100%;
         padding: 0.875rem;
         background: white;
-        color: #005ceb;
-        border: 2px solid #005ceb;
+        color: #047857;
+        border: 2px solid #047857;
         border-radius: 8px;
         font-size: 0.9375rem;
         font-weight: 600;
@@ -182,7 +182,7 @@
     }
 
     .btn-back-order:hover {
-        background: #005ceb;
+        background: #047857;
         color: white;
         text-decoration: none;
     }
@@ -190,7 +190,7 @@
     .btn-check-status {
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -202,7 +202,7 @@
     }
 
     .btn-check-status:hover:not(:disabled) {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .btn-check-status:disabled {

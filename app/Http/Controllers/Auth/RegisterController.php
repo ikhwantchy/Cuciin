@@ -58,9 +58,10 @@ class RegisterController extends Controller
 
         // Login the user
         Auth::login($user);
+        $request->session()->regenerate();
 
         // Redirect to customer dashboard
-        return redirect()->route('customer.dashboard')
+        return redirect()->intended(route('customer.dashboard'))
             ->with('success', 'Selamat datang! Akun Anda berhasil dibuat.');
     }
 }

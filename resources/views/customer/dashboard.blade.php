@@ -9,7 +9,7 @@
         <div class="mobile-search-container">
             <div class="mobile-search-box">
                 <i class="fa-solid fa-search"></i>
-                <input type="text" placeholder="Cari layanan laundry..." readonly onclick="window.location.href='{{ route('customer.orders.create') }}'">
+                <input type="text" placeholder="Cari layanan..." readonly onclick="window.location.href='{{ route('customer.orders.create') }}'">
             </div>
         </div>
 
@@ -18,8 +18,8 @@
 
         {{-- Greeting --}}
         <div class="mobile-greeting">
-            <h1>Halo, {{ auth()->user()->name }}! 👋</h1>
-            <p>Selamat datang kembali di Cuciin. Berikut ringkasan pesanan Anda.</p>
+            <h1>Halo, {{ auth()->user()->name }}!</h1>
+            <p>Selamat datang kembali di Dosbros. Berikut ringkasan pesanan Anda.</p>
         </div>
 
         {{-- Stats Grid Mobile --}}
@@ -70,13 +70,6 @@
                     </div>
                     <span>Lacak Pesanan</span>
                 </a>
-                <a href="{{ route('customer.orders.create') }}" class="mobile-service-item">
-                    <div class="mobile-service-icon green">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span class="service-badge">CEPAT</span>
-                    </div>
-                    <span>Cuci Kilat</span>
-                </a>
                 <a href="{{ route('customer.orders.index') }}" class="mobile-service-item">
                     <div class="mobile-service-icon purple">
                         <i class="fa-solid fa-history"></i>
@@ -86,7 +79,6 @@
                 <a href="{{ route('customer.addresses.index') }}" class="mobile-service-item">
                     <div class="mobile-service-icon pink">
                         <i class="fa-solid fa-map-marker-alt"></i>
-                        <span class="service-badge green">GRATIS</span>
                     </div>
                     <span>Alamat</span>
                 </a>
@@ -106,13 +98,13 @@
         @include('customer.partials.promo-carousel')
         
         <div>
-            <h1 class="page-title">Halo, {{ auth()->user()->name }}! 👋</h1>
-            <p class="page-subtitle">Selamat datang kembali di Cuciin. Berikut ringkasan pesanan Anda.</p>
+            <h1 class="page-title">Halo, {{ auth()->user()->name }}!</h1>
+            <p class="page-subtitle">Selamat datang kembali di Dosbros. Berikut ringkasan pesanan Anda.</p>
 
             {{-- Stats Grid --}}
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: #eff6ff; color: #3b82f6;">
+                    <div class="stat-icon" style="background: #ecfdf5; color: #10b981;">
                         <i class="fa-solid fa-shopping-bag"></i>
                     </div>
                     <div class="stat-info">
@@ -132,7 +124,7 @@
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: #f0f9ff; color: #0284c7;">
+                    <div class="stat-icon" style="background: #ecfdf5; color: #0f766e;">
                         <i class="fa-solid fa-spinner"></i>
                     </div>
                     <div class="stat-info">
@@ -252,8 +244,8 @@
 }
 
 .mobile-stat-icon.blue {
-    background: #e3f2fd;
-    color: #005ceb;
+    background: #d1fae5;
+    color: #047857;
 }
 
 .mobile-stat-icon.orange {
@@ -262,8 +254,8 @@
 }
 
 .mobile-stat-icon.cyan {
-    background: #e3f2fd;
-    color: #005ceb;
+    background: #d1fae5;
+    color: #047857;
 }
 
 .mobile-stat-icon.green {
@@ -330,7 +322,7 @@
 }
 
 .mobile-service-icon.blue {
-    background: #005ceb;
+    background: #047857;
     color: white;
 }
 

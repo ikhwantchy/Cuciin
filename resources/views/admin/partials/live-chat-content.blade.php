@@ -5,7 +5,7 @@
         <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
             <h3 style="margin: 0 0 16px 0; font-size: 18px; font-weight: 600; color: #1e293b;">Percakapan</h3>
             <div style="display: flex; gap: 8px;">
-                <button class="filter-btn active" data-status="all" style="flex: 1; padding: 8px 12px; border: 1px solid #005ceb; background: #005ceb; color: white; border-radius: 8px; font-size: 13px; cursor: pointer;">
+                <button class="filter-btn active" data-status="all" style="flex: 1; padding: 8px 12px; border: 1px solid #047857; background: #047857; color: white; border-radius: 8px; font-size: 13px; cursor: pointer;">
                     Semua <span id="count-all">0</span>
                 </button>
                 <button class="filter-btn" data-status="waiting_admin" style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; background: white; border-radius: 8px; font-size: 13px; cursor: pointer;">
@@ -34,7 +34,7 @@
             <!-- Chat Header -->
             <div style="background: white; padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
                 <div style="display: flex; gap: 12px; align-items: center;">
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
                         <i class="fa-solid fa-user"></i>
                     </div>
                     <div>
@@ -42,7 +42,7 @@
                         <p id="chat-user-email" style="margin: 0; font-size: 13px; color: #64748b;">-</p>
                     </div>
                 </div>
-                <span class="badge" id="chat-status" style="padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: #dbeafe; color: #1e40af;">-</span>
+                <span class="badge" id="chat-status" style="padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: #d1fae5; color: #064e3b;">-</span>
             </div>
 
             <!-- Chat Messages -->
@@ -61,7 +61,7 @@
                         rows="2"
                         style="flex: 1; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 14px; resize: none; min-height: 60px; font-family: inherit; outline: none;"
                     ></textarea>
-                    <button type="submit" style="padding: 12px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 60px;">
+                    <button type="submit" style="padding: 12px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 60px;">
                         <i class="fa-solid fa-paper-plane"></i>
                         Kirim
                     </button>

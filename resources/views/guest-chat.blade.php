@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Chat dengan Admin - Cuciin</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Chat dengan Admin - Dosbros</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -35,7 +36,7 @@
 
         /* Header */
         .chat-header {
-            background: #005ceb;
+            background: #047857;
             color: white;
             padding: 1rem;
             display: flex;
@@ -91,7 +92,7 @@
         .welcome-icon {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%);
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -132,14 +133,14 @@
 
         .name-input:focus {
             outline: none;
-            border-color: #005ceb;
-            box-shadow: 0 0 0 4px rgba(0, 92, 235, 0.1);
+            border-color: #047857;
+            box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.1);
         }
 
         .start-chat-button {
             width: 100%;
             padding: 1rem 2rem;
-            background: #005ceb;
+            background: #047857;
             color: white;
             border: none;
             border-radius: 12px;
@@ -150,7 +151,7 @@
         }
 
         .start-chat-button:hover {
-            background: #0047b3;
+            background: #064e3b;
             transform: translateY(-1px);
         }
 
@@ -210,7 +211,7 @@
         }
 
         .message.admin .message-avatar {
-            background: #005ceb;
+            background: #047857;
             color: white;
         }
 
@@ -240,7 +241,7 @@
 
         .message.guest .message-bubble,
         .message.user .message-bubble {
-            background: #005ceb;
+            background: #047857;
             color: white;
         }
 
@@ -288,13 +289,13 @@
 
         .chat-input:focus {
             outline: none;
-            border-color: #005ceb;
+            border-color: #047857;
         }
 
         .send-button {
             width: 48px;
             height: 48px;
-            background: #005ceb;
+            background: #047857;
             color: white;
             border: none;
             border-radius: 50%;
@@ -307,7 +308,7 @@
         }
 
         .send-button:hover {
-            background: #0047b3;
+            background: #064e3b;
             transform: scale(1.05);
         }
 

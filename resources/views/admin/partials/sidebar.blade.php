@@ -3,9 +3,9 @@
     <div class="admin-sidebar-inner">
         {{-- Logo Section --}}
         <div class="sidebar-logo">
-            <div class="sidebar-logo-icon">LS</div>
+            <img src="{{ asset('images/logo-dosbros.png') }}" alt="" width="58" height="40">
             <div class="sidebar-logo-text">
-                <div class="brand-name">Cuciin</div>
+                <div class="brand-name">Dosbros</div>
                 <div class="brand-subtitle">Admin Panel</div>
             </div>
         </div>
@@ -54,7 +54,7 @@
             <a href="{{ route('admin.services.index') }}" 
                class="sidebar-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
                 <span class="sidebar-link-dot"></span>
-                <i class="fa-solid fa-shirt sidebar-icon"></i>
+                <i class="fa-solid fa-shoe-prints sidebar-icon"></i>
                 <span class="sidebar-text">Layanan</span>
             </a>
 
@@ -79,6 +79,13 @@
                 <span class="sidebar-link-dot"></span>
                 <i class="fa-solid fa-comments sidebar-icon"></i>
                 <span class="sidebar-text">Communication Center</span>
+            </a>
+
+            <a href="{{ route('admin.homepage.edit') }}" 
+               class="sidebar-link {{ request()->routeIs('admin.homepage.*') ? 'active' : '' }}">
+                <span class="sidebar-link-dot"></span>
+                <i class="fa-solid fa-store sidebar-icon"></i>
+                <span class="sidebar-text">Isi Beranda</span>
             </a>
 
             <a href="{{ route('admin.content.index') }}" 

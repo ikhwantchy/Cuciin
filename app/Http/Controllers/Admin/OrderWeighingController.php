@@ -34,6 +34,7 @@ class OrderWeighingController extends Controller
             'items' => 'required|array|min:1',
             'items.*.service_id' => 'required|exists:services,id',
             'items.*.price' => 'required|numeric|min:0',
+            'items.*.material' => ['nullable', Rule::in(config('dosbros.materials'))],
             'items.*.quantity' => 'nullable|numeric|min:0.1',
             'items.*.id' => ['nullable', Rule::exists('order_items', 'id')->where('order_id', $order->id)],
             'admin_fee' => 'nullable|numeric|min:0',
@@ -46,6 +47,7 @@ class OrderWeighingController extends Controller
             'original_payment_status' => 'nullable|string',
             'payment_method' => 'nullable|in:qris,cash',
             'paid_amount' => 'nullable|numeric|min:0',
+            'confirm_price' => 'nullable|boolean',
         ]);
 
         $input = array_intersect_key($validated, array_flip(['payment_method', 'paid_amount']));
@@ -61,18 +63,20 @@ class OrderWeighingController extends Controller
 
         $quantities = array_column($validated['items'], 'quantity');
         $isWeighed = count(array_filter($quantities, fn ($quantity) => $quantity !== null)) === count($validated['items']);
-        $cancelsUnweighed = ($input['status'] ?? null) === 'batal' && !$isWeighed;
+        // An order without a price stays that way until the admin says the
+        // price is final, so moving it to "Dijemput" does not send a bill.
+        $setsPrice = $order->payment_status !== 'belum_dihitung' || $request->boolean('confirm_price');
 
-        if (!$isWeighed && !$cancelsUnweighed) {
-            throw ValidationException::withMessages(['items' => 'Isi Qty/Berat semua item sebelum menyimpan.']);
+        if ($setsPrice && !$isWeighed && ($input['status'] ?? null) !== 'batal') {
+            throw ValidationException::withMessages(['items' => 'Isi jumlah semua item sebelum menyimpan.']);
         }
 
         try {
-            DB::transaction(function () use ($order, $validated, $input, $isWeighed, $payments) {
+            DB::transaction(function () use ($order, $validated, $input, $isWeighed, $setsPrice, $payments) {
                 $order->notes = $validated['notes'] ?? null;
 
                 if ($isWeighed) {
-                    $this->saveItems($order, $validated);
+                    $this->saveItems($order, $validated, $setsPrice);
                 }
 
                 $order->save();
@@ -90,7 +94,7 @@ class OrderWeighingController extends Controller
             ->with('success', 'Data pesanan berhasil disimpan.');
     }
 
-    private function saveItems(Order $order, array $data): void
+    private function saveItems(Order $order, array $data, bool $setsPrice): void
     {
         $services = Service::findMany(array_column($data['items'], 'service_id'))->keyBy('id');
         $subtotal = 0;
@@ -118,12 +122,16 @@ class OrderWeighingController extends Controller
                     'weight' => $isPiece ? 0 : $row['quantity'],
                     'price_per_unit' => $row['price'],
                     'total_price' => $total,
-                ]
+                ] + (array_key_exists('material', $row) ? ['material' => $row['material']] : [])
             );
             $keptIds[] = $item->id;
         }
 
         $order->items()->whereNotIn('id', $keptIds)->delete();
+
+        if (!$setsPrice) {
+            return;
+        }
 
         $adminFee = $data['admin_fee'] ?? 0;
         $deliveryFee = $data['delivery_fee'] ?? 0;

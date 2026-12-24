@@ -3,9 +3,9 @@
 
 :root {
     /* Color Palette - Blue/Purple Theme */
-    --primary-color: #3b82f6;
-    --primary-dark: #2563eb;
-    --primary-light: #60a5fa;
+    --primary-color: #10b981;
+    --primary-dark: #047857;
+    --primary-light: #34d399;
     --accent-color: #8b5cf6;
 
     --text-dark: #1e293b;
@@ -14,7 +14,7 @@
 
     --bg-light: #f8fafc;
     --bg-white: #ffffff;
-    --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #f5f3ff 100%);
 
     --border-color: #e2e8f0;
 
@@ -96,14 +96,14 @@ body {
     font-weight: 600;
     margin-left: 0.5rem;
     transition: all 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
     text-decoration: none;
 }
 
 .btn-nav-register:hover {
     background: var(--primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 6px 8px -1px rgba(16, 185, 129, 0.3);
 }
 
 /* Hero Section */
@@ -121,7 +121,7 @@ body {
     display: inline-flex;
     align-items: center;
     padding: 0.5rem 1rem;
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(16, 185, 129, 0.1);
     color: var(--primary-color);
     border-radius: var(--radius-full);
     font-size: 0.875rem;
@@ -275,7 +275,7 @@ body {
 .status-input:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 /* Services Section */
@@ -322,7 +322,7 @@ body {
 .service-icon-box {
     width: 60px;
     height: 60px;
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(16, 185, 129, 0.1);
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
@@ -498,7 +498,7 @@ body {
 }
 
 .cta-box {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     border-radius: var(--radius-xl);
     padding: 4rem 2rem;
     text-align: center;

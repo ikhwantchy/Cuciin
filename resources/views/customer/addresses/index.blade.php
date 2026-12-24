@@ -51,7 +51,7 @@
         width: calc(100% - 2rem);
         margin: 0 1rem 0.75rem 1rem;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -62,7 +62,7 @@
     }
 
     .add-btn:hover {
-        background: #0047b3;
+        background: #064e3b;
         color: white;
     }
 
@@ -264,7 +264,7 @@
     }
 
     .btn-primary {
-        background: #005ceb;
+        background: #047857;
         color: white;
         padding: 0.75rem 1.5rem;
         border-radius: 8px;
@@ -276,7 +276,7 @@
     }
 
     .btn-primary:hover {
-        background: #0047b3;
+        background: #064e3b;
         color: white;
     }
 </style>

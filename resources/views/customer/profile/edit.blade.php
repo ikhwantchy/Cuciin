@@ -84,12 +84,12 @@
         width: 64px;
         height: 64px;
         border-radius: 50%;
-        background: #e3f2fd;
+        background: #d1fae5;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.75rem;
-        color: #005ceb;
+        color: #047857;
         border: 2px solid #e0e0e0;
     }
 
@@ -194,8 +194,8 @@
     }
 
     .menu-icon.blue {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
 
     .menu-icon.green {

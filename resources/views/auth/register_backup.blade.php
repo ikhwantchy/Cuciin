@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Masuk - Cuciin</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Masuk - Dosbros</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,12 +12,13 @@
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
     
     <style>
         /* Auth Page Styles - Inline for reliability */
         :root {
-            --primary-color: #005ceb;
-            --primary-dark: #005ceb;
+            --primary-color: #047857;
+            --primary-dark: #047857;
             --text-dark: #1e293b;
             --text-body: #475569;
             --text-muted: #94a3b8;
@@ -29,7 +31,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+            background: linear-gradient(135deg, #ecfdf5 0%, #f5f3ff 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -108,7 +110,7 @@
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
         }
 
         .form-check {
@@ -244,7 +246,7 @@
 
         .auth-visual-side {
             flex: 1;
-            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #10b981 0%, #064e3b 100%);
             padding: 3rem;
             display: flex;
             flex-direction: column;
@@ -369,7 +371,7 @@
         <!-- Left Side - Form -->
         <div class="auth-form-side">
             <a href="/" class="auth-brand">
-                <i class="fas fa-layer-group"></i> Cuciin
+                <i class="fas fa-layer-group"></i> Dosbros
             </a>
             
             <h1 class="auth-title">Masuk ke akun Anda</h1>
@@ -444,7 +446,7 @@
                 </div>
                 <h2 class="visual-title">Terhubung dengan setiap pesanan.</h2>
                 <p class="visual-text">
-                    Pantau status cucian, pelanggan, dan laporan usaha dalam satu dashboard Cuciin.
+                    Pantau status sepatu, pelanggan, dan laporan usaha dalam satu dashboard Dosbros.
                 </p>
             </div>
         </div>

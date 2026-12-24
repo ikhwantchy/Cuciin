@@ -7,13 +7,13 @@
     </a>
     
     <a href="{{ route('customer.orders.index') }}" 
-       class="mobile-nav-item {{ request()->routeIs('customer.orders.*') && !request()->routeIs('customer.orders.create') ? 'active' : '' }}">
+       class="mobile-nav-item {{ request()->routeIs('customer.orders.*') && !request()->routeIs('order.form') ? 'active' : '' }}">
         <i class="fas fa-box"></i>
         <span>Orders</span>
     </a>
     
     <a href="{{ route('customer.orders.create') }}" 
-       class="mobile-nav-item mobile-nav-fab {{ request()->routeIs('customer.orders.create') ? 'active' : '' }}">
+       class="mobile-nav-item mobile-nav-fab {{ request()->routeIs('order.form') ? 'active' : '' }}">
         <div class="fab-button">
             <i class="fas fa-plus"></i>
         </div>
@@ -95,7 +95,7 @@
     }
     
     .mobile-nav-item.active {
-        color: #0066ff;
+        color: #047857;
     }
     
     .mobile-nav-item.active i {
@@ -126,11 +126,11 @@
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+        background: linear-gradient(135deg, #047857 0%, #047857 100%);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 12px rgba(10, 36, 114, 0.4);
+        box-shadow: 0 4px 12px rgba(6, 78, 59, 0.4);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
@@ -142,7 +142,7 @@
     .mobile-nav-fab.active .fab-button,
     .fab-button:active {
         transform: scale(0.95);
-        box-shadow: 0 2px 8px rgba(10, 36, 114, 0.3);
+        box-shadow: 0 2px 8px rgba(6, 78, 59, 0.3);
     }
     
     /* Ripple effect */
@@ -154,7 +154,7 @@
         width: 0;
         height: 0;
         border-radius: 50%;
-        background: rgba(30, 58, 138, 0.2);
+        background: rgba(6, 78, 59, 0.2);
         transform: translate(-50%, -50%);
         transition: width 0.3s, height 0.3s;
     }

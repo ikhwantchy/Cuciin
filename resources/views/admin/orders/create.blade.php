@@ -13,7 +13,7 @@
                 
                 {{-- 1. Invoice Header Card (Blue Gradient) --}}
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 position-relative">
-                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #047857 0%, #064e3b 100%);">
                         {{-- Decorators --}}
                         <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
                         <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
@@ -25,7 +25,7 @@
                                 </div>
                                 <div>
                                     <h5 class="mb-0 fw-bold">Pesanan Baru</h5>
-                                    <p class="mb-0 opacity-75 small">Buat pesanan laundry baru</p>
+                                    <p class="mb-0 opacity-75 small">Buat pesanan baru</p>
                                 </div>
                             </div>
                             
@@ -107,7 +107,7 @@
                                     <tr>
                                         <th style="min-width: 200px;">Nama Item</th>
                                         <th class="text-center" style="width: 150px;">Tarif</th>
-                                        <th class="text-center" style="width: 120px;">Qty/Berat</th>
+                                        <th class="text-center" style="width: 120px;">Jumlah</th>
                                         <th class="text-end" style="width: 120px;">Total</th>
                                         <th style="width: 50px;"></th>
                                     </tr>
@@ -272,8 +272,9 @@
                                     data-name="{{ $service->name }}" 
                                     data-type="{{ $service->type }}"
                                     data-price-kg="{{ $service->price_per_kg }}"
+                                    data-unit="{{ $service->unit }}"
                                     data-price-piece="{{ $service->price_per_piece }}">
-                                {{ $service->name }} - {{ ucfirst($service->type) }} (Rp {{ number_format($service->type == 'kg' ? $service->price_per_kg : $service->price_per_piece) }})
+                                {{ $service->name }} ({{ $service->price_from ? 'mulai ' : '' }}Rp {{ number_format($service->price, 0, ',', '.') }}/{{ $service->unit }})
                             </option>
                         @endforeach
                     </select>
@@ -344,12 +345,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="py-3">
                     <input type="hidden" name="items[${itemIndex}][service_id]" value="${serviceId}">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #f0f7ff;">
-                            <i class="fa-solid fa-jug-detergent"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #ecfdf5;">
+                            <i class="fa-solid fa-shoe-prints"></i>
                         </div>
                         <div>
                             <h6 class="mb-0 fw-bold text-dark small">${serviceName}</h6>
-                            <small class="text-muted service-type" style="font-size: 0.75rem;">${serviceType.charAt(0).toUpperCase() + serviceType.slice(1)} Service</small>
+                            <small class="text-muted service-type" style="font-size: 0.75rem;">per ${selectedOption.dataset.unit}</small>
                         </div>
                     </div>
                 </td>
@@ -359,9 +360,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <input 
                             type="number" 
                             name="items[${itemIndex}][price]" 
-                            class="form-control border-start-0 text-center fw-bold bg-light item-price" 
+                            class="form-control border-start-0 text-center fw-bold item-price" 
                             value="${price}"
-                            readonly
                             required
                         >
                     </div>
@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         type="number" 
                         name="items[${itemIndex}][quantity]" 
                         class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
-                        style="background-color: #eff6ff;"
+                        style="background-color: #ecfdf5;"
                         step="${serviceType === 'piece' ? '1' : '0.1'}" 
                         min="${serviceType === 'piece' ? '1' : '0.1'}" 
                         value="${serviceType === 'piece' ? '1' : '0.5'}"
@@ -421,11 +421,11 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.replaceWith(input.cloneNode(true));
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.addEventListener('input', calculateTotal);
         });
     }
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <style>
-.bg-alice-blue { background-color: #f0f7ff !important; }
+.bg-alice-blue { background-color: #ecfdf5 !important; }
 textarea { resize: none; }
 </style>
 @endpush

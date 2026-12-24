@@ -8,14 +8,21 @@ class Order extends Model
 {
     const STATUSES = [
         'diterima' => 'Diterima',
-        'dalam_pengerjaan' => 'Dalam Pengerjaan',
+        'dijemput' => 'Dijemput',
+        'dicek' => 'Dicek',
+        'dalam_pengerjaan' => 'Dikerjakan',
         'siap_diambil_diantar' => 'Siap Diambil/Diantar',
-        'dalam_pengantaran' => 'Dalam Pengantaran',
+        'dalam_pengantaran' => 'Diantar',
         'selesai' => 'Selesai',
         'batal' => 'Dibatalkan',
     ];
 
-    const ACTIVE_STATUSES = ['diterima', 'dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'];
+    const PROCESSING_STATUSES = ['dijemput', 'dicek', 'dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'];
+
+    const ACTIVE_STATUSES = ['diterima', ...self::PROCESSING_STATUSES];
+
+    // Work only starts once the customer can see the final price.
+    const UNPRICED_STATUSES = ['diterima', 'dijemput', 'dicek', 'batal'];
 
     const PAYMENT_STATUSES = [
         'belum_dihitung' => 'Belum Dihitung',
@@ -34,6 +41,8 @@ class Order extends Model
     protected $fillable = [
         'order_number',
         'customer_id',
+        'placed_online',
+        'handover',
         'address_id',
         'employee_id',
         'payment_method_id',
@@ -75,6 +84,8 @@ class Order extends Model
         'paid_at',
         'completed_at',
     ];
+
+    protected $casts = ['placed_online' => 'boolean'];
 
     public function customer()
     {
@@ -165,13 +176,55 @@ class Order extends Model
         };
     }
 
-    /**
-     * Orders placed by the customer always carry one of their addresses;
-     * orders typed in by an admin never do.
-     */
     public function isOnline(): bool
     {
-        return $this->address_id !== null;
+        return $this->placed_online;
+    }
+
+    public function isDropoff(): bool
+    {
+        return $this->handover === 'dropoff';
+    }
+
+    public function getHandoverLabelAttribute(): string
+    {
+        return match ($this->handover) {
+            'pickup' => 'Dijemput kurir',
+            'dropoff' => 'Antar sendiri ke outlet',
+            default => 'Di outlet',
+        };
+    }
+
+    /** Sum of the listed prices, for orders whose final price is not set yet. */
+    public function estimatedTotal(): float
+    {
+        return (float) $this->items->sum('total_price');
+    }
+
+    /**
+     * The stages this order goes through, as status => label. Courier stages
+     * are left out when no courier is involved, unless the order is in one.
+     */
+    public function progressSteps(): array
+    {
+        $steps = array_diff_key(self::STATUSES, ['batal' => '']);
+        $steps['siap_diambil_diantar'] = $this->handover === 'pickup' ? 'Siap Diantar' : 'Siap Diambil';
+
+        if ($this->handover !== 'pickup') {
+            foreach (['dijemput', 'dalam_pengantaran'] as $courierStep) {
+                if ($this->status !== $courierStep) {
+                    unset($steps[$courierStep]);
+                }
+            }
+        }
+
+        return $steps;
+    }
+
+    public function canBeCancelledByCustomer(): bool
+    {
+        return in_array($this->status, ['diterima', 'dicek'])
+            && in_array($this->payment_status, ['belum_dihitung', 'belum_dibayar']);
     }
 
     public function canBePaidByCustomer(): bool
@@ -196,6 +249,8 @@ class Order extends Model
     {
         $colors = [
             'diterima' => 'info',
+            'dijemput' => 'info',
+            'dicek' => 'warning',
             'dalam_pengerjaan' => 'primary',
             'siap_diambil_diantar' => 'success',
             'dalam_pengantaran' => 'primary',

@@ -239,7 +239,7 @@
                         <div class="status-item">
                             <div class="status-label">
                                 <span class="status-dot primary"></span>
-                                <span>Proses</span>
+                                <span>Dijemput/Dicek/Dikerjakan</span>
                             </div>
                             <span class="status-badge primary">{{ $statusBreakdown['dalam_pengerjaan'] ?? 0 }}</span>
                         </div>

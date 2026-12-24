@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Track Order - ' . $order->order_number)
+@section('title', 'Lacak Pesanan - ' . $order->order_number)
 
 @push('styles')
 <style>
@@ -261,7 +261,7 @@
             <a href="{{ route('track-order') }}" class="back-btn">
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
-            <h1 class="track-title">Track Order</h1>
+            <h1 class="track-title">Lacak Pesanan</h1>
         </div>
     </div>
 
@@ -272,46 +272,40 @@
         {{-- Timeline Status --}}
         <div class="card">
             @php
-                $statuses = [
-                    'diterima' => ['label' => 'Diterima', 'time' => $order->created_at],
-                    'dalam_pengerjaan' => ['label' => 'Proses', 'time' => null],
-                    'siap_diambil_diantar' => ['label' => 'Siap', 'time' => null],
-                    'dalam_pengantaran' => ['label' => 'Diantar', 'time' => null],
-                    'selesai' => ['label' => 'Selesai', 'time' => null],
-                ];
-                
-                $currentStatusIndex = array_search($order->status, array_keys($statuses));
+                $steps = $order->progressSteps();
+                $currentStep = array_search($order->status, array_keys($steps));
+                $estimate = $order->estimatedCompletionDate();
             @endphp
 
+            @if($order->status === 'batal')
+                <p class="mb-3 fw-bold text-danger">Pesanan ini dibatalkan.</p>
+            @endif
             <div class="timeline-container">
                 <div class="timeline-line"></div>
                 
-                @foreach($statuses as $statusKey => $statusInfo)
-                    @php
-                        $statusIndex = array_search($statusKey, array_keys($statuses));
-                        $isActive = $statusIndex <= $currentStatusIndex;
-                    @endphp
-                    
+                @foreach($steps as $label)
+                    @php $isActive = $currentStep !== false && $loop->index <= $currentStep; @endphp
+
                     <div class="timeline-item">
                         <div class="timeline-dot {{ $isActive ? 'active' : 'inactive' }}">
                             <i class="fa-solid fa-check"></i>
                         </div>
                         <h4 class="timeline-label {{ $isActive ? 'active' : 'inactive' }}">
-                            {{ $statusInfo['label'] }}
+                            {{ $label }}
                         </h4>
-                        @if($isActive && $statusInfo['time'])
-                            <p class="timeline-time">{{ $statusInfo['time']->format('d M Y, H:i') }} WIB</p>
-                        @elseif(!$isActive && $statusKey === 'selesai' && $order->status !== 'selesai')
-                            <p class="timeline-time">Expected {{ now()->addDays(3)->format('d M Y, H:i') }} WIB</p>
+                        @if($loop->first)
+                            <p class="timeline-time">{{ $order->created_at->format('d M Y, H:i') }} WIB</p>
+                        @elseif($loop->last && !$isActive && $estimate && $order->status !== 'batal')
+                            <p class="timeline-time">Perkiraan {{ $estimate->format('d M Y') }}</p>
                         @endif
                     </div>
                 @endforeach
             </div>
         </div>
 
-        {{-- Order Details --}}
+        {{-- Rincian --}}
         <div class="card">
-            <h3 class="section-title">Order Details</h3>
+            <h3 class="section-title">Rincian</h3>
             
             @if($order->items && $order->items->count() > 0)
                 @foreach($order->items as $item)
@@ -345,14 +339,14 @@
             
             <div class="info-section">
                 <p class="info-label">Telepon</p>
-                <p class="info-value">{{ $order->customer->phone }}</p>
+                <p class="info-value">{{ Str::mask($order->customer->phone, '*', 4, -3) }}</p>
             </div>
         </div>
 
         {{-- Service Details --}}
         <div class="card">
             <div class="icon-section">
-                <i class="fa-solid fa-shirt"></i>
+                <i class="fa-solid fa-shoe-prints"></i>
                 <h3 class="section-title" style="margin: 0;">Detail Layanan</h3>
             </div>
             
@@ -361,7 +355,7 @@
                     <div class="info-section">
                         <p class="info-value">{{ $item->service->name ?? $item->item_name ?? 'Layanan' }}</p>
                         <p class="info-label">
-                            {{ $item->amount_label }}
+                            {{ $item->amount_label }}{{ $item->material ? ', ' . $item->material : '' }}
                         </p>
                     </div>
                 @endforeach
@@ -377,7 +371,7 @@
             @endif
             
             @if($order->final_amount)
-                <div class="detail-row" style="background: #f0f0ff; margin: 12px -20px -20px -20px; padding: 16px 20px; border-radius: 0 0 16px 16px;">
+                <div class="detail-row" style="background: #ecfdf5; margin: 12px -20px -20px -20px; padding: 16px 20px; border-radius: 0 0 16px 16px;">
                     <span class="detail-label" style="font-weight: 600; color: #333;">Total Pembayaran</span>
                     <span class="detail-value" style="font-size: 1.125rem; font-weight: 700; color: #047857;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</span>
                 </div>
@@ -401,9 +395,5 @@
         </div>
     </div>
 
-    {{-- Track Live Location Button --}}
-    <a href="#" class="track-button">
-        Track Live Location
-    </a>
 </div>
 @endsection

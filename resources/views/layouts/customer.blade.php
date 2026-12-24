@@ -167,7 +167,7 @@
              <header class="customer-header">
                 <div class="customer-header-left">
                     <span class="customer-logo">
-                        <i class="fa-solid fa-shirt"></i> Dosbros
+                        <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros" height="40">
                     </span>
                 </div>
                 <div class="customer-header-right">

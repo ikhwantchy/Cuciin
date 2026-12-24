@@ -8,7 +8,7 @@
         {{-- Header --}}
         <div style="text-align: center; padding: 40px 20px 30px 20px; color: white;">
             <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 8px;">Cek Status Pesanan</h1>
-            <p style="font-size: 0.95rem; opacity: 0.9; margin: 0;">Lacak pesanan Anda secara real-time</p>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin: 0;">Masukkan kode untuk melihat tahap pengerjaannya</p>
         </div>
 
         {{-- Main Card --}}
@@ -25,7 +25,7 @@
                         <input 
                             type="text" 
                             name="order_code" 
-                            placeholder="Contoh: ORD-20" 
+                            placeholder="Contoh: ORD-AB12CD34" 
                             value="{{ old('order_code') }}"
                             required
                             autofocus
@@ -37,7 +37,7 @@
                     <div style="display: flex; align-items: start; gap: 8px; margin-top: 12px; padding: 12px; background: #f8fafc; border-radius: 8px;">
                         <i class="fa-solid fa-circle-info" style="color: #047857; font-size: 1rem; margin-top: 2px; flex-shrink: 0;"></i>
                         <p style="margin: 0; font-size: 0.875rem; color: #64748b; line-height: 1.5;">
-                            Kode pesanan dapat ditemukan di email konfirmasi atau dashboard Anda
+                            Kode pesanan dapat ditemukan di menu Pesanan Saya di dashboard Anda
                         </p>
                     </div>
                 </div>
@@ -62,16 +62,16 @@
                     Belum punya pesanan?
                 </h3>
                 <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 20px; line-height: 1.5;">
-                    Mulai gunakan layanan kami sekarang!
+                    Pilih layanan dan lihat harganya langsung.
                 </p>
                 <a 
-                    href="{{ route('register') }}" 
+                    href="{{ route('order.form') }}" 
                     style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: white; color: #047857; border: 2px solid #047857; border-radius: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s;"
                     onmouseover="this.style.background='#047857'; this.style.color='white';"
                     onmouseout="this.style.background='white'; this.style.color='#047857';"
                 >
-                    <i class="fa-solid fa-user-plus"></i>
-                    Daftar Sekarang
+                    <i class="fa-solid fa-plus"></i>
+                    Pesan Sekarang
                 </a>
             </div>
 

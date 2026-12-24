@@ -10,6 +10,7 @@ class OrderItem extends Model
         'order_id',
         'service_id',
         'item_name',
+        'material',
         'weight',
         'quantity',
         'price_per_unit',
@@ -29,14 +30,14 @@ class OrderItem extends Model
     }
 
     /**
-     * What is billed: kilograms for weighed services, pieces otherwise.
+     * What is billed: kilograms for weighed services, pairs, bags or packages otherwise.
      */
     public function getAmountLabelAttribute(): string
     {
         if (($this->service->type ?? 'kg') === 'piece') {
-            return $this->quantity . ' Pcs';
+            return $this->quantity . ' ' . ucfirst($this->service->unit);
         }
 
-        return $this->weight > 0 ? (float) $this->weight . ' Kg' : 'Belum ditimbang';
+        return $this->weight > 0 ? (float) $this->weight . ' Kg' : 'Belum dicek';
     }
 }

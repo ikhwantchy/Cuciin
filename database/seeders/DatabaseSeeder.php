@@ -74,58 +74,7 @@ class DatabaseSeeder extends Seeder
             'address' => 'Jl. Customer No. 456',
         ]);
 
-        // Create Services matching specification
-        $services = [
-            [
-                'name' => 'Cuci Kering',
-                'description' => 'Layanan cuci kering untuk pakaian ringan dan tidak memerlukan setrika',
-                'price_per_kg' => 8000,
-                'price_per_piece' => 0,
-                'type' => 'kg',
-                'estimated_hours' => 24,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Cuci Setrika',
-                'description' => 'Layanan lengkap mencuci dan menyetrika pakaian',
-                'price_per_kg' => 12000,
-                'price_per_piece' => 0,
-                'type' => 'kg',
-                'estimated_hours' => 48,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Cuci Express',
-                'description' => 'Layanan cuci cepat selesai dalam 3 jam',
-                'price_per_kg' => 20000,
-                'price_per_piece' => 0,
-                'type' => 'kg',
-                'estimated_hours' => 3,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Cuci Sepatu',
-                'description' => 'Layanan cuci sepatu dengan teknik khusus',
-                'price_per_kg' => 0,
-                'price_per_piece' => 25000,
-                'type' => 'piece',
-                'estimated_hours' => 48,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Setrika Saja',
-                'description' => 'Layanan setrika untuk pakaian yang sudah dicuci',
-                'price_per_kg' => 5000,
-                'price_per_piece' => 0,
-                'type' => 'kg',
-                'estimated_hours' => 12,
-                'status' => 'active',
-            ],
-        ];
-
-        foreach ($services as $service) {
-            Service::create($service);
-        }
+        // The services themselves are created by the migrations.
 
         // Create Inventory items - COMMENTED OUT (table not created yet)
         /*

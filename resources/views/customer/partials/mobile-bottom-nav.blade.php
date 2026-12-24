@@ -7,13 +7,13 @@
     </a>
     
     <a href="{{ route('customer.orders.index') }}" 
-       class="mobile-nav-item {{ request()->routeIs('customer.orders.*') && !request()->routeIs('customer.orders.create') ? 'active' : '' }}">
+       class="mobile-nav-item {{ request()->routeIs('customer.orders.*') && !request()->routeIs('order.form') ? 'active' : '' }}">
         <i class="fas fa-box"></i>
         <span>Orders</span>
     </a>
     
     <a href="{{ route('customer.orders.create') }}" 
-       class="mobile-nav-item mobile-nav-fab {{ request()->routeIs('customer.orders.create') ? 'active' : '' }}">
+       class="mobile-nav-item mobile-nav-fab {{ request()->routeIs('order.form') ? 'active' : '' }}">
         <div class="fab-button">
             <i class="fas fa-plus"></i>
         </div>

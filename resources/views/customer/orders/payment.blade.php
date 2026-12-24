@@ -370,8 +370,8 @@
                     <i class="fas fa-money-bill-wave"></i>
                 </div>
                 <div class="payment-info">
-                    <div class="payment-name">COD (Cash on Delivery)</div>
-                    <div class="payment-desc">Bayar saat pesanan diantar</div>
+                    <div class="payment-name">{{ $order->isDropoff() ? 'Tunai di Outlet' : 'COD (Bayar di Tempat)' }}</div>
+                    <div class="payment-desc">{{ $order->isDropoff() ? 'Bayar saat datang ke outlet' : 'Bayar ke kurir saat pesanan diantar' }}</div>
                 </div>
                 <input type="radio" name="payment_method" value="cod" class="payment-radio">
             </div>
@@ -410,7 +410,7 @@ function selectPaymentMethod(method) {
     } else if (method === 'va') {
         payButton.textContent = 'Lanjut ke Virtual Account';
     } else if (method === 'cod') {
-        payButton.textContent = 'Konfirmasi COD';
+        payButton.textContent = @json($order->isDropoff() ? 'Bayar di Outlet' : 'Konfirmasi COD');
     }
 }
 
@@ -429,7 +429,7 @@ document.getElementById('payButton').addEventListener('click', function() {
         window.location.href = `/customer/orders/${orderId}/payment/va?bank=${selectedBank}`;
     } else if (selectedMethod === 'cod') {
         // Select COD
-        if (confirm('Konfirmasi pembayaran COD? Anda akan membayar saat pesanan diantar.')) {
+        if (confirm(@json($order->isDropoff() ? 'Bayar tunai saat datang ke outlet?' : 'Bayar tunai ke kurir saat pesanan diantar?'))) {
             window.location.href = `/customer/orders/${orderId}/payment/cod`;
         }
     }

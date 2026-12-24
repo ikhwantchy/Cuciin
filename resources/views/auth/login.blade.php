@@ -374,12 +374,14 @@
         <!-- Left Side - Form -->
         <div class="auth-form-side">
             <a href="/" class="auth-brand d-block mb-4">
-                <!-- Logo biru untuk login page (background putih) -->
-                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Logo" style="height: 40px; width: auto;">
+                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Logo" style="height: 64px; width: auto;">
             </a>
             
             <h1 class="auth-title">Masuk ke akun Anda</h1>
             
+            @if(session('order_waiting') || session()->has('order_draft'))
+                <div class="alert alert-info">Pesananmu tersimpan. Masuk atau daftar dulu untuk menyelesaikannya.</div>
+            @endif
             <!-- Error Alert -->
             @if ($errors->any())
                 <div class="alert alert-danger">
@@ -419,18 +421,6 @@
                     Masuk
                 </button>
 
-                <div class="auth-divider">
-                    <span>atau masuk dengan</span>
-                </div>
-
-                <div class="social-buttons">
-                    <button type="button" class="btn-social">
-                        <i class="fab fa-google text"></i> Google
-                    </button>
-                    <button type="button" class="btn-social">
-                        <i class="fas fa-phone text"></i> No. Telepon
-                    </button>
-                </div>
                 
                 <div class="auth-footer">
                     Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a>

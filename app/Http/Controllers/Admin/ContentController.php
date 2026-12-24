@@ -15,7 +15,7 @@ class ContentController extends Controller
      */
     public function index(Request $request)
     {
-        $activeTab = $request->get('tab', 'banners');
+        $activeTab = $request->get('tab', 'promo-banners');
 
         // Get banners
         $banners = Banner::orderBy('sort_order', 'asc')

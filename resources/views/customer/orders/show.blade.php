@@ -206,6 +206,8 @@
         color: #047857;
     }
 
+    .status-badge.dijemput,
+    .status-badge.dicek,
     .status-badge.dalam_pengerjaan {
         background: #d1fae5;
         color: #047857;
@@ -388,49 +390,35 @@
     <!-- Progress Tracker -->
     <div class="progress-tracker">
         <div class="progress-steps">
+            @php
+                $steps = $order->progressSteps();
+                $stepKeys = array_keys($steps);
+                $currentStep = array_search($order->status, $stepKeys);
+                $icons = [
+                    'diterima' => 'fa-clipboard-check',
+                    'dijemput' => 'fa-motorcycle',
+                    'dicek' => 'fa-magnifying-glass',
+                    'dalam_pengerjaan' => 'fa-soap',
+                    'siap_diambil_diantar' => 'fa-box',
+                    'dalam_pengantaran' => 'fa-truck',
+                    'selesai' => 'fa-flag-checkered',
+                ];
+            @endphp
             <div class="progress-line">
-                @php
-                    $statusOrder = [
-                        'diterima' => 1,
-                        'dalam_pengerjaan' => 2,
-                        'siap_diambil_diantar' => 3,
-                        'dalam_pengantaran' => 4,
-                        'selesai' => 5
-                    ];
-                    $currentStep = $statusOrder[$order->status] ?? 0;
-                    $progressPercent = (($currentStep - 1) / 4) * 100;
-                @endphp
-                <div class="progress-line-fill" style="width: {{ $progressPercent }}%"></div>
+                <div class="progress-line-fill" style="width: {{ $currentStep ? $currentStep / (count($steps) - 1) * 100 : 0 }}%"></div>
             </div>
 
-            @foreach(['diterima', 'dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran', 'selesai'] as $step)
+            @foreach($steps as $step => $label)
                 @php
-                    $stepIndex = $statusOrder[$step] ?? 0;
-                    $isActive = ($currentStep == $stepIndex);
-                    $isCompleted = ($currentStep > $stepIndex);
-                    
-                    $icons = [
-                        'diterima' => 'fa-check-circle',
-                        'dalam_pengerjaan' => 'fa-cog',
-                        'siap_diambil_diantar' => 'fa-box',
-                        'dalam_pengantaran' => 'fa-truck',
-                        'selesai' => 'fa-flag-checkered'
-                    ];
-                    
-                    $labels = [
-                        'diterima' => 'Diterima',
-                        'dalam_pengerjaan' => 'Proses',
-                        'siap_diambil_diantar' => 'Siap',
-                        'dalam_pengantaran' => 'Diantar',
-                        'selesai' => 'Selesai'
-                    ];
+                    $isActive = $currentStep !== false && $currentStep === $loop->index;
+                    $isCompleted = $currentStep !== false && $currentStep > $loop->index;
                 @endphp
-                
+
                 <div class="progress-step {{ $isActive ? 'active' : '' }} {{ $isCompleted ? 'completed' : '' }}">
                     <div class="progress-circle">
                         <i class="fas {{ $icons[$step] }}"></i>
                     </div>
-                    <div class="progress-label">{{ $labels[$step] }}</div>
+                    <div class="progress-label">{{ $label }}</div>
                 </div>
             @endforeach
         </div>
@@ -446,17 +434,7 @@
             <span class="info-label">Status Pesanan</span>
             <span class="info-value">
                 <span class="status-badge {{ $order->status }}">
-                    @php
-                        $statusLabels = [
-                            'diterima' => 'Diterima',
-                            'dalam_pengerjaan' => 'Dalam Pengerjaan',
-                            'siap_diambil_diantar' => 'Siap Diambil/Diantar',
-                            'dalam_pengantaran' => 'Dalam Pengantaran',
-                            'selesai' => 'Selesai',
-                            'batal' => 'Dibatalkan',
-                        ];
-                    @endphp
-                    {{ $statusLabels[$order->status] ?? ucfirst(str_replace('_', ' ', $order->status)) }}
+                    {{ $order->status_label }}
                 </span>
             </span>
         </div>
@@ -478,9 +456,21 @@
         </div>
 
         <div class="info-row">
-            <span class="info-label">Tanggal Masuk</span>
-            <span class="info-value">{{ $order->pickup_date ? \Carbon\Carbon::parse($order->pickup_date)->format('d M Y') : '-' }}</span>
+            <span class="info-label">Penyerahan</span>
+            <span class="info-value">{{ $order->handover_label }}</span>
         </div>
+
+        <div class="info-row">
+            <span class="info-label">{{ $order->handover === 'pickup' ? 'Jadwal Jemput' : 'Tanggal Masuk' }}</span>
+            <span class="info-value">{{ $order->pickup_date ? \Carbon\Carbon::parse($order->pickup_date)->format('d M Y') : '-' }}{{ $order->pickup_time ? ', ' . $order->pickup_time : '' }}</span>
+        </div>
+
+        @if($order->address)
+        <div class="info-row">
+            <span class="info-label">Alamat</span>
+            <span class="info-value" style="text-align: right; max-width: 60%;">{{ $order->address->full_address }}</span>
+        </div>
+        @endif
 
         <div class="info-row">
             <span class="info-label">Estimasi Selesai</span>
@@ -496,12 +486,6 @@
             <h2 class="info-title">Rincian & Pembayaran</h2>
         </div>
 
-        @if($order->payment_status == 'belum_dihitung')
-            <div class="pending-payment">
-                <i class="fas fa-scale-balanced pending-icon"></i>
-                <p class="pending-text">Total harga akan muncul setelah pakaian ditimbang di outlet.</p>
-            </div>
-        @else
             <!-- Order Items -->
             @foreach($order->items as $item)
             <div class="order-item-card">
@@ -510,6 +494,7 @@
                         <div class="item-name">{{ $item->item_name }}</div>
                         <div class="item-detail">
                             {{ $item->amount_label }} × Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}
+                            @if($item->material)<br>Bahan: {{ $item->material }}@endif
                         </div>
                     </div>
                     <div class="item-price">
@@ -519,6 +504,15 @@
             </div>
             @endforeach
 
+            @if($order->payment_status == 'belum_dihitung')
+            <div class="total-card">
+                <div class="total-row">
+                    <span class="total-label">Perkiraan</span>
+                    <span class="total-amount">Rp {{ number_format($order->estimatedTotal(), 0, ',', '.') }}</span>
+                </div>
+                <p class="pending-text" style="margin: 0.75rem 0 0;">Harga akhir muncul di sini setelah barang kami cek. Kamu baru bayar setelah itu.</p>
+            </div>
+            @else
             <!-- Total -->
             <div class="total-card">
                 <div class="total-row">
@@ -531,6 +525,8 @@
             @if($order->canBePaidByCustomer())
                 @if($order->payment_method === 'cod')
                     <p style="text-align: center; margin: 1rem 0 0.5rem; font-size: 0.875rem; color: #333;">Bayar tunai ke kurir saat pesanan diantar.</p>
+                @elseif($order->payment_method === 'cash')
+                    <p style="text-align: center; margin: 1rem 0 0.5rem; font-size: 0.875rem; color: #333;">Bayar tunai saat datang ke outlet.</p>
                 @endif
                 <a href="{{ route('customer.orders.payment', $order) }}" class="btn-pay">
                     {{ $order->payment_method ? 'Ganti Metode Pembayaran' : 'Bayar Sekarang' }}
@@ -546,7 +542,14 @@
                     <p style="font-size: 0.875rem; color: #00aa13; margin: 0; font-weight: 600;">Pembayaran Lunas</p>
                 </div>
             @endif
-        @endif
+            @endif
     </div>
+
+    @if($order->canBeCancelledByCustomer())
+        <form action="{{ route('customer.orders.cancel', $order) }}" method="POST" style="padding: 1rem;" onsubmit="return confirm('Batalkan pesanan {{ $order->order_number }}?')">
+            @csrf
+            <button type="submit" class="btn btn-outline-danger w-100">Batalkan Pesanan</button>
+        </form>
+    @endif
 </div>
 @endsection

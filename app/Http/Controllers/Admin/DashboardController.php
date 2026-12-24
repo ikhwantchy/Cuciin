@@ -17,7 +17,7 @@ class DashboardController extends Controller
         
         // Stats Card: Pesanan Masuk Hari Ini, Sedang Dikerjakan, Batal, Selesai
         $todayOrders = Order::whereDate('created_at', $today)->count();
-        $ordersInProgress = Order::whereIn('status', ['dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'])->count();
+        $ordersInProgress = Order::whereIn('status', Order::PROCESSING_STATUSES)->count();
         $cancelledOrders = Order::where('status', 'batal')->count();
         $completedOrders = Order::where('status', 'selesai')->count();
         
@@ -31,7 +31,7 @@ class DashboardController extends Controller
         
         // Order status breakdown for charts
         $pendingOrders = Order::where('status', 'diterima')->count();
-        $processingOrders = Order::whereIn('status', ['dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'])->count();
+        $processingOrders = Order::whereIn('status', Order::PROCESSING_STATUSES)->count();
         
         // Top 5 services by revenue
     $topServices = \DB::table('order_items')
@@ -56,12 +56,7 @@ class DashboardController extends Controller
         
         // Recent orders (only in progress - not completed or cancelled)
     $recentOrders = Order::with(['customer', 'employee'])
-        ->whereIn('status', [
-            'diterima',
-            'dalam_pengerjaan',
-            'siap_diambil_diantar',
-            'dalam_pengantaran'
-        ])
+        ->whereIn('status', Order::ACTIVE_STATUSES)
         ->orderBy('created_at', 'desc')
         ->limit(10)
         ->get();

@@ -94,18 +94,24 @@ class OrderPaymentService
      */
     public function applyAdminInput(Order $order, array $input): void
     {
-        $firstWeighing = $order->payment_status === 'belum_dihitung' && $order->final_amount > 0;
+        $firstPricing = $order->payment_status === 'belum_dihitung' && $order->final_amount > 0;
         $status = $input['status'] ?? $order->status;
         $paymentStatus = $input['payment_status'] ?? $order->payment_status;
 
-        if ($firstWeighing) {
-            $status = $status === 'diterima' ? 'dalam_pengerjaan' : $status;
+        if ($firstPricing) {
+            $status = in_array($status, ['diterima', 'dijemput']) ? 'dicek' : $status;
             $paymentStatus = $paymentStatus === 'belum_dihitung' ? 'belum_dibayar' : $paymentStatus;
         }
 
         if ($paymentStatus === 'lunas' && $order->final_amount <= 0) {
             throw ValidationException::withMessages([
-                'payment_status' => 'Order belum ditimbang, jadi belum bisa dilunasi.',
+                'payment_status' => 'Harga belum dikonfirmasi, jadi order belum bisa dilunasi.',
+            ]);
+        }
+
+        if ($order->final_amount <= 0 && $status !== $order->status && !in_array($status, Order::UNPRICED_STATUSES)) {
+            throw ValidationException::withMessages([
+                'status' => 'Konfirmasi harga dulu sebelum order masuk tahap ' . Order::STATUSES[$status] . '.',
             ]);
         }
 
@@ -131,7 +137,7 @@ class OrderPaymentService
 
                 // Entering the cash received settles the bill, unless the admin
                 // deliberately changed the payment status in the same save.
-                if ($paymentStatus === $order->payment_status || $paymentStatus === 'belum_dibayar' && $firstWeighing) {
+                if ($paymentStatus === $order->payment_status || $paymentStatus === 'belum_dibayar' && $firstPricing) {
                     $paymentStatus = 'lunas';
                 }
             }

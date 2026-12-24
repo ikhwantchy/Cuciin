@@ -58,8 +58,7 @@
                         <tr>
                             <th class="text-white fw-bold small text-uppercase py-3 ps-4 text-nowrap" style="width: 250px;">Nama Layanan</th>
                             <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 150px;">Jenis</th>
-                            <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga/Kg</th>
-                            <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga/Pcs</th>
+                            <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga</th>
                             <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Estimasi</th>
                             <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Status</th>
                             <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Aksi</th>
@@ -70,12 +69,13 @@
                         <tr class="border-bottom service-row">
                             <td class="ps-4">
                                 <div class="fw-bold text-dark">{{ $service->name }}</div>
+                                <small class="text-muted">{{ $service->category }}{{ $service->price_from ? ', mulai dari' : '' }}</small>
                             </td>
                             <td class="text-center">
                                 @php
                                     $typeLabel = match($service->type) {
                                         'kg' => 'Per Kilogram',
-                                        'piece' => 'Per Pieces',
+                                        'piece' => 'Per ' . $service->unit,
                                         default => 'Paket'
                                     };
                                     $typeBadgeClass = 'bg-blue-soft text-blue';
@@ -85,24 +85,13 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                @if($service->price_per_kg)
-                                    <span class="fw-bold text-dark">Rp {{ number_format($service->price_per_kg, 0, ',', '.') }}</span>
-                                @else
-                                    <span class="text-muted small">-</span>
-                                @endif
-                            </td>
-                            <td class="text-center">
-                                @if($service->price_per_piece)
-                                    <span class="fw-bold text-dark">Rp {{ number_format($service->price_per_piece, 0, ',', '.') }}</span>
-                                @else
-                                    <span class="text-muted small">-</span>
-                                @endif
+                                <span class="fw-bold text-dark">Rp {{ number_format($service->price, 0, ',', '.') }}</span>
                             </td>
                             <td class="text-center">
                                 @if($service->estimated_time && $service->estimated_unit)
                                     <span class="text-muted small">
                                         <i class="fa-solid fa-clock me-1"></i>
-                                        {{ $service->estimated_time }} {{ $service->estimated_unit == 'hours' ? 'jam' : 'hari' }}
+                                        {{ $service->estimate }}
                                     </span>
                                 @elseif($service->estimated_hours)
                                     <span class="text-muted small">
@@ -161,7 +150,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5">
+                            <td colspan="6" class="text-center py-5">
                                 <div class="text-muted">
                                     <i class="fa-solid fa-concierge-bell fa-3x mb-3 opacity-25"></i>
                                     <p class="mb-0">Tidak ada data layanan</p>
@@ -219,8 +208,7 @@
                             <tr>
                                 <th class="text-white fw-bold small text-uppercase py-3 ps-4 text-nowrap" style="width: 250px;">Nama Layanan</th>
                                 <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 150px;">Jenis</th>
-                                <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga/Kg</th>
-                                <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga/Pcs</th>
+                                <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 130px;">Harga</th>
                                 <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Estimasi</th>
                                 <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Status</th>
                                 <th class="text-white fw-bold small text-uppercase py-3 text-center text-nowrap" style="width: 120px;">Aksi</th>
@@ -228,7 +216,7 @@
                         </thead>
                         <tbody>
                              <tr>
-                                <td colspan="7" class="text-center py-5">
+                                <td colspan="6" class="text-center py-5">
                                     <div class="text-muted">
                                         <i class="fa-solid fa-concierge-bell fa-3x mb-3 opacity-25"></i>
                                         <p class="mb-0">Tidak ada data layanan</p>

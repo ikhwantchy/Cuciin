@@ -17,11 +17,7 @@ Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->na
 Route::post('/register', [RegisterController::class, 'register']);
 
 // Public Customer Routes
-Route::get('/', function () {
-    $banners = \App\Models\Banner::active()->orderBy('sort_order')->get();
-    $services = \App\Models\Service::where('status', 'active')->get();
-    return view('welcome', compact('banners', 'services'));
-})->name('home');
+Route::get('/', [\App\Http\Controllers\PublicPageController::class, 'home'])->name('home');
 
 // Public Tracking Routes (No Auth Required)
 Route::get('/track-order', [\App\Http\Controllers\Public\TrackingController::class, 'index'])->name('track-order');
@@ -36,6 +32,10 @@ Route::post('/guest-chat/send', [\App\Http\Controllers\GuestChatController::clas
 // Midtrans Webhook (No Auth, No CSRF - called by Midtrans, verified by signature)
 Route::post('/midtrans/notification', [\App\Http\Controllers\MidtransWebhookController::class, 'handle'])->name('midtrans.notification');
 Route::post('/payment/webhook/midtrans', [\App\Http\Controllers\MidtransWebhookController::class, 'handle'])->name('payment.webhook.midtrans');
+
+// Order form, open to visitors; an account is asked for when they submit
+Route::get('/pesan', [\App\Http\Controllers\OrderFormController::class, 'show'])->name('order.form');
+Route::post('/pesan', [\App\Http\Controllers\OrderFormController::class, 'store'])->middleware('throttle:20,1')->name('order.store');
 
 // Public Pages
 Route::get('/services', [\App\Http\Controllers\PublicPageController::class, 'services'])->name('services');
@@ -98,6 +98,18 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/live-chat/conversations/{conversation}/send', [\App\Http\Controllers\Admin\LiveChatController::class, 'sendMessage'])->name('live-chat.send');
         Route::patch('/live-chat/conversations/{conversation}/status', [\App\Http\Controllers\Admin\LiveChatController::class, 'updateStatus'])->name('live-chat.update-status');
         
+        // Home page: text, contact details, before/after photos, testimonials
+        Route::prefix('homepage')->name('homepage.')->controller(\App\Http\Controllers\Admin\HomepageController::class)->group(function () {
+            Route::get('/', 'edit')->name('edit');
+            Route::put('/', 'update')->name('update');
+            Route::post('results', 'storeResult')->name('results.store');
+            Route::post('results/{result}/toggle', 'toggleResult')->name('results.toggle');
+            Route::delete('results/{result}', 'destroyResult')->name('results.destroy');
+            Route::post('testimonials', 'storeTestimonial')->name('testimonials.store');
+            Route::post('testimonials/{testimonial}/toggle', 'toggleTestimonial')->name('testimonials.toggle');
+            Route::delete('testimonials/{testimonial}', 'destroyTestimonial')->name('testimonials.destroy');
+        });
+
         // Banner Management
         Route::resource('banners', \App\Http\Controllers\Admin\BannerController::class);
         Route::post('banners/{banner}/toggle-status', [\App\Http\Controllers\Admin\BannerController::class, 'toggleStatus'])->name('banners.toggle-status');
@@ -164,8 +176,6 @@ Route::middleware(['auth'])->group(function () {
         // Orders
         Route::get('/orders', [\App\Http\Controllers\Customer\OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/create', [\App\Http\Controllers\Customer\OrderController::class, 'create'])->name('orders.create');
-        Route::get('/orders/create-wizard', [\App\Http\Controllers\Customer\OrderController::class, 'createWizard'])->name('orders.create-wizard');
-        Route::post('/orders', [\App\Http\Controllers\Customer\OrderController::class, 'store'])->name('orders.store');
         Route::get('/orders/{order}', [\App\Http\Controllers\Customer\OrderController::class, 'show'])->name('orders.show');
         Route::get('/orders/{order}/invoice', [\App\Http\Controllers\Customer\OrderController::class, 'invoice'])->name('orders.invoice');
         Route::post('/orders/{order}/cancel', [\App\Http\Controllers\Customer\OrderController::class, 'cancel'])->name('orders.cancel');

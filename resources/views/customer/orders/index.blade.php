@@ -380,37 +380,34 @@
             <div class="order-card-body">
                 <!-- Icon -->
                 <div class="order-icon">
-                    <i class="fas fa-tshirt"></i>
+                    <i class="fas fa-shoe-prints"></i>
                 </div>
                 
                 <!-- Order Info -->
                 <div class="order-info">
-                    <h3 class="order-title">Cuci Sepatu</h3>
+                    <h3 class="order-title">{{ $order->items->pluck('item_name')->join(', ') ?: $order->order_number }}</h3>
                     <p class="order-address">
-                        {{ Str::limit($order->pickup_address ?? 'Alamat Pickup', 40) }}
+                        {{ $order->order_number }}, {{ $order->handover_label }}
                     </p>
                     
                     <!-- Status Badge -->
                     @php
-                        $statusConfig = [
-                            'selesai' => ['icon' => 'check-circle', 'text' => 'Selesai', 'class' => 'success'],
-                            'dalam_pengerjaan' => ['icon' => 'cog', 'text' => 'Dalam Pengerjaan', 'class' => 'primary'],
-                            'diterima' => ['icon' => 'check', 'text' => 'Diterima', 'class' => 'primary'],
-                            'batal' => ['icon' => 'times-circle', 'text' => 'Dibatalkan', 'class' => 'danger'],
-                            'belum_dibayar' => ['icon' => 'clock', 'text' => 'Belum Dibayar', 'class' => 'warning'],
-                        ];
-                        $config = $statusConfig[$order->status] ?? ['icon' => 'info-circle', 'text' => ucfirst(str_replace('_', ' ', $order->status)), 'class' => 'secondary'];
+                        $config = match ($order->status) {
+                            'selesai' => ['icon' => 'check-circle', 'class' => 'success'],
+                            'batal' => ['icon' => 'times-circle', 'class' => 'danger'],
+                            default => ['icon' => 'clock', 'class' => 'primary'],
+                        };
                     @endphp
                     
                     <div class="order-status order-status-{{ $config['class'] }}">
                         <i class="fas fa-{{ $config['icon'] }}"></i>
-                        <span>{{ $config['text'] }}</span>
+                        <span>{{ $order->status_label }}</span>
                     </div>
                 </div>
                 
                 <!-- Price -->
                 <div class="order-price">
-                    Rp{{ number_format($order->final_amount, 0, ',', '.') }}
+                    @if($order->payment_status === 'belum_dihitung')<small>Perkiraan</small><br>Rp{{ number_format($order->estimatedTotal(), 0, ',', '.') }}@else Rp{{ number_format($order->final_amount, 0, ',', '.') }}@endif
                 </div>
             </div>
             

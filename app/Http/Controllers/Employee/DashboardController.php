@@ -17,7 +17,7 @@ class DashboardController extends Controller
             ->where('status', 'diterima')
             ->count();
         $processingOrders = Order::where('employee_id', $employee->id)
-            ->whereIn('status', ['dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'])
+            ->whereIn('status', Order::PROCESSING_STATUSES)
             ->count();
         $completedOrders = Order::where('employee_id', $employee->id)
             ->where('status', 'selesai')

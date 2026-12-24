@@ -16,8 +16,10 @@ class ServiceController extends Controller
             ->when(request('status'), function ($query, $status) {
                 $query->where('status', $status);
             })
+            ->orderBy('status')
+            ->orderBy('sort_order')
             ->orderBy('name')
-            ->paginate(10);
+            ->paginate(15);
 
         return view('admin.services.index', compact('services'));
     }
@@ -37,6 +39,10 @@ class ServiceController extends Controller
             'price_per_piece' => 'nullable|numeric|min:0',
             'estimated_time' => 'required|integer|min:1',
             'estimated_unit' => 'required|in:hours,days',
+            'category' => 'nullable|string|max:50',
+            'price_from' => 'nullable|boolean',
+            'estimate_label' => 'nullable|string|max:50',
+            'sort_order' => 'nullable|integer|min:0|max:9999',
             'status' => 'nullable|in:active,inactive',
         ], [
             'estimated_time.required' => 'Estimasi waktu wajib diisi.',
@@ -66,6 +72,10 @@ class ServiceController extends Controller
             'estimated_time' => $validated['estimated_time'],
             'estimated_unit' => $validated['estimated_unit'],
             'estimated_hours' => $estimatedHours,
+            'category' => $validated['category'] ?? null,
+            'price_from' => $request->boolean('price_from'),
+            'estimate_label' => $validated['estimate_label'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? 100,
             'status' => $validated['status'],
         ]);
 
@@ -88,6 +98,10 @@ class ServiceController extends Controller
             'price_per_piece' => 'nullable|numeric|min:0',
             'estimated_time' => 'required|integer|min:1',
             'estimated_unit' => 'required|in:hours,days',
+            'category' => 'nullable|string|max:50',
+            'price_from' => 'nullable|boolean',
+            'estimate_label' => 'nullable|string|max:50',
+            'sort_order' => 'nullable|integer|min:0|max:9999',
             'status' => 'required|in:active,inactive',
         ], [
             'estimated_time.required' => 'Estimasi waktu wajib diisi.',
@@ -114,6 +128,10 @@ class ServiceController extends Controller
             'estimated_time' => $validated['estimated_time'],
             'estimated_unit' => $validated['estimated_unit'],
             'estimated_hours' => $estimatedHours,
+            'category' => $validated['category'] ?? null,
+            'price_from' => $request->boolean('price_from'),
+            'estimate_label' => $validated['estimate_label'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? 100,
             'status' => $validated['status'],
         ]);
 

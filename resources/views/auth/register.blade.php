@@ -360,10 +360,13 @@
         <div class="auth-form-side">
             <a href="/" class="auth-brand d-block mb-4">
                 <!-- Logo biru untuk register page (background putih) -->
-                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Logo" style="height: 40px; width: auto;">
+                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Logo" style="height: 64px; width: auto;">
             </a>
             
             <h1 class="auth-title">Buat Akun Baru</h1>
+            @if(session('order_waiting') || session()->has('order_draft'))
+                <div class="alert alert-info">Pesananmu tersimpan. Masuk atau daftar dulu untuk menyelesaikannya.</div>
+            @endif
            
             
             <!-- Error Alert -->
@@ -420,18 +423,6 @@
                     Daftar Sekarang
                 </button>
 
-                <div class="auth-divider">
-                    <span>atau daftar dengan</span>
-                </div>
-
-                <div class="social-buttons">
-                    <button type="button" class="btn-social">
-                        <i class="fab fa-google text-danger"></i> Google
-                    </button>
-                    <button type="button" class="btn-social">
-                        <i class="fas fa-phone text-success"></i> No. Telepon
-                    </button>
-                </div>
                 
                 <div class="auth-footer">
                     Sudah punya akun? <a href="{{ route('login') }}">Masuk disini</a>

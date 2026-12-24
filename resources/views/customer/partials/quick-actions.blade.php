@@ -19,38 +19,12 @@
             <span class="quick-action-label">Lacak Pesanan</span>
         </a>
 
-        {{-- Cuci Kilat --}}
-        <a href="{{ route('customer.orders.create', ['service' => 'express']) }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
-                <i class="fas fa-bolt"></i>
-                <span class="quick-action-badge">CEPAT</span>
-            </div>
-            <span class="quick-action-label">Cuci Kilat</span>
-        </a>
-
-        {{-- Dry Clean --}}
-        <a href="{{ route('customer.orders.create', ['service' => 'dry-clean']) }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
-                <i class="fas fa-tshirt"></i>
-            </div>
-            <span class="quick-action-label">Dry Clean</span>
-        </a>
-
-        {{-- Setrika --}}
-        <a href="{{ route('customer.orders.create', ['service' => 'iron']) }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);">
-                <i class="fas fa-fire"></i>
-            </div>
-            <span class="quick-action-label">Setrika</span>
-        </a>
-
-        {{-- Antar Jemput --}}
-        <a href="{{ route('customer.orders.create', ['pickup' => true]) }}" class="quick-action-item">
+        {{-- Alamat --}}
+        <a href="{{ route('customer.addresses.index') }}" class="quick-action-item">
             <div class="quick-action-icon" style="background: linear-gradient(135deg, #0f766e 0%, #0f766e 100%);">
-                <i class="fas fa-truck"></i>
-                <span class="quick-action-badge">GRATIS</span>
+                <i class="fas fa-map-marker-alt"></i>
             </div>
-            <span class="quick-action-label">Antar Jemput</span>
+            <span class="quick-action-label">Alamat</span>
         </a>
 
         {{-- Riwayat --}}

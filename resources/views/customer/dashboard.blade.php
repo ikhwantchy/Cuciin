@@ -18,7 +18,7 @@
 
         {{-- Greeting --}}
         <div class="mobile-greeting">
-            <h1>Halo, {{ auth()->user()->name }}! 👋</h1>
+            <h1>Halo, {{ auth()->user()->name }}!</h1>
             <p>Selamat datang kembali di Dosbros. Berikut ringkasan pesanan Anda.</p>
         </div>
 
@@ -70,13 +70,6 @@
                     </div>
                     <span>Lacak Pesanan</span>
                 </a>
-                <a href="{{ route('customer.orders.create') }}" class="mobile-service-item">
-                    <div class="mobile-service-icon green">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span class="service-badge">CEPAT</span>
-                    </div>
-                    <span>Cuci Kilat</span>
-                </a>
                 <a href="{{ route('customer.orders.index') }}" class="mobile-service-item">
                     <div class="mobile-service-icon purple">
                         <i class="fa-solid fa-history"></i>
@@ -86,7 +79,6 @@
                 <a href="{{ route('customer.addresses.index') }}" class="mobile-service-item">
                     <div class="mobile-service-icon pink">
                         <i class="fa-solid fa-map-marker-alt"></i>
-                        <span class="service-badge green">GRATIS</span>
                     </div>
                     <span>Alamat</span>
                 </a>
@@ -106,7 +98,7 @@
         @include('customer.partials.promo-carousel')
         
         <div>
-            <h1 class="page-title">Halo, {{ auth()->user()->name }}! 👋</h1>
+            <h1 class="page-title">Halo, {{ auth()->user()->name }}!</h1>
             <p class="page-subtitle">Selamat datang kembali di Dosbros. Berikut ringkasan pesanan Anda.</p>
 
             {{-- Stats Grid --}}

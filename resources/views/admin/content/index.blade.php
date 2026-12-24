@@ -526,11 +526,6 @@
     {{-- Tab Pills (inside card) --}}
     <div style="padding: 0 24px; background: white;">
         <div class="d-flex gap-2" style="padding-top: 16px;">
-            <button class="content-tab {{ $activeTab == 'banners' ? 'active' : '' }}" onclick="switchTab('banners')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'banners' ? '#047857' : '#f1f5f9' }}; color: {{ $activeTab == 'banners' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span>Banner Promo</span>
-                <span class="tab-count" style="background: {{ $activeTab == 'banners' ? 'rgba(255, 255, 255, 0.25)' : '#e2e8f0' }}; color: {{ $activeTab == 'banners' ? 'white' : '#64748b' }}; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; min-width: 20px; text-align: center;">{{ $banners->total() }}</span>
-            </button>
             <button class="content-tab {{ $activeTab == 'sliders' ? 'active' : '' }}" onclick="switchTab('sliders')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'sliders' ? '#047857' : '#f1f5f9' }}; color: {{ $activeTab == 'sliders' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-images"></i>
                 <span>Slider Login</span>

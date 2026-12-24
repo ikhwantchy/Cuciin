@@ -107,7 +107,7 @@
                                     <tr>
                                         <th style="min-width: 200px;">Nama Item</th>
                                         <th class="text-center" style="width: 150px;">Tarif</th>
-                                        <th class="text-center" style="width: 120px;">Qty/Berat</th>
+                                        <th class="text-center" style="width: 120px;">Jumlah</th>
                                         <th class="text-end" style="width: 120px;">Total</th>
                                         <th style="width: 50px;"></th>
                                     </tr>
@@ -272,8 +272,9 @@
                                     data-name="{{ $service->name }}" 
                                     data-type="{{ $service->type }}"
                                     data-price-kg="{{ $service->price_per_kg }}"
+                                    data-unit="{{ $service->unit }}"
                                     data-price-piece="{{ $service->price_per_piece }}">
-                                {{ $service->name }} - {{ ucfirst($service->type) }} (Rp {{ number_format($service->type == 'kg' ? $service->price_per_kg : $service->price_per_piece) }})
+                                {{ $service->name }} ({{ $service->price_from ? 'mulai ' : '' }}Rp {{ number_format($service->price, 0, ',', '.') }}/{{ $service->unit }})
                             </option>
                         @endforeach
                     </select>
@@ -345,11 +346,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <input type="hidden" name="items[${itemIndex}][service_id]" value="${serviceId}">
                     <div class="d-flex align-items-center gap-3">
                         <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #ecfdf5;">
-                            <i class="fa-solid fa-jug-detergent"></i>
+                            <i class="fa-solid fa-shoe-prints"></i>
                         </div>
                         <div>
                             <h6 class="mb-0 fw-bold text-dark small">${serviceName}</h6>
-                            <small class="text-muted service-type" style="font-size: 0.75rem;">${serviceType.charAt(0).toUpperCase() + serviceType.slice(1)} Service</small>
+                            <small class="text-muted service-type" style="font-size: 0.75rem;">per ${selectedOption.dataset.unit}</small>
                         </div>
                     </div>
                 </td>
@@ -359,9 +360,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <input 
                             type="number" 
                             name="items[${itemIndex}][price]" 
-                            class="form-control border-start-0 text-center fw-bold bg-light item-price" 
+                            class="form-control border-start-0 text-center fw-bold item-price" 
                             value="${price}"
-                            readonly
                             required
                         >
                     </div>
@@ -421,11 +421,11 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.replaceWith(input.cloneNode(true));
         });
 
-        document.querySelectorAll('.item-quantity').forEach(input => {
+        document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
             input.addEventListener('input', calculateTotal);
         });
     }

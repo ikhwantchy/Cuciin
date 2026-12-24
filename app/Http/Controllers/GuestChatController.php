@@ -206,35 +206,7 @@ class GuestChatController extends Controller
      */
     private function getBotReply($message)
     {
-        $message = strtolower($message);
-
-        // Harga
-        if (str_contains($message, 'harga') || str_contains($message, 'biaya') || str_contains($message, 'tarif')) {
-            return "Berikut harga layanan kami:\n\n• Cuci Aja: Rp 5.000/kg\n• Cuci + Setrika: Rp 7.000/kg\n• Setrika Aja: Rp 4.000/kg\n\nMinimal order 3kg. Gratis antar-jemput! 🚚";
-        }
-
-        // Jam operasional
-        if (str_contains($message, 'jam') || str_contains($message, 'buka') || str_contains($message, 'tutup') || str_contains($message, 'operasional')) {
-            return "Jam operasional kami:\n\n• Senin - Jumat: 08:00 - 20:00\n• Sabtu: 08:00 - 18:00\n• Minggu: 09:00 - 17:00\n\nSiap melayani Anda! ⏰";
-        }
-
-        // Cara pesan
-        if (str_contains($message, 'pesan') || str_contains($message, 'order') || str_contains($message, 'cara')) {
-            return "Cara pemesanan mudah:\n\n1. Daftar/Login di website\n2. Pilih layanan yang diinginkan\n3. Tentukan jadwal jemput\n4. Kami akan jemput sepatu Anda\n5. Selesai! Tinggal tunggu bersih 😊";
-        }
-
-        // Lokasi
-        if (str_contains($message, 'lokasi') || str_contains($message, 'alamat') || str_contains($message, 'dimana')) {
-            return "Kami berlokasi di Bogor, Jawa Barat.\n\nLayanan antar-jemput gratis untuk area Bogor dan sekitarnya! 📍";
-        }
-
-        // Pembayaran
-        if (str_contains($message, 'bayar') || str_contains($message, 'payment') || str_contains($message, 'transfer')) {
-            return "Metode pembayaran:\n\n• QRIS\n• Transfer Bank (BCA, BNI, BRI, Mandiri)\n• Cash On Delivery (COD)\n\nPembayaran aman dan mudah! 💳";
-        }
-
-        // Default - forward to admin
-        return "Terima kasih atas pertanyaan Anda. Admin kami akan segera membalas pesan Anda. Mohon ditunggu ya! 🙏";
+        return app(\App\Services\ChatBotService::class)->publicReply($message)
+            ?? 'Terima kasih atas pertanyaan Anda. Admin kami akan segera membalas pesan Anda.';
     }
 }
-

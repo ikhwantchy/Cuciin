@@ -16,7 +16,13 @@
             <dd class="col-sm-9">{{ $order->customer->phone ?? '-' }}</dd>
             <dt class="col-sm-3">Alamat</dt>
             <dd class="col-sm-9">{{ $order->address->full_address ?? $order->customer->address ?? '-' }}</dd>
-            <dt class="col-sm-3">Jemput</dt>
+            <dt class="col-sm-3">Penyerahan</dt>
+            <dd class="col-sm-9">{{ $order->handover_label }}</dd>
+            @if($order->address?->detail_location)
+            <dt class="col-sm-3">Patokan</dt>
+            <dd class="col-sm-9">{{ $order->address->detail_location }}</dd>
+            @endif
+            <dt class="col-sm-3">Jadwal</dt>
             <dd class="col-sm-9">{{ $order->pickup_date ? \Carbon\Carbon::parse($order->pickup_date)->format('d/m/Y') : '-' }} {{ $order->pickup_time }}</dd>
             <dt class="col-sm-3">Metode pembayaran</dt>
             <dd class="col-sm-9">{{ $order->payment_method_label }}</dd>
@@ -27,7 +33,7 @@
         <ul class="list-group mb-3">
             @foreach($order->items as $item)
                 <li class="list-group-item d-flex justify-content-between">
-                    <span>{{ $item->item_name }} ({{ $item->amount_label }})</span>
+                    <span>{{ $item->item_name }} ({{ $item->amount_label }}{{ $item->material ? ', ' . $item->material : '' }})</span>
                     <span>Rp {{ number_format($item->total_price, 0, ',', '.') }}</span>
                 </li>
             @endforeach

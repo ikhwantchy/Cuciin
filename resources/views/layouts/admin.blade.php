@@ -17,7 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     {{-- Admin Custom Styles --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/admin-DG1rFqOU.css') }}">
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     
     {{-- CRITICAL MOBILE CSS - INLINE --}}
     <style>
@@ -309,9 +309,6 @@
     {{-- Bootstrap JS --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    {{-- Admin Custom Scripts --}}
-    <script src="{{ asset('build/assets/admin-08NUN50T.js') }}"></script>
-    
     {{-- Mobile Sidebar Script --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -379,15 +376,15 @@
     @if(session('success'))
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                showNotificationModal('{{ session('success') }}', 'success');
+                showNotificationModal(@json(session('success')), 'success');
             });
         </script>
     @endif
 
-    @if(session('error'))
+    @if(session('error') || $errors->any())
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                showNotificationModal('{{ session('error') }}', 'error');
+                showNotificationModal(@json(session('error') ?? $errors->first()), 'error');
             });
         </script>
     @endif

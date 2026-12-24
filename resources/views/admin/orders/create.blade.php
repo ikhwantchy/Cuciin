@@ -179,19 +179,17 @@
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Status Pesanan</label>
                             <select name="status" class="form-select border bg-light fw-medium">
-                                <option value="menunggu_penjemputan">Menunggu Penjemputan</option>
-                                <option value="sedang_dijemput">Sedang Dijemput</option>
-                                <option value="sedang_ditimbang" selected>Sedang Ditimbang</option>
-                                <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
-                                <option value="dalam_proses">Dalam Proses</option>
+                                @foreach(\App\Models\Order::STATUSES as $value => $label)
+                                    @continue($value === 'batal')
+                                    <option value="{{ $value }}" @selected(old('status', 'dalam_pengerjaan') === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Status Pembayaran</label>
                             <select name="payment_status" class="form-select border bg-light fw-medium">
-                                <option value="belum_dihitung" selected>Belum Dihitung</option>
-                                <option value="belum_dibayar">Belum Dibayar</option>
+                                <option value="belum_dibayar" selected>Belum Dibayar</option>
                                 <option value="lunas">Lunas</option>
                             </select>
                         </div>
@@ -219,7 +217,7 @@
                                                class="form-control text-end fw-bold" 
                                                placeholder="0"
                                                min="0"
-                                               step="1000">
+                                               step="any">
                                     </div>
                                     <small class="text-muted d-block mt-1">
                                         <i class="fa-solid fa-info-circle"></i> Masukkan nominal uang yang diterima

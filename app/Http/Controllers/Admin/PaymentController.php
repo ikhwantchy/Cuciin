@@ -5,12 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\Order;
+use App\Services\OrderPaymentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class PaymentController extends Controller
 {
+    public function __construct(protected OrderPaymentService $payments)
+    {
+    }
+
     public function index(Request $request)
     {
         // Get filter parameters
@@ -51,6 +56,11 @@ class PaymentController extends Controller
             });
         }
 
+        // Apply payment status filter (based on order payment_status)
+        if ($paymentStatus) {
+            $paymentsQuery->whereHas('order', fn ($q) => $q->where('payment_status', $paymentStatus));
+        }
+
         // Get payments
         $payments = $paymentsQuery->orderBy('payment_date', 'desc')
             ->orderBy('created_at', 'desc')
@@ -58,18 +68,18 @@ class PaymentController extends Controller
             ->appends($request->all());
 
         // Calculate KPI metrics
-        $totalPayments = (clone $paymentsQuery)->sum('amount');
+        $totalPayments = (clone $paymentsQuery)->where('status', 'paid')->sum('amount');
         $totalTransactions = (clone $paymentsQuery)->count();
 
         // Get unpaid orders total
-        $unpaidOrdersQuery = Order::where('payment_status', 'unpaid');
+        $unpaidOrdersQuery = Order::whereIn('payment_status', Order::UNPAID_STATUSES)->where('status', '!=', 'batal');
         if ($startDate && $endDate) {
             $unpaidOrdersQuery->whereBetween('order_date', [$startDate, $endDate]);
         }
         $totalUnpaid = $unpaidOrdersQuery->sum('final_amount');
 
         // Get fully paid orders count
-        $paidOrdersQuery = Order::where('payment_status', 'paid');
+        $paidOrdersQuery = Order::where('payment_status', 'lunas');
         if ($startDate && $endDate) {
             $paidOrdersQuery->whereBetween('order_date', [$startDate, $endDate]);
         }
@@ -80,16 +90,6 @@ class PaymentController extends Controller
             ->distinct()
             ->whereNotNull('payment_method')
             ->pluck('payment_method');
-
-        // Apply payment status filter (based on order payment_status)
-        if ($paymentStatus) {
-            $payments->getCollection()->transform(function ($payment) use ($paymentStatus) {
-                if ($payment->order && $payment->order->payment_status == $paymentStatus) {
-                    return $payment;
-                }
-                return null;
-            })->filter();
-        }
 
         return view('admin.payments.index', compact(
             'payments',
@@ -111,7 +111,7 @@ class PaymentController extends Controller
     {
         // Get orders that are not fully paid
         $orders = Order::with('customer')
-            ->whereIn('payment_status', ['unpaid', 'partial'])
+            ->whereIn('payment_status', Order::UNPAID_STATUSES)
             ->orderBy('order_date', 'desc')
             ->get();
 
@@ -123,7 +123,7 @@ class PaymentController extends Controller
         $request->validate([
             'order_id' => 'required|exists:orders,id',
             'amount' => 'required|numeric|min:1',
-            'payment_method' => 'required|in:cash,transfer,ewallet',
+            'payment_method' => 'required|in:cash,transfer,ewallet,cod,qris,virtual_account',
             'payment_date' => 'required|date',
             'notes' => 'nullable|string|max:500'
         ], [
@@ -155,7 +155,7 @@ class PaymentController extends Controller
             ]);
 
             // Update order payment status
-            $this->updateOrderPaymentStatus($order);
+            $this->payments->refreshStatus($order);
 
             DB::commit();
 
@@ -168,6 +168,11 @@ class PaymentController extends Controller
         }
     }
 
+    public function show(Payment $payment)
+    {
+        return redirect()->route('admin.orders.show', $payment->order_id);
+    }
+
     public function edit(Payment $payment)
     {
         $payment->load('order.customer');
@@ -175,7 +180,7 @@ class PaymentController extends Controller
         // Get orders that are not fully paid (including current order)
         $orders = Order::with('customer')
             ->where(function ($query) use ($payment) {
-                $query->whereIn('payment_status', ['unpaid', 'partial'])
+                $query->whereIn('payment_status', Order::UNPAID_STATUSES)
                       ->orWhere('id', $payment->order_id);
             })
             ->orderBy('order_date', 'desc')
@@ -189,7 +194,7 @@ class PaymentController extends Controller
         $request->validate([
             'order_id' => 'required|exists:orders,id',
             'amount' => 'required|numeric|min:1',
-            'payment_method' => 'required|in:cash,transfer,ewallet',
+            'payment_method' => 'required|in:cash,transfer,ewallet,cod,qris,virtual_account',
             'payment_date' => 'required|date',
             'notes' => 'nullable|string|max:500'
         ], [
@@ -213,7 +218,7 @@ class PaymentController extends Controller
             $payment->update([
                 'order_id' => $request->order_id,
                 'amount' => $request->amount,
-                'paid_amount' => $request->amount,
+                'paid_amount' => $payment->status === 'paid' ? $request->amount : 0,
                 'remaining_amount' => max(0, $order->final_amount - $request->amount),
                 'payment_method' => $request->payment_method,
                 'payment_date' => $request->payment_date,
@@ -224,11 +229,11 @@ class PaymentController extends Controller
             if ($oldOrderId != $request->order_id) {
                 $oldOrder = Order::find($oldOrderId);
                 if ($oldOrder) {
-                    $this->updateOrderPaymentStatus($oldOrder);
+                    $this->payments->refreshStatus($oldOrder);
                 }
             }
             
-            $this->updateOrderPaymentStatus($order);
+            $this->payments->refreshStatus($order);
 
             DB::commit();
 
@@ -250,7 +255,7 @@ class PaymentController extends Controller
 
             // Update order payment status after deletion
             if ($order) {
-                $this->updateOrderPaymentStatus($order);
+                $this->payments->refreshStatus($order);
             }
 
             DB::commit();
@@ -261,25 +266,6 @@ class PaymentController extends Controller
             DB::rollBack();
             return back()->with('error', 'Terjadi kesalahan saat menghapus pembayaran: ' . $e->getMessage());
         }
-    }
-
-    /**
-     * Update order payment status based on total payments
-     */
-    private function updateOrderPaymentStatus(Order $order)
-    {
-        $totalPaid = $order->payments()->sum('amount');
-        $finalAmount = $order->final_amount;
-
-        if ($totalPaid >= $finalAmount) {
-            $order->payment_status = 'paid';
-        } elseif ($totalPaid > 0) {
-            $order->payment_status = 'partial';
-        } else {
-            $order->payment_status = 'unpaid';
-        }
-
-        $order->save();
     }
 
     /**

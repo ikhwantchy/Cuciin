@@ -78,7 +78,7 @@ class ReportController extends Controller
 
         $newCustomers = Customer::whereBetween('created_at', [$startDate, $endDate])->count();
 
-        $unpaidAmount = (clone $ordersQuery)->whereIn('payment_status', ['belum_dibayar', 'ditolak'])->sum('final_amount');
+        $unpaidAmount = (clone $ordersQuery)->whereIn('payment_status', Order::UNPAID_STATUSES)->where('status', '!=', 'batal')->sum('final_amount');
 
         // Order status breakdown (NEW 5-status system)
         $statusBreakdown = [
@@ -212,7 +212,7 @@ class ReportController extends Controller
                     $services = $order->items->count() > 1 ? 'Multi Layanan' : 'N/A';
                 }
 
-                $paymentMethod = $order->payments->first()->payment_method ?? 'N/A';
+                $paymentMethod = $order->payments->first()->payment_method ?? $order->payment_method ?? 'N/A';
                 $completedDate = $order->delivery_date ?? ($order->pickup_date ?? '');
 
                 fputcsv($file, [

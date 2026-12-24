@@ -26,14 +26,14 @@ Thumbs.db
 # Development & Debug Files (DO NOT DEPLOY)
 *.php.bak
 *_temp.css
-check-*.php
-debug-*.php
-debug_*.php
-quick-*.php
-reset_*.php
-simulate-*.php
-update-*.php
-update_*.php
+/check-*.php
+/debug-*.php
+/debug_*.php
+/quick-*.php
+/reset_*.php
+/simulate-*.php
+/update-*.php
+/update_*.php
 run-*.bat
 
 # Archives & Compressed Files (DO NOT DEPLOY)

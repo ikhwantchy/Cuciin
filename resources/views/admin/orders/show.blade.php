@@ -7,6 +7,8 @@
     
     <form action="{{ route('admin.orders.weigh.store', $order) }}" method="POST" id="weighingForm">
         @csrf
+        <input type="hidden" name="original_status" value="{{ $order->status }}">
+        <input type="hidden" name="original_payment_status" value="{{ $order->payment_status }}">
         <div class="row g-4">
             {{-- LEFT COLUMN: Invoice & Items --}}
             <div class="col-lg-8">
@@ -48,8 +50,8 @@
                                         </p>
                                     </div>
                                     <div class="col-auto">
-                                        <small class="text-uppercase opacity-75 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kasir</small>
-                                        <p class="mb-0 fw-medium mt-1">{{ $order->employee->name ?? 'Admin' }}</p>
+                                        <small class="text-uppercase opacity-75 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Petugas</small>
+                                        <p class="mb-0 fw-medium mt-1">{{ $order->employee->name ?? 'Belum ditetapkan' }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -108,7 +110,7 @@
                                                     type="number" 
                                                     name="items[{{ $index }}][price]" 
                                                     class="form-control border-start-0 text-center fw-bold bg-light item-price" 
-                                                    value="{{ $item->service->type == 'kg' ? ($item->service->price_per_kg ?? 0) : ($item->service->price_per_piece ?? 0) }}"
+                                                    value="{{ $item->price_per_unit > 0 ? $item->price_per_unit : ($item->service->type == 'piece' ? $item->service->price_per_piece : ($item->service->price_per_kg ?? $item->service->price_per_piece)) ?? 0 }}"
                                                     readonly
                                                     required
                                                 >
@@ -117,20 +119,21 @@
                                         <td class="text-center">
                                             @php
                                                 // Get the correct value based on service type
+                                                // Unweighed kg items stay empty so the weight is never guessed.
                                                 $displayQty = ($item->service->type ?? 'kg') == 'piece' 
                                                     ? $item->quantity 
-                                                    : ($item->weight > 0 ? $item->weight : $item->quantity);
+                                                    : ($item->weight > 0 ? (float) $item->weight : '');
                                             @endphp
                                             <input 
                                                 type="number" 
                                                 name="items[{{ $index }}][quantity]" 
                                                 class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
                                                 style="background-color: #eff6ff;"
-                                                step="{{ $item->service->type == 'piece' ? '1' : '0.1' }}" 
+                                                step="{{ $item->service->type == 'piece' ? '1' : 'any' }}" 
                                                 min="{{ $item->service->type == 'piece' ? '1' : '0.1' }}" 
                                                 value="{{ old('items.'.$index.'.quantity', $displayQty) }}"
-                                                required
-                                                placeholder="0"
+                                                {{ $order->status === 'batal' ? '' : 'required' }}
+                                                placeholder="{{ $item->service->type == 'piece' ? '0' : 'kg' }}"
                                             >
                                         </td>
                                         <td class="text-end">
@@ -226,7 +229,7 @@
                              </div>
                              <div class="text-end">
                                 <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3">
-                                    {{ ucfirst($order->status) }}
+                                    {{ $order->status_label }}
                                 </span>
                              </div>
                         </div>
@@ -235,24 +238,19 @@
 
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Update Status Pesanan</label>
-                            <select name="status" class="form-select border bg-light fw-medium">
-                                <option value="diterima" {{ $order->status == 'diterima' ? 'selected' : '' }}>Diterima</option>
-                                <option value="dalam_pengerjaan" {{ $order->status == 'dalam_pengerjaan' ? 'selected' : '' }}>Dalam Pengerjaan</option>
-                                <option value="siap_diambil_diantar" {{ $order->status == 'siap_diambil_diantar' ? 'selected' : '' }}>Siap Diambil/Diantar</option>
-                                <option value="dalam_pengantaran" {{ $order->status == 'dalam_pengantaran' ? 'selected' : '' }}>Dalam Pengantaran</option>
-                                <option value="selesai" {{ $order->status == 'selesai' ? 'selected' : '' }}>Selesai</option>
-                                <option value="batal" {{ $order->status == 'batal' ? 'selected' : '' }}>Dibatalkan</option>
+                            <select name="status" id="orderStatusSelect" class="form-select border bg-light fw-medium">
+                                @foreach(\App\Models\Order::STATUSES as $value => $label)
+                                    <option value="{{ $value }}" @selected(old('status', $order->status) === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Update Status Pembayaran</label>
                             <select name="payment_status" class="form-select border bg-light fw-medium">
-                                <option value="belum_dihitung" {{ $order->payment_status == 'belum_dihitung' ? 'selected' : '' }}>Belum Dihitung</option>
-                                <option value="belum_dibayar" {{ $order->payment_status == 'belum_dibayar' ? 'selected' : '' }}>Belum Dibayar</option>
-                                <option value="menunggu_verifikasi" {{ $order->payment_status == 'menunggu_verifikasi' ? 'selected' : '' }}>Menunggu Verifikasi</option>
-                                <option value="lunas" {{ $order->payment_status == 'lunas' ? 'selected' : '' }}>Lunas</option>
-                                <option value="ditolak" {{ $order->payment_status == 'ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                @foreach(\App\Models\Order::PAYMENT_STATUSES as $value => $label)
+                                    <option value="{{ $value }}" @selected(old('payment_status', $order->payment_status) === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -262,63 +260,36 @@
                             // Detect if order is ONLINE (created by customer) or OFFLINE (created by admin)
                             // Online orders: customer creates via their dashboard, payment via Midtrans
                             // Offline orders: admin creates, payment can be cash/manual
-                            $isOnlineOrder = $order->customer && !$order->employee_id; // Customer order without employee
+                            $isOnlineOrder = $order->isOnline();
                         @endphp
                         
+                        @php $isCash = $order->payment_method == 'cash' || (!$order->payment_method && $order->paid_amount); @endphp
                         @if(!$isOnlineOrder)
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Metode Pembayaran (Offline)</label>
                             <select name="payment_method" id="paymentMethodSelect" class="form-select border bg-light fw-medium">
                                 <option value="">Belum Dipilih</option>
-                                <option value="qris" {{ $order->midtrans_payment_type == 'qris' ? 'selected' : '' }}>QRIS</option>
-                                <option value="cash" {{ ($order->paid_amount && !$order->midtrans_payment_type) ? 'selected' : '' }}>Cash</option>
+                                <option value="qris" {{ $order->payment_method == 'qris' ? 'selected' : '' }}>QRIS</option>
+                                <option value="cash" {{ $isCash ? 'selected' : '' }}>Cash</option>
                             </select>
                         </div>
                         @else
                         <div class="mb-3">
-                            <div class="alert alert-info" style="font-size: 0.875rem; padding: 0.75rem;">
-                                <i class="fa-solid fa-info-circle"></i> 
-                                <strong>Order Online:</strong> Customer akan memilih metode pembayaran sendiri melalui aplikasi.
-                            </div>
+                            <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Metode Pembayaran (Online)</label>
+                            <div class="p-2 bg-light rounded border fw-medium">{{ $order->payment_method_label }}</div>
+                            <small class="text-muted">Dipilih pelanggan lewat aplikasi.</small>
                         </div>
                         @endif
 
                         {{-- QRIS Payment Fields --}}
-                        <div id="qrisPaymentFields" style="display: {{ $order->midtrans_payment_type == 'qris' ? 'block' : 'none' }};">
-                            <div class="card bg-light border-0 p-3 mb-3">
-                                <div id="qrisLoading" class="text-center py-3" style="display: none;">
-                                    <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                        <span class="visually-hidden">Loading...</span>
-                                    </div>
-                                    <p class="small text-muted mt-2 mb-0">Generating QR Code...</p>
-                                </div>
-
-                                <div id="qrisDisplay" style="display: {{ $order->midtrans_transaction_id ? 'block' : 'none' }};">
-                                    <div class="text-center mb-2">
-                                        <div id="qrCodeContainer" class="bg-white p-3 rounded border d-inline-block">
-                                            <!-- QR Code will be inserted here -->
-                                        </div>
-                                    </div>
-                                    <div class="alert alert-info py-2 small mb-2">
-                                        <i class="fa-solid fa-qrcode"></i> Scan QR Code dengan aplikasi pembayaran
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="small text-muted">Status:</span>
-                                        <span id="qrisStatus" class="badge bg-warning">Menunggu Pembayaran</span>
-                                    </div>
-                                    <button type="button" id="checkQrisBtn" class="btn btn-sm btn-outline-primary w-100 mt-2">
-                                        <i class="fa-solid fa-sync"></i> Cek Status
-                                    </button>
-                                </div>
-
-                                <div id="qrisError" class="alert alert-danger py-2 small" style="display: none;">
-                                    <i class="fa-solid fa-exclamation-triangle"></i> <span id="qrisErrorMessage"></span>
-                                </div>
-                            </div>
+                        <div id="qrisPaymentFields" class="mb-3" style="display: {{ $order->payment_method == 'qris' && !$isOnlineOrder && $order->payment_status != 'lunas' ? 'block' : 'none' }};">
+                            <button type="button" id="showQrisBtn" class="btn btn-sm btn-outline-primary w-100">
+                                <i class="fa-solid fa-qrcode"></i> Tampilkan QR
+                            </button>
                         </div>
 
                         {{-- Cash Payment Fields --}}
-                        <div id="cashPaymentFields" style="display: {{ ($order->paid_amount && !$order->midtrans_payment_type) ? 'block' : 'none' }};">
+                        <div id="cashPaymentFields" style="display: {{ $isCash && !$isOnlineOrder ? 'block' : 'none' }};">
                             <div class="card bg-light border-0 p-3 mb-3">
                                 <div class="mb-2">
                                     <label class="form-label small fw-bold mb-1">Nominal Dibayar</label>
@@ -331,7 +302,7 @@
                                                value="{{ $order->paid_amount }}"
                                                placeholder="0"
                                                min="0"
-                                               step="1000">
+                                               step="any">
                                     </div>
                                 </div>
                                 <div class="mb-0">
@@ -356,8 +327,27 @@
                         </div>
                     </div>
                 </div>
+
+                {{-- The fields below belong to #assignEmployeeForm, outside this form --}}
+                <div class="card border-0 shadow-sm rounded-4 mt-4">
+                    <div class="card-body p-4">
+                        <label for="employeeSelect" class="form-label small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Petugas / Kurir</label>
+                        <select name="employee_id" id="employeeSelect" form="assignEmployeeForm" class="form-select border bg-light fw-medium mb-2">
+                            <option value="">Belum ditetapkan</option>
+                            @foreach($employees as $employee)
+                                <option value="{{ $employee->id }}" @selected($order->employee_id === $employee->id)>{{ $employee->name }}{{ $employee->position ? ' - ' . $employee->position : '' }}</option>
+                            @endforeach
+                        </select>
+                        <small class="text-muted d-block mb-3">Order dan tombol konfirmasi COD muncul di akun petugas ini.</small>
+                        <button type="submit" form="assignEmployeeForm" class="btn btn-outline-primary w-100 rounded-3">Tetapkan</button>
+                    </div>
+                </div>
             </div>
         </div>
+    </form>
+    <form action="{{ route('admin.orders.assign-employee', $order) }}" method="POST" id="assignEmployeeForm">
+        @csrf
+        @method('PUT')
     </form>
 </div>
 
@@ -415,6 +405,9 @@
 
                 {{-- QR Code Display --}}
                 <div id="qrisModalDisplay" style="display: none;">
+                    <div id="qrisSimulationNote" class="bg-warning text-dark rounded-3 p-2 mb-3 small fw-bold" style="display: none;">
+                        SIMULASI: Midtrans belum aktif, QR ini tidak bisa dibayar. Ubah Status Pembayaran ke Lunas setelah uang diterima.
+                    </div>
                     {{-- Success Icon --}}
                     <div class="mb-3">
                         <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white shadow-sm" style="width: 80px; height: 80px;">
@@ -544,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         name="items[${itemIndex}][quantity]" 
                         class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
                         style="background-color: #eff6ff;"
-                        step="${serviceType === 'piece' ? '1' : '0.1'}" 
+                        step="${serviceType === 'piece' ? '1' : 'any'}" 
                         min="${serviceType === 'piece' ? '1' : '0.1'}" 
                         value="0"
                         required
@@ -646,21 +639,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // QRIS Payment Handling - Define variables first
     const qrisPaymentFields = document.getElementById('qrisPaymentFields');
-    const qrisLoading = document.getElementById('qrisLoading');
-    const qrisDisplay = document.getElementById('qrisDisplay');
-    const qrisError = document.getElementById('qrisError');
-    const qrCodeContainer = document.getElementById('qrCodeContainer');
-    const checkQrisBtn = document.getElementById('checkQrisBtn');
+    document.getElementById('showQrisBtn')?.addEventListener('click', () => generateQRIS());
     let qrisCheckInterval;
 
-    // Debug: Check if elements are found
-    console.log('QRIS Elements Check:');
-    console.log('- qrisPaymentFields:', qrisPaymentFields);
-    console.log('- qrisLoading:', qrisLoading);
-    console.log('- qrisDisplay:', qrisDisplay);
-    console.log('- qrisError:', qrisError);
-    console.log('- qrCodeContainer:', qrCodeContainer);
-    console.log('- checkQrisBtn:', checkQrisBtn);
+    // An order can be cancelled before it was weighed.
+    document.getElementById('orderStatusSelect').addEventListener('change', function() {
+        document.querySelectorAll('.item-quantity').forEach(input => { input.required = this.value !== 'batal'; });
+    });
 
     // Payment Method Handler
     const paymentMethodSelect = document.getElementById('paymentMethodSelect');
@@ -671,7 +656,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (paymentMethodSelect) {
         paymentMethodSelect.addEventListener('change', function() {
-            console.log('Payment method changed to:', this.value); // Debug
             
             if (this.value === 'cash') {
                 if (cashPaymentFields) cashPaymentFields.style.display = 'block';
@@ -681,7 +665,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (qrisPaymentFields) qrisPaymentFields.style.display = 'block';
                 
                 // Always generate QRIS when selected
-                console.log('QRIS selected, generating...'); // Debug
                 generateQRIS();
             } else {
                 if (cashPaymentFields) cashPaymentFields.style.display = 'none';
@@ -691,7 +674,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function generateQRIS() {
-        console.log('generateQRIS called');
         
         // Check if modal exists
         const qrisModalElement = document.getElementById('qrisModal');
@@ -700,7 +682,6 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        console.log('Modal element found:', qrisModalElement);
 
         // Show modal
         const qrisModal = new bootstrap.Modal(qrisModalElement);
@@ -712,12 +693,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalError = document.getElementById('qrisModalError');
         const modalQrContainer = document.getElementById('qrCodeModalContainer');
 
-        console.log('Modal elements:', {
-            modalLoading,
-            modalDisplay,
-            modalError,
-            modalQrContainer
-        });
 
         if (!modalLoading || !modalDisplay || !modalError || !modalQrContainer) {
             console.error('Missing modal elements');
@@ -729,31 +704,27 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        console.log('Starting QRIS generation...');
         modalLoading.style.display = 'block';
         modalDisplay.style.display = 'none';
         modalError.style.display = 'none';
 
         const url = '{{ route("admin.orders.generate-qris", $order) }}';
-        console.log('Fetching:', url);
 
         fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Accept': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             }
         })
         .then(response => {
-            console.log('Response status:', response.status);
             return response.json();
         })
         .then(data => {
-            console.log('QRIS Response:', data);
             modalLoading.style.display = 'none';
             
             if (data.success) {
-                console.log('QR String:', data.qr_string);
                 
                 // Check if QRCode library is loaded
                 if (typeof QRCode === 'undefined') {
@@ -762,6 +733,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
                 
+                document.getElementById('qrisSimulationNote').style.display = data.simulation ? 'block' : 'none';
+
                 // Display QR Code in modal
                 modalQrContainer.innerHTML = '';
                 new QRCode(modalQrContainer, {
@@ -795,12 +768,12 @@ document.addEventListener('DOMContentLoaded', function() {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Accept': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             }
         })
         .then(response => response.json())
         .then(data => {
-            console.log('Status check:', data);
             if (data.success) {
                 const statusBadge = document.getElementById('qrisModalStatus');
                 

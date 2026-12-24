@@ -27,4 +27,16 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Service::class);
     }
+
+    /**
+     * What is billed: kilograms for weighed services, pieces otherwise.
+     */
+    public function getAmountLabelAttribute(): string
+    {
+        if (($this->service->type ?? 'kg') === 'piece') {
+            return $this->quantity . ' Pcs';
+        }
+
+        return $this->weight > 0 ? (float) $this->weight . ' Kg' : 'Belum ditimbang';
+    }
 }

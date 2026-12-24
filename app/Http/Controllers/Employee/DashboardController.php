@@ -24,7 +24,7 @@ class DashboardController extends Controller
             ->count();
         
         $recentOrders = Order::where('employee_id', $employee->id)
-            ->with('customer')
+            ->with(['customer', 'payments'])
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();

@@ -33,8 +33,9 @@ Route::post('/guest-chat/initiate', [\App\Http\Controllers\GuestChatController::
 Route::get('/guest-chat/conversation', [\App\Http\Controllers\GuestChatController::class, 'getConversation'])->name('guest-chat.conversation');
 Route::post('/guest-chat/send', [\App\Http\Controllers\GuestChatController::class, 'sendMessage'])->name('guest-chat.send');
 
-// Midtrans Webhook (No Auth Required - Midtrans will call this)
+// Midtrans Webhook (No Auth, No CSRF - called by Midtrans, verified by signature)
 Route::post('/midtrans/notification', [\App\Http\Controllers\MidtransWebhookController::class, 'handle'])->name('midtrans.notification');
+Route::post('/payment/webhook/midtrans', [\App\Http\Controllers\MidtransWebhookController::class, 'handle'])->name('payment.webhook.midtrans');
 
 // Public Pages
 Route::get('/services', [\App\Http\Controllers\PublicPageController::class, 'services'])->name('services');
@@ -42,11 +43,8 @@ Route::get('/contact', [\App\Http\Controllers\PublicPageController::class, 'cont
 
 Route::prefix('customer')->name('customer.')->group(function () {
     Route::get('/check-status', [\App\Http\Controllers\Customer\CheckStatusController::class, 'showForm'])->name('check-status');
-    Route::post('/check-status', [\App\Http\Controllers\Customer\CheckStatusController::class, 'checkStatus']);
+    Route::post('/check-status', [\App\Http\Controllers\Customer\CheckStatusController::class, 'checkStatus'])->name('check-status.search');
 });
-
-// Midtrans Callback (No Auth, No CSRF - Called by Midtrans Server)
-Route::post('/midtrans/notification', [\App\Http\Controllers\MidtransCallbackController::class, 'handle'])->name('midtrans.callback');
 
 // Protected Routes
 Route::middleware(['auth'])->group(function () {
@@ -75,6 +73,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('orders/{order}/update-weight', [\App\Http\Controllers\Admin\OrderController::class, 'updateWeight'])->name('orders.update-weight');
         Route::post('orders/{order}/generate-qris', [\App\Http\Controllers\Admin\OrderController::class, 'generateQris'])->name('orders.generate-qris');
         Route::post('orders/{order}/check-qris-status', [\App\Http\Controllers\Admin\OrderController::class, 'checkQrisStatus'])->name('orders.check-qris-status');
+        
+        Route::put('orders/{order}/employee', [\App\Http\Controllers\Admin\OrderController::class, 'assignEmployee'])->name('orders.assign-employee');
         
         // Order Weighing (New Flow)
         Route::get('orders/{order}/weigh', [\App\Http\Controllers\Admin\OrderWeighingController::class, 'show'])->name('orders.weigh');
@@ -151,7 +151,7 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:employee'])->prefix('employee')->name('employee.')->group(function () {
         Route::get('/dashboard', [EmployeeDashboardController::class, 'index'])->name('dashboard');
         Route::get('/orders/today', [\App\Http\Controllers\Employee\OrderController::class, 'today'])->name('orders.today');
-        Route::resource('orders', \App\Http\Controllers\Employee\OrderController::class);
+        Route::resource('orders', \App\Http\Controllers\Employee\OrderController::class)->only(['index', 'show']);
         
         // Payment - Mark COD as Paid
         Route::post('/payments/{payment}/mark-paid', [\App\Http\Controllers\Employee\PaymentController::class, 'markAsPaid'])->name('payments.mark-paid');
@@ -208,9 +208,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/chat/conversation', [\App\Http\Controllers\Customer\ChatController::class, 'getConversation'])->name('chat.conversation');
         Route::post('/chat/send', [\App\Http\Controllers\Customer\ChatController::class, 'sendMessage'])->name('chat.send');
     });
-
-    // Webhook Routes (No Auth - CSRF Exception Required)
-    Route::post('/payment/webhook/midtrans', [\App\Http\Controllers\Webhook\MidtransWebhookController::class, 'handle'])->name('payment.webhook.midtrans');
 
     // Default redirect based on role
     Route::get('/dashboard', function () {

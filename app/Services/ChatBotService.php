@@ -138,19 +138,7 @@ class ChatBotService
             return "Anda belum memiliki pesanan. Silakan buat pesanan baru!";
         }
 
-        $statusLabels = [
-            'menunggu_penjemputan' => 'Menunggu Penjemputan',
-            'sedang_dijemput' => 'Sedang Dijemput',
-            'sedang_ditimbang' => 'Sedang Ditimbang',
-            'menunggu_pembayaran' => 'Menunggu Pembayaran',
-            'dalam_proses' => 'Dalam Proses',
-            'siap_diantar' => 'Siap Diantar',
-            'dalam_pengantaran' => 'Dalam Pengantaran',
-            'selesai' => 'Selesai',
-            'batal' => 'Dibatalkan',
-        ];
-
-        $status = $statusLabels[$latestOrder->status] ?? $latestOrder->status;
+        $status = $latestOrder->status_label;
         $orderNumber = $latestOrder->order_number;
 
         $response = "📦 Status Pesanan Terakhir:\n\n";

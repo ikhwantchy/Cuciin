@@ -25,11 +25,11 @@ class CheckStatusController extends Controller
         ]);
 
         $order = Order::with(['customer', 'orderItems.service', 'payments'])
-            ->where('order_number', $request->code)
+            ->where('order_number', trim($request->code))
             ->first();
 
         if (!$order) {
-            return redirect()->route('check-status')->with('error', 'Pesanan tidak ditemukan. Cek kembali kode pesanan kamu.');
+            return redirect()->route('customer.check-status')->with('error', 'Pesanan tidak ditemukan. Cek kembali kode pesanan kamu.');
         }
 
         return view('customer.order-status', compact('order'));

@@ -77,7 +77,7 @@
     }
     
     .filter-tab.active {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
     
@@ -135,11 +135,11 @@
         width: 48px;
         height: 48px;
         border-radius: 50%;
-        background: #e3f2fd;
+        background: #d1fae5;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #005ceb;
+        color: #047857;
         font-size: 1.25rem;
     }
     
@@ -185,8 +185,8 @@
     }
     
     .order-status-primary {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
     
     .order-status-danger {
@@ -232,24 +232,24 @@
     }
     
     .btn-order-primary {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
     
     .btn-order-primary:hover {
-        background: #0047b3;
+        background: #064e3b;
         color: white;
     }
     
     .btn-order-secondary {
         background: white;
-        color: #005ceb;
-        border: 1.5px solid #005ceb;
+        color: #047857;
+        border: 1.5px solid #047857;
     }
     
     .btn-order-secondary:hover {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
     
     /* Empty State */
@@ -297,24 +297,24 @@
     }
     
     .btn-primary {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
     
     .btn-primary:hover {
-        background: #0047b3;
+        background: #064e3b;
         color: white;
     }
     
     .btn-secondary {
         background: white;
-        color: #005ceb;
-        border: 1.5px solid #005ceb;
+        color: #047857;
+        border: 1.5px solid #047857;
     }
     
     .btn-secondary:hover {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
     
     /* Mobile Responsive */
@@ -345,7 +345,7 @@
     <!-- Header -->
     <div class="order-history-header">
         <h1 class="order-history-title">Riwayat Pesanan</h1>
-        <p class="order-history-subtitle">Semua pesanan laundry Anda</p>
+        <p class="order-history-subtitle">Semua pesanan Anda</p>
     </div>
 
     <!-- Filter Tabs -->
@@ -385,7 +385,7 @@
                 
                 <!-- Order Info -->
                 <div class="order-info">
-                    <h3 class="order-title">Laundry Service</h3>
+                    <h3 class="order-title">Cuci Sepatu</h3>
                     <p class="order-address">
                         {{ Str::limit($order->pickup_address ?? 'Alamat Pickup', 40) }}
                     </p>

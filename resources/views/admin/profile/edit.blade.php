@@ -19,7 +19,7 @@
                     <h5 class="fw-bold mb-4">Foto Profil</h5>
                     
                     <div class="mb-4">
-                        <div class="profile-photo-preview mx-auto mb-3" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 4px solid #e7f1ff;">
+                        <div class="profile-photo-preview mx-auto mb-3" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 4px solid #d1fae5;">
                             @if($user->profile_photo)
                                 <img src="{{ asset('storage/' . $user->profile_photo) }}" alt="Profile Photo" class="w-100 h-100" style="object-fit: cover;">
                             @else

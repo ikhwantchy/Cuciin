@@ -55,7 +55,7 @@ class TaskController extends Controller
         $this->statusService->updateStatus(
             $order,
             OrderStatusService::STATUS_PICKED_UP,
-            'Cucian telah dijemput oleh kurir'
+            'Sepatu telah dijemput oleh kurir'
         );
 
         return redirect()
@@ -78,7 +78,7 @@ class TaskController extends Controller
         $this->statusService->updateStatus(
             $order,
             OrderStatusService::STATUS_COMPLETED,
-            'Cucian telah diantar ke customer'
+            'Sepatu telah diantar ke customer'
         );
 
         return redirect()

@@ -11,7 +11,7 @@
                 <i class="fa-solid fa-shopping-cart page-title-icon"></i>
                 <div>
                     <h1 class="page-title">Daftar Pesanan</h1>
-                    <p class="page-subtitle">Kelola semua pesanan laundry</p>
+                    <p class="page-subtitle">Kelola semua pesanan</p>
                 </div>
             </div>
         </div>
@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .table thead.bg-primary th {
-    background-color: #2563eb !important;
+    background-color: #047857 !important;
     color: white !important;
     border: none !important;
 }
@@ -299,15 +299,15 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .nav-tabs .nav-link:hover {
-    color: #2563eb;
-    background-color: #eff6ff;
+    color: #047857;
+    background-color: #ecfdf5;
     border-radius: 0.5rem 0.5rem 0 0;
 }
 
 .nav-tabs .nav-link.active {
-    color: #2563eb;
+    color: #047857;
     background-color: transparent;
-    border-bottom-color: #2563eb;
+    border-bottom-color: #047857;
 }
 
 .nav-tabs .nav-link .badge {
@@ -323,7 +323,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 /* Custom badge colors */
 .bg-primary-subtle {
-    background-color: #e7f1ff !important;
+    background-color: #d1fae5 !important;
 }
 
 .bg-success-subtle {
@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .bg-info-subtle {
-    background-color: #d1ecf1 !important;
+    background-color: #d1fae5 !important;
 }
 
 .bg-secondary-subtle {
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .border-primary-subtle {
-    border-color: #b6d4fe !important;
+    border-color: #a7f3d0 !important;
 }
 
 .border-success-subtle {
@@ -363,16 +363,16 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .border-info-subtle {
-    border-color: #9ec5d4 !important;
+    border-color: #a7f3d0 !important;
 }
 
 /* Soft blue colors for statistics */
 .bg-blue-soft {
-    background-color: #eff6ff !important;
+    background-color: #ecfdf5 !important;
 }
 
 .text-blue {
-    color: #3b82f6 !important;
+    color: #10b981 !important;
 }
 
 /* Pagination styling */
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .page-link {
-    color: #2563eb;
+    color: #047857;
     border: none;
     margin: 0 2px;
     border-radius: 0.375rem;
@@ -390,13 +390,13 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .page-link:hover {
-    background-color: #e7f1ff;
-    color: #1d4ed8;
+    background-color: #d1fae5;
+    color: #064e3b;
 }
 
 .page-item.active .page-link {
-    background-color: #2563eb;
-    border-color: #2563eb;
+    background-color: #047857;
+    border-color: #047857;
 }
 
 /* Fix for oversized pagination icons */

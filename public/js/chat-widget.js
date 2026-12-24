@@ -48,7 +48,7 @@ class ChatWidget {
 
                 <div class="chat-body" id="chat-body">
                     <div class="chat-welcome">
-                        <i class="fa-solid fa-comments" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                        <i class="fa-solid fa-comments" style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;"></i>
                         <h3>Halo! 👋</h3>
                         <p>Ada yang bisa kami bantu?</p>
                     </div>
@@ -256,7 +256,7 @@ class ChatWidget {
         // Determine sender name for display
         let senderName = '';
         if (!isUser && this.adminInfo) {
-            senderName = `<div class="message-sender">Min-Ci, Virtual Assistant Cuciin</div>`;
+            senderName = `<div class="message-sender">Asisten Virtual Dosbros</div>`;
         }
 
         div.innerHTML = `

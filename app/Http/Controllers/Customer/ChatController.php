@@ -56,7 +56,7 @@ class ChatController extends Controller
         // Get admin info for chat header
         $admin = \App\Models\User::where('role', 'admin')->first();
         $adminInfo = [
-            'name' => $admin ? $admin->name : 'Admin Cuciin',
+            'name' => $admin ? $admin->name : 'Admin Dosbros',
             'photo' => $admin && $admin->profile_photo ? asset('storage/' . $admin->profile_photo) : null,
             'email' => $admin ? $admin->email : null,
         ];

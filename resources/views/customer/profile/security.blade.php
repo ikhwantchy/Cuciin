@@ -99,8 +99,8 @@
 
     .form-control:focus {
         outline: none;
-        border-color: #005ceb;
-        box-shadow: 0 0 0 3px rgba(0, 92, 235, 0.1);
+        border-color: #047857;
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
     }
 
     .toggle-password {
@@ -119,7 +119,7 @@
     .btn-submit {
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -131,7 +131,7 @@
     }
 
     .btn-submit:hover {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .alert {
@@ -160,8 +160,8 @@
     }
 
     .info-box {
-        background: #e3f2fd;
-        border-left: 3px solid #005ceb;
+        background: #d1fae5;
+        border-left: 3px solid #047857;
         padding: 0.75rem;
         border-radius: 8px;
         margin-bottom: 1rem;
@@ -170,7 +170,7 @@
     .info-box-title {
         font-size: 0.875rem;
         font-weight: 600;
-        color: #005ceb;
+        color: #047857;
         margin: 0 0 0.25rem 0;
     }
 

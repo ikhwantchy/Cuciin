@@ -59,7 +59,7 @@ class ChatBotService
 
         // 7. Greeting responses
         if ($this->containsKeywords($message, ['halo', 'hai', 'hello', 'hi', 'pagi', 'siang', 'malam'])) {
-            return "Halo! 👋 Saya Min-Ci, Virtual Assistant Cuciin.\n\nAda yang bisa saya bantu?\n\nAnda bisa tanya tentang:\n• Harga layanan\n• Status pesanan\n• Jam operasional\n• Cara pemesanan";
+            return "Halo! 👋 Saya Asisten Virtual Dosbros.\n\nAda yang bisa saya bantu?\n\nAnda bisa tanya tentang:\n• Harga layanan\n• Status pesanan\n• Jam operasional\n• Cara pemesanan";
         }
 
         // 8. Thank you responses

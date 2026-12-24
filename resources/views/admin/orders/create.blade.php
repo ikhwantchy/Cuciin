@@ -13,7 +13,7 @@
                 
                 {{-- 1. Invoice Header Card (Blue Gradient) --}}
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 position-relative">
-                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                    <div class="card-body p-4 text-white" style="background: linear-gradient(135deg, #047857 0%, #064e3b 100%);">
                         {{-- Decorators --}}
                         <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
                         <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
@@ -25,7 +25,7 @@
                                 </div>
                                 <div>
                                     <h5 class="mb-0 fw-bold">Pesanan Baru</h5>
-                                    <p class="mb-0 opacity-75 small">Buat pesanan laundry baru</p>
+                                    <p class="mb-0 opacity-75 small">Buat pesanan baru</p>
                                 </div>
                             </div>
                             
@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="py-3">
                     <input type="hidden" name="items[${itemIndex}][service_id]" value="${serviceId}">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #f0f7ff;">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center text-primary" style="width: 40px; height: 40px; background-color: #ecfdf5;">
                             <i class="fa-solid fa-jug-detergent"></i>
                         </div>
                         <div>
@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         type="number" 
                         name="items[${itemIndex}][quantity]" 
                         class="form-control form-control-sm text-center fw-bold text-primary bg-alice-blue border-0 item-quantity" 
-                        style="background-color: #eff6ff;"
+                        style="background-color: #ecfdf5;"
                         step="${serviceType === 'piece' ? '1' : '0.1'}" 
                         min="${serviceType === 'piece' ? '1' : '0.1'}" 
                         value="${serviceType === 'piece' ? '1' : '0.5'}"
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <style>
-.bg-alice-blue { background-color: #f0f7ff !important; }
+.bg-alice-blue { background-color: #ecfdf5 !important; }
 textarea { resize: none; }
 </style>
 @endpush

@@ -2,7 +2,7 @@
 
 {{-- Add Button --}}
 <div class="mb-3 text-end">
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createNotificationModal" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createNotificationModal" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
         <i class="fa-solid fa-plus"></i> Add Push Notification
     </button>
 </div>
@@ -31,13 +31,13 @@
                     <td style="padding: 16px;">
                         <div class="d-flex align-items-center gap-2">
                             @if($notification->icon)
-                                <i class="fa-solid {{ $notification->icon }}" style="color: #005ceb;"></i>
+                                <i class="fa-solid {{ $notification->icon }}" style="color: #047857;"></i>
                             @endif
                             <span style="font-weight: 500; color: #1e293b;">{{ $notification->title }}</span>
                         </div>
                     </td>
                     <td style="padding: 16px;">
-                        <span class="badge" style="background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
+                        <span class="badge" style="background: #d1fae5; color: #0f766e; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">
                             {{ $notification->recipient_count }} users
                         </span>
                     </td>
@@ -204,7 +204,7 @@
                     {{-- Preview --}}
                     <div class="p-3 mb-4" style="background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
                         <div class="d-flex align-items-center gap-3">
-                            <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; flex-shrink: 0;">
+                            <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; flex-shrink: 0;">
                                 <i class="fa-solid fa-gift" id="preview-icon"></i>
                             </div>
                             <div style="flex: 1;">
@@ -219,7 +219,7 @@
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 10px; padding: 10px 24px;">
                             Cancel
                         </button>
-                        <button type="submit" class="btn btn-primary" style="border-radius: 10px; padding: 10px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none;">
+                        <button type="submit" class="btn btn-primary" style="border-radius: 10px; padding: 10px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none;">
                             <i class="fa-solid fa-paper-plane"></i> Save
                         </button>
                     </div>

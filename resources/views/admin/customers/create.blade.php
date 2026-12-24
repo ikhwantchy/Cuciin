@@ -22,7 +22,7 @@
         {{-- Main Card --}}
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             {{-- Blue Header --}}
-            <div class="card-header border-0 p-4" style="background-color: #005ceb;">
+            <div class="card-header border-0 p-4" style="background-color: #047857;">
                 <div class="d-flex align-items-center text-white">
                     <div class="rounded-circle bg-white bg-opacity-25 p-3 me-3">
                         <i class="fa-solid fa-user-plus fa-lg"></i>

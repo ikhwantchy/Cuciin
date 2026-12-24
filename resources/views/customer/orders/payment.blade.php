@@ -89,7 +89,7 @@
     .summary-total .summary-value {
         font-size: 1.25rem;
         font-weight: 700;
-        color: #005ceb;
+        color: #047857;
     }
 
     /* Payment Methods Section */
@@ -118,13 +118,13 @@
     }
 
     .payment-method-card:hover {
-        border-color: #005ceb;
-        background: #f8fbff;
+        border-color: #047857;
+        background: #ecfdf5;
     }
 
     .payment-method-card.selected {
-        border-color: #005ceb;
-        background: #e3f2fd;
+        border-color: #047857;
+        background: #d1fae5;
     }
 
     .payment-method-header {
@@ -145,8 +145,8 @@
     }
 
     .payment-icon.qris {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
 
     .payment-icon.va {
@@ -178,7 +178,7 @@
     .payment-radio {
         width: 20px;
         height: 20px;
-        accent-color: #005ceb;
+        accent-color: #047857;
     }
 
     /* VA Bank Selection */
@@ -208,7 +208,7 @@
     }
 
     .bank-option input[type="radio"] {
-        accent-color: #005ceb;
+        accent-color: #047857;
     }
 
     .bank-logo {
@@ -237,7 +237,7 @@
     .btn-pay button {
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -248,7 +248,7 @@
     }
 
     .btn-pay button:hover:not(:disabled) {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .btn-pay button:disabled {

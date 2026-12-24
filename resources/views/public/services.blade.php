@@ -1,12 +1,12 @@
 @extends('layouts.customer')
 
-@section('title', 'Layanan Laundry')
+@section('title', 'Layanan Dosbros')
 
 @section('content')
 <div class="container py-5">
     <div class="row">
         <div class="col-12">
-            <h1 class="text-center mb-5">Layanan Laundry Kami</h1>
+            <h1 class="text-center mb-5">Layanan Kami</h1>
             <p class="text-center mb-5">Pilih layanan yang sesuai dengan kebutuhan kamu. Semua layanan kami dilakukan dengan penuh cinta dan perhatian!</p>
         </div>
     </div>
@@ -18,7 +18,7 @@
                     <div class="card-body text-center">
                         <i class="fas fa-tshirt fa-3x text-primary mb-3"></i>
                         <h5 class="card-title">{{ $service->name }}</h5>
-                        <p class="card-text">{{ $service->description ?? 'Layanan berkualitas untuk kebutuhan laundry kamu' }}</p>
+                        <p class="card-text">{{ $service->description ?? 'Layanan berkualitas untuk sepatu dan tas kamu' }}</p>
                         <p class="text-primary fw-bold">
                             Rp {{ number_format($service->price_per_kg ?? $service->price_per_piece, 0, ',', '.') }} 
                             / {{ $service->type }}

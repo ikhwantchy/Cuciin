@@ -64,8 +64,8 @@
 
     .btn-mark-all {
         background: transparent;
-        color: #005ceb;
-        border: 1.5px solid #005ceb;
+        color: #047857;
+        border: 1.5px solid #047857;
         padding: 0.625rem 1rem;
         border-radius: 8px;
         font-size: 0.875rem;
@@ -78,7 +78,7 @@
     }
 
     .btn-mark-all:hover {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
 
@@ -108,8 +108,8 @@
     }
 
     .notification-card.unread {
-        background: #e3f2fd;
-        border-left: 3px solid #005ceb;
+        background: #d1fae5;
+        border-left: 3px solid #047857;
     }
 
     .notification-content {
@@ -140,7 +140,7 @@
     }
 
     .notification-icon.blue {
-        background: #005ceb;
+        background: #047857;
         color: white;
     }
 
@@ -160,7 +160,7 @@
     }
 
     .notification-icon.cyan {
-        background: #00bcd4;
+        background: #0f766e;
         color: white;
     }
 
@@ -208,7 +208,7 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #005ceb;
+        background: #047857;
         position: absolute;
         top: 1rem;
         right: 1rem;
@@ -233,7 +233,7 @@
     }
 
     .btn-notification-detail {
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         padding: 0.625rem 1.25rem;
@@ -246,7 +246,7 @@
     }
 
     .btn-notification-detail:hover {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     /* Empty State - Match create order empty state */

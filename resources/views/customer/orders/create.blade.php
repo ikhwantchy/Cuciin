@@ -36,7 +36,7 @@
     .section-icon {
         width: 24px;
         height: 24px;
-        color: #005ceb;
+        color: #047857;
         font-size: 1.125rem;
     }
 
@@ -60,7 +60,7 @@
 
     .date-input:focus {
         outline: none;
-        border-color: #005ceb;
+        border-color: #047857;
     }
 
     /* Service & Time Selection - Shared Styles */
@@ -89,12 +89,12 @@
     }
 
     .selection-card:hover {
-        border-color: #005ceb;
+        border-color: #047857;
     }
 
     .selection-card.selected {
-        border-color: #005ceb;
-        background: #e3f2fd;
+        border-color: #047857;
+        background: #d1fae5;
     }
 
     .selection-card input[type="radio"] {
@@ -109,7 +109,7 @@
     }
 
     .selection-card.selected .selection-text {
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
     }
 
@@ -119,16 +119,16 @@
     }
 
     .selection-card.selected .selection-subtext {
-        color: #005ceb;
+        color: #047857;
     }
 
     /* Collapsed Display */
     .selected-display {
         display: none;
         padding: 1rem;
-        border: 1.5px solid #005ceb;
+        border: 1.5px solid #047857;
         border-radius: 8px;
-        background: #e3f2fd;
+        background: #d1fae5;
         cursor: pointer;
         align-items: center;
         justify-content: space-between;
@@ -141,12 +141,12 @@
     .selected-text {
         font-size: 0.9375rem;
         font-weight: 600;
-        color: #005ceb;
+        color: #047857;
     }
 
     .change-btn {
         font-size: 0.875rem;
-        color: #005ceb;
+        color: #047857;
         font-weight: 500;
     }
 
@@ -175,7 +175,7 @@
         align-items: center;
         gap: 0.375rem;
         font-size: 0.8125rem;
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
     }
 
@@ -205,10 +205,10 @@
     .btn-change-address {
         width: 100%;
         padding: 0.875rem;
-        border: 1.5px solid #005ceb;
+        border: 1.5px solid #047857;
         background: white;
         border-radius: 8px;
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
         font-size: 0.9375rem;
         cursor: pointer;
@@ -220,7 +220,7 @@
     }
 
     .btn-change-address:hover {
-        background: #e3f2fd;
+        background: #d1fae5;
     }
 
     /* Address Modal/Dropdown */
@@ -590,7 +590,7 @@
     .btn-add-address-header {
         padding: 0.5rem 1rem;
         border: none;
-        background: #005ceb;
+        background: #047857;
         border-radius: 8px;
         color: white;
         font-weight: 600;
@@ -604,7 +604,7 @@
     }
 
     .btn-add-address-header:hover {
-        background: #0047b3;
+        background: #064e3b;
     }
 
     .address-modal-body {
@@ -640,13 +640,13 @@
     }
 
     .address-option:hover {
-        border-color: #005ceb;
-        background: #f5f9ff;
+        border-color: #047857;
+        background: #ecfdf5;
     }
 
     .address-option.selected {
-        border-color: #005ceb;
-        background: #e3f2fd;
+        border-color: #047857;
+        background: #d1fae5;
     }
 
     .address-option input[type="radio"] {
@@ -659,7 +659,7 @@
         border: 1.5px dashed #bdbdbd;
         background: white;
         border-radius: 8px;
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
         font-size: 0.9375rem;
         cursor: pointer;
@@ -671,8 +671,8 @@
     }
 
     .btn-add-address:hover {
-        border-color: #005ceb;
-        background: #f5f9ff;
+        border-color: #047857;
+        background: #ecfdf5;
     }
 
     /* Hamburger Menu Button */
@@ -755,7 +755,7 @@
     }
 
     .address-menu-item.edit i {
-        color: #1976d2;
+        color: #047857;
     }
 
     .address-menu-item.delete {
@@ -786,7 +786,7 @@
 
     .notes-textarea:focus {
         outline: none;
-        border-color: #005ceb;
+        border-color: #047857;
     }
 
     .notes-textarea::placeholder {
@@ -830,7 +830,7 @@
     .btn-submit {
         width: 100%;
         padding: 1rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 10px;
@@ -838,12 +838,12 @@
         font-weight: 700;
         cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 8px rgba(0, 92, 235, 0.3);
+        box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
     }
 
     .btn-submit:hover {
-        background: #0047b3;
-        box-shadow: 0 4px 12px rgba(0, 92, 235, 0.4);
+        background: #064e3b;
+        box-shadow: 0 4px 12px rgba(4, 120, 87, 0.4);
     }
 
     .btn-submit:disabled {

@@ -253,7 +253,7 @@
 
     .label-dropdown-option .label-check {
         font-size: 1rem;
-        color: #005ceb;
+        color: #047857;
         opacity: 0;
         transition: opacity 0.2s;
     }
@@ -263,15 +263,15 @@
     }
 
     .label-dropdown-option.selected {
-        background: #f0f7ff;
+        background: #ecfdf5;
     }
 
     .label-dropdown-option.selected i:first-child {
-        color: #005ceb;
+        color: #047857;
     }
 
     .label-dropdown-option.selected span {
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
     }
 
@@ -334,21 +334,21 @@
     .btn-confirm {
         width: 100%;
         padding: 1rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 24px;
         font-size: 1rem;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(0, 92, 235, 0.3);
+        box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
         margin-top: 1rem;
         transition: all 0.2s;
     }
 
     .btn-confirm:hover {
-        background: #0047b3;
-        box-shadow: 0 4px 12px rgba(0, 92, 235, 0.4);
+        background: #064e3b;
+        box-shadow: 0 4px 12px rgba(4, 120, 87, 0.4);
     }
 
     .btn-confirm:disabled {

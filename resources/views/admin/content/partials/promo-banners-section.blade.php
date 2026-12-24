@@ -2,14 +2,14 @@
 <div id="promo-banners-section" class="content-section {{ $activeTab == 'promo-banners' ? 'active' : '' }}" style="padding: 20px 24px 24px 24px; border-top: 1px solid #f1f5f9;">
     {{-- Section Header --}}
     <div class="d-flex align-items-center gap-2 mb-3">
-        <i class="fa-solid fa-rectangle-ad" style="color: #005ceb; font-size: 1.1rem;"></i>
+        <i class="fa-solid fa-rectangle-ad" style="color: #047857; font-size: 1.1rem;"></i>
         <h5 style="margin: 0; font-weight: 600; font-size: 1rem; color: #1e293b;">Banner Promo Customer Dashboard</h5>
     </div>
     <p style="margin: 0 0 20px 0; font-size: 0.875rem; color: #64748b;">Banner yang ditampilkan di halaman utama customer</p>
     
     {{-- Add Button --}}
     <div class="mb-3 text-end">
-        <button type="button" class="btn btn-primary" onclick="openPromoBannerModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+        <button type="button" class="btn btn-primary" onclick="openPromoBannerModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
             <i class="fa-solid fa-plus"></i> Tambah Banner
         </button>
     </div>

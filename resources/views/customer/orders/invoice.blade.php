@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice #{{ $order->order_number }} - Cuciin</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Invoice #{{ $order->order_number }} - Dosbros</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -31,7 +32,7 @@
         .invoice-logo {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #3b82f6;
+            color: #10b981;
         }
         .invoice-details {
             text-align: right;
@@ -88,13 +89,13 @@
         .total-value {
             font-weight: 700;
             font-size: 1.25rem;
-            color: #3b82f6;
+            color: #10b981;
         }
         .print-btn {
             display: block;
             width: 100%;
             padding: 1rem;
-            background: #3b82f6;
+            background: #10b981;
             color: white;
             text-align: center;
             text-decoration: none;
@@ -115,7 +116,7 @@
     <div class="invoice-container">
         <div class="invoice-header">
             <div>
-                <div class="invoice-logo">Cuciin</div>
+                <div class="invoice-logo">Dosbros</div>
                 <p>Jalan Laundry No. 123<br>Jakarta, Indonesia</p>
             </div>
             <div class="invoice-details">

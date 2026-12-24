@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#005ef7">
-    <title>@yield('title', 'Customer Dashboard') - Cuciin</title>
+    <meta name="theme-color" content="#047857">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>@yield('title', 'Customer Dashboard') - Dosbros</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +16,7 @@
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
 
     <!-- Customer Styles -->
     <link rel="stylesheet" href="{{ asset('css/customer.css') }}">
@@ -165,7 +167,7 @@
              <header class="customer-header">
                 <div class="customer-header-left">
                     <span class="customer-logo">
-                        <i class="fa-solid fa-shirt"></i> Cuciin
+                        <i class="fa-solid fa-shirt"></i> Dosbros
                     </span>
                 </div>
                 <div class="customer-header-right">

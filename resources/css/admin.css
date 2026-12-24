@@ -11,9 +11,9 @@
    ======================================== */
 :root {
     /* Color Palette - Blue Theme */
-    --admin-primary: #005ceb;
-    --admin-primary-dark: #0047b3;
-    --admin-primary-light: #3380ff;
+    --admin-primary: #047857;
+    --admin-primary-dark: #064e3b;
+    --admin-primary-light: #047857;
     --admin-accent-green: #10b981;
     --admin-accent-green-dark: #059669;
 
@@ -29,7 +29,7 @@
     --admin-success: #22C55E;
     --admin-warning: #F59E0B;
     --admin-danger: #EF4444;
-    --admin-info: #3B82F6;
+    --admin-info: #10b981;
 
     /* Border Radius */
     --admin-radius-sm: 8px;
@@ -50,7 +50,7 @@
     --admin-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --admin-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --admin-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --admin-shadow-glow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    --admin-shadow-glow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 
     /* Typography */
     --admin-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -126,7 +126,7 @@ body.admin-body {
     width: 36px;
     height: 36px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #005ceb, #0047b3);
+    background: linear-gradient(135deg, #047857, #064e3b);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -221,7 +221,7 @@ body.admin-body {
 }
 
 .sidebar-link.active {
-    background: #005ceb;
+    background: #047857;
     color: #f9fafb;
 }
 
@@ -272,9 +272,9 @@ body.admin-body {
 }
 
 .sidebar-logout:hover {
-    background: #eef2ff;
+    background: #ecfdf5;
     color: #111827;
-    border-color: #c7d2fe;
+    border-color: #a7f3d0;
 }
 
 /* Sidebar Overlay */
@@ -395,7 +395,7 @@ body.admin-body {
 .topbar-search-input:focus {
     outline: none;
     border-color: var(--admin-primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .topbar-search-icon {
@@ -429,7 +429,7 @@ body.admin-body {
 
 .topbar-filter-btn:hover {
     border-color: var(--admin-primary);
-    background: rgba(59, 130, 246, 0.05);
+    background: rgba(16, 185, 129, 0.05);
 }
 
 .topbar-user-btn {
@@ -465,7 +465,7 @@ body.admin-body {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #10b981, #047857);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -492,7 +492,7 @@ body.admin-body {
 }
 
 .topbar-dropdown .dropdown-item:hover {
-    background: rgba(59, 130, 246, 0.05);
+    background: rgba(16, 185, 129, 0.05);
     color: var(--admin-primary);
 }
 
@@ -631,19 +631,19 @@ body.admin-body {
 }
 
 .kpi-in-progress .kpi-icon {
-    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    background: linear-gradient(135deg, #0f766e, #047857);
 }
 
 .kpi-in-progress .kpi-progress::after {
-    background: linear-gradient(90deg, #0ea5e9, #2563eb);
+    background: linear-gradient(90deg, #0f766e, #047857);
 }
 
 .kpi-new-customers .kpi-icon {
-    background: linear-gradient(135deg, #a855f7, #6366f1);
+    background: linear-gradient(135deg, #a855f7, #0f766e);
 }
 
 .kpi-new-customers .kpi-progress::after {
-    background: linear-gradient(90deg, #a855f7, #6366f1);
+    background: linear-gradient(90deg, #a855f7, #0f766e);
 }
 
 .kpi-cancelled .kpi-icon {
@@ -703,8 +703,8 @@ body.admin-body {
 }
 
 .dashboard-search input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
     outline: none;
 }
 
@@ -794,7 +794,7 @@ body.admin-body {
 }
 
 .status-dot.primary {
-    background: #3b82f6;
+    background: #10b981;
 }
 
 .status-dot.success {
@@ -806,7 +806,7 @@ body.admin-body {
 }
 
 .status-dot.info {
-    background: #3B82F6;
+    background: #10b981;
 }
 
 .status-dot.danger {
@@ -822,7 +822,7 @@ body.admin-body {
 }
 
 .status-badge.primary {
-    color: #3b82f6;
+    color: #10b981;
 }
 
 .status-badge.success {
@@ -834,7 +834,7 @@ body.admin-body {
 }
 
 .status-badge.info {
-    color: #3B82F6;
+    color: #10b981;
 }
 
 .status-badge.danger {
@@ -843,13 +843,13 @@ body.admin-body {
 
 /* Promo Card */
 .promo-card {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #10b981, #047857);
     border-radius: 16px;
     padding: 2rem 2.5rem;
     display: flex;
     align-items: center;
     gap: 2rem;
-    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
     color: white;
 }
 
@@ -913,7 +913,7 @@ body.admin-body {
 }
 
 .list-avatar.primary {
-    background: #3b82f6;
+    background: #10b981;
 }
 
 .list-avatar.success {
@@ -1022,7 +1022,7 @@ body.admin-body {
 .page-title-icon {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #10b981, #047857);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -1083,8 +1083,8 @@ body.admin-body {
 
 .search-input:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .filter-select {
@@ -1099,8 +1099,8 @@ body.admin-body {
 
 .filter-select:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 /* Action Buttons */
@@ -1109,7 +1109,7 @@ body.admin-body {
     align-items: center;
     gap: 0.5rem;
     padding: 0.625rem 1.25rem;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #10b981, #047857);
     color: white;
     border: none;
     border-radius: 12px;
@@ -1122,7 +1122,7 @@ body.admin-body {
 
 .btn-primary-action:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     color: white;
 }
 
@@ -1228,8 +1228,8 @@ body.admin-body {
 }
 
 .badge-status--processing {
-    background: #DBEAFE;
-    color: #1E40AF;
+    background: #d1fae5;
+    color: #064e3b;
 }
 
 .badge-status--completed {
@@ -1238,8 +1238,8 @@ body.admin-body {
 }
 
 .badge-status--delivered {
-    background: #E0E7FF;
-    color: #3730A3;
+    background: #d1fae5;
+    color: #064e3b;
 }
 
 .badge-status--cancelled {
@@ -1300,9 +1300,9 @@ body.admin-body {
 }
 
 .btn-action--view:hover {
-    background: #DBEAFE;
-    border-color: #3B82F6;
-    color: #1E40AF;
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #064e3b;
 }
 
 .btn-action--edit:hover {
@@ -1420,8 +1420,8 @@ body.admin-body {
 .form-select:focus,
 .form-textarea:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .form-input.is-invalid,
@@ -1607,8 +1607,8 @@ body.admin-body {
     border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 600;
-    background: #E0E7FF;
-    color: #3730A3;
+    background: #d1fae5;
+    color: #064e3b;
     white-space: nowrap;
 }
 
@@ -1647,9 +1647,9 @@ body.admin-body {
 }
 
 .alert-info {
-    background: #DBEAFE;
-    color: #1E40AF;
-    border: 1px solid #BFDBFE;
+    background: #d1fae5;
+    color: #064e3b;
+    border: 1px solid #a7f3d0;
 }
 
 /* ========================================
@@ -1776,8 +1776,8 @@ body.admin-body {
 .filter-select:focus,
 .filter-input:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .filter-actions {
@@ -1844,14 +1844,14 @@ body.admin-body {
 }
 
 .content-tab:hover {
-    border-color: #3b82f6;
-    color: #3b82f6;
-    background: #EFF6FF;
+    border-color: #10b981;
+    color: #10b981;
+    background: #ecfdf5;
 }
 
 .content-tab.active {
-    border-color: #3b82f6;
-    background: #3b82f6;
+    border-color: #10b981;
+    background: #10b981;
     color: white;
 }
 
@@ -2014,7 +2014,7 @@ body.admin-body {
 }
 
 .thumb-action-btn:hover {
-    background: #3b82f6;
+    background: #10b981;
     color: white;
     transform: scale(1.1);
 }
@@ -2412,7 +2412,7 @@ body.admin-body {
 }
 
 .cms-section-title i {
-    color: #3b82f6;
+    color: #10b981;
     font-size: 1.5rem;
 }
 
@@ -2520,7 +2520,7 @@ body.admin-body {
 }
 
 .cms-overlay-btn:hover {
-    background: #3b82f6;
+    background: #10b981;
     color: white;
     transform: scale(1.1);
 }

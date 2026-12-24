@@ -48,8 +48,8 @@
 .filter-select:focus,
 .filter-input:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .filter-actions {
@@ -102,7 +102,7 @@
 }
 
 .kpi-orders-today .kpi-icon {
-    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     color: white;
 }
 
@@ -192,7 +192,7 @@
                 <i class="fa-solid fa-credit-card page-title-icon"></i>
                 <div>
                     <h1 class="page-title">Pembayaran</h1>
-                    <p class="page-subtitle">Kelola semua transaksi pembayaran laundry di satu tempat</p>
+                    <p class="page-subtitle">Kelola semua transaksi pembayaran di satu tempat</p>
                 </div>
             </div>
         </div>

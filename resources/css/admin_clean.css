@@ -11,9 +11,9 @@
    ======================================== */
 :root {
     /* Color Palette - Blue Theme */
-    --admin-primary: #3b82f6;
-    --admin-primary-dark: #2563eb;
-    --admin-primary-light: #60a5fa;
+    --admin-primary: #10b981;
+    --admin-primary-dark: #047857;
+    --admin-primary-light: #34d399;
     --admin-accent-green: #10b981;
     --admin-accent-green-dark: #059669;
 
@@ -29,7 +29,7 @@
     --admin-success: #22C55E;
     --admin-warning: #F59E0B;
     --admin-danger: #EF4444;
-    --admin-info: #3B82F6;
+    --admin-info: #10b981;
 
     /* Border Radius */
     --admin-radius-sm: 8px;

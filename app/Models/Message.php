@@ -75,7 +75,7 @@ class Message extends Model
     public function getSenderNameAttribute(): string
     {
         if ($this->isFromBot()) {
-            return 'Asisten Laundry';
+            return 'Asisten Dosbros';
         }
 
         if ($this->sender) {

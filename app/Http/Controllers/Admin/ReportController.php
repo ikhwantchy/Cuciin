@@ -181,7 +181,7 @@ class ReportController extends Controller
         $orders = $ordersQuery->orderBy('order_date', 'desc')->get();
 
         // Generate CSV
-        $filename = 'laporan-laundrypro-' . now()->format('Ymd-His') . '.csv';
+        $filename = 'laporan-dosbros-' . now()->format('Ymd-His') . '.csv';
 
         $callback = function() use ($orders) {
             $file = fopen('php://output', 'w');

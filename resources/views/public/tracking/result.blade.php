@@ -105,7 +105,7 @@
     }
     
     .timeline-dot.active {
-        background: #005ceb;
+        background: #047857;
     }
     
     .timeline-dot.inactive {
@@ -221,7 +221,7 @@
         transform: translateX(-50%);
         width: calc(100% - 40px);
         max-width: 560px;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 12px;
@@ -229,14 +229,14 @@
         font-size: 1rem;
         font-weight: 600;
         cursor: pointer;
-        box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);
+        box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);
         text-decoration: none;
         display: block;
         text-align: center;
     }
     
     .track-button:hover {
-        background: #0047b3;
+        background: #064e3b;
     }
     
     .icon-section {
@@ -247,7 +247,7 @@
     }
     
     .icon-section i {
-        color: #005ceb;
+        color: #047857;
         font-size: 1.125rem;
     }
 </style>
@@ -379,7 +379,7 @@
             @if($order->final_amount)
                 <div class="detail-row" style="background: #f0f0ff; margin: 12px -20px -20px -20px; padding: 16px 20px; border-radius: 0 0 16px 16px;">
                     <span class="detail-label" style="font-weight: 600; color: #333;">Total Pembayaran</span>
-                    <span class="detail-value" style="font-size: 1.125rem; font-weight: 700; color: #005ceb;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</span>
+                    <span class="detail-value" style="font-size: 1.125rem; font-weight: 700; color: #047857;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</span>
                 </div>
             @endif
         </div>

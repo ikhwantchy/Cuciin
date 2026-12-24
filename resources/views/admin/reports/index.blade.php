@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Laporan - Laundry Management System')
+@section('title', 'Laporan - Dosbros Shoes')
 
 @section('content')
 <div class="page-wrapper">
@@ -425,12 +425,12 @@
                 {
                     label: 'Pendapatan (Rp)',
                     data: @json($chartData['revenuePerDay']),
-                    borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
                     tension: 0.4,
                     fill: true,
                     borderWidth: 3,
-                    pointBackgroundColor: '#3b82f6',
+                    pointBackgroundColor: '#10b981',
                     pointBorderColor: '#fff',
                     pointBorderWidth: 2,
                     pointRadius: 5,

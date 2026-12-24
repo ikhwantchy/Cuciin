@@ -1,0 +1,41 @@
+/* Dosbros palette on top of the Bootstrap CDN build. */
+:root {
+    --bs-primary: #047857;
+    --bs-primary-rgb: 4, 120, 87;
+    --bs-link-color: #047857;
+    --bs-link-color-rgb: 4, 120, 87;
+    --bs-link-hover-color: #064e3b;
+    --bs-link-hover-color-rgb: 6, 78, 59;
+}
+
+.btn-primary {
+    --bs-btn-bg: #047857;
+    --bs-btn-border-color: #047857;
+    --bs-btn-hover-bg: #064e3b;
+    --bs-btn-hover-border-color: #064e3b;
+    --bs-btn-active-bg: #064e3b;
+    --bs-btn-active-border-color: #064e3b;
+    --bs-btn-disabled-bg: #047857;
+    --bs-btn-disabled-border-color: #047857;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #047857;
+    --bs-btn-border-color: #047857;
+    --bs-btn-hover-bg: #047857;
+    --bs-btn-hover-border-color: #047857;
+    --bs-btn-active-bg: #047857;
+    --bs-btn-active-border-color: #047857;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.25rem rgba(4, 120, 87, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: #047857;
+    border-color: #047857;
+}

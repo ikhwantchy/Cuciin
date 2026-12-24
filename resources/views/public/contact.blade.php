@@ -16,10 +16,10 @@
             <div class="card shadow h-100">
                 <div class="card-body">
                     <h5 class="card-title">
-                        <i class="fas fa-map-marker-alt text-primary"></i> Alamat Laundry
+                        <i class="fas fa-map-marker-alt text-primary"></i> Alamat Outlet
                     </h5>
                     <p class="card-text">
-                        <strong>Cuciin</strong><br>
+                        <strong>Dosbros</strong><br>
                         Jl. Sudirman No. 123<br>
                         Jakarta, Indonesia<br>
                         <small class="text-muted">Dekat halte bus, gampang dijangkau!</small>
@@ -42,8 +42,8 @@
                     </p>
                     <p class="card-text">
                         <strong>Email:</strong><br>
-                        <a href="mailto:info@Cuciin.com" class="text-decoration-none">
-                            info@Cuciin.com
+                        <a href="mailto:hello@dosbros.id" class="text-decoration-none">
+                            hello@dosbros.id
                         </a>
                     </p>
                 </div>

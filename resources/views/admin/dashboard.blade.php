@@ -11,7 +11,7 @@
                 <i class="fa-solid fa-home page-title-icon"></i>
                 <div>
                     <h1 class="page-title">Ringkasan Usaha</h1>
-                    <p class="page-subtitle">Pantau performa bisnis laundry Anda secara real-time</p>
+                    <p class="page-subtitle">Pantau performa bisnis Anda secara real-time</p>
                 </div>
             </div>
         </div>
@@ -90,7 +90,7 @@
     {{-- SECTION 3: Recent Orders Table --}}
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm rounded-4 overflow-hidden" style="border: 2px solid #93c5fd;">
+            <div class="card shadow-sm rounded-4 overflow-hidden" style="border: 2px solid #34d399;">
                 <div class="card-body p-0">
                     <div class="d-flex justify-content-between align-items-center p-4 pb-3">
                         <h3 class="dashboard-card-title mb-0">Pesanan Terbaru</h3>
@@ -100,7 +100,7 @@
                     </div>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead style="background: #005ceb !important; display: table-header-group !important;">
+                            <thead style="background: #047857 !important; display: table-header-group !important;">
                                 <tr style="display: table-row !important;">
                                     <th class="text-white fw-bold small text-uppercase py-3 text-center" style="width: 140px; background-color: transparent !important; color: white !important; display: table-cell !important; border: none !important;">KODE PESANAN</th>
                                     <th class="text-white fw-bold small text-uppercase py-3 ps-4" style="width: 200px; background-color: transparent !important; color: white !important; display: table-cell !important; border: none !important;">PELANGGAN</th>
@@ -318,7 +318,7 @@
 <style>
 /* Recent Orders Table Styling - Match orders index page exactly */
 .table thead {
-    background: #005ceb !important;
+    background: #047857 !important;
 }
 
 .table thead tr {
@@ -336,7 +336,7 @@
 }
 
 .table-header-rounded {
-    background: #005ceb;
+    background: #047857;
 }
 
 .order-row {
@@ -355,12 +355,12 @@
 }
 
 .text-blue {
-    color: #3b82f6 !important;
+    color: #10b981 !important;
 }
 
 /* Badge styling */
 .bg-primary-subtle {
-    background-color: #e7f1ff !important;
+    background-color: #d1fae5 !important;
 }
 
 .bg-warning-subtle {
@@ -368,7 +368,7 @@
 }
 
 .bg-info-subtle {
-    background-color: #e0f2fe !important;
+    background-color: #d1fae5 !important;
 }
 
 .bg-success-subtle {
@@ -380,7 +380,7 @@
 }
 
 .text-primary {
-    color: #3b82f6 !important;
+    color: #10b981 !important;
 }
 
 .text-warning {
@@ -388,7 +388,7 @@
 }
 
 .text-info {
-    color: #0ea5e9 !important;
+    color: #0f766e !important;
 }
 
 .text-success {
@@ -400,7 +400,7 @@
 }
 
 .border-primary-subtle {
-    border-color: #93c5fd !important;
+    border-color: #34d399 !important;
 }
 
 .border-warning-subtle {
@@ -408,7 +408,7 @@
 }
 
 .border-info-subtle {
-    border-color: #7dd3fc !important;
+    border-color: #34d399 !important;
 }
 
 .border-success-subtle {
@@ -443,12 +443,12 @@
                 {
                     label: 'Pendapatan',
                     data: @json(array_column($weeklyData, 'revenue')),
-                    borderColor: '#005ceb',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: '#047857',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
                     tension: 0.4,
                     fill: true,
                     borderWidth: 3,
-                    pointBackgroundColor: '#3b82f6',
+                    pointBackgroundColor: '#10b981',
                     pointBorderColor: '#fff',
                     pointBorderWidth: 2,
                     pointRadius: 5,

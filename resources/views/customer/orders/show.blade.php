@@ -82,7 +82,7 @@
 
     .progress-line-fill {
         height: 100%;
-        background: #005ceb;
+        background: #047857;
         transition: width 0.3s;
     }
 
@@ -114,17 +114,17 @@
     }
 
     .progress-step.active .progress-circle {
-        border-color: #005ceb;
-        background: #e3f2fd;
+        border-color: #047857;
+        background: #d1fae5;
     }
 
     .progress-step.active .progress-circle i {
-        color: #005ceb;
+        color: #047857;
     }
 
     .progress-step.completed .progress-circle {
-        border-color: #005ceb;
-        background: #005ceb;
+        border-color: #047857;
+        background: #047857;
     }
 
     .progress-step.completed .progress-circle i {
@@ -139,12 +139,12 @@
     }
 
     .progress-step.active .progress-label {
-        color: #005ceb;
+        color: #047857;
         font-weight: 600;
     }
 
     .progress-step.completed .progress-label {
-        color: #005ceb;
+        color: #047857;
     }
 
     /* Info Section - Match create order */
@@ -202,13 +202,13 @@
     }
 
     .status-badge.diterima {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
 
     .status-badge.dalam_pengerjaan {
-        background: #e3f2fd;
-        color: #005ceb;
+        background: #d1fae5;
+        color: #047857;
     }
 
     .status-badge.selesai {
@@ -274,10 +274,10 @@
 
     /* Total Card */
     .total-card {
-        background: #e3f2fd;
+        background: #d1fae5;
         padding: 1rem;
         border-radius: 8px;
-        border: 2px solid #005ceb;
+        border: 2px solid #047857;
         margin-top: 0.75rem;
     }
 
@@ -290,13 +290,13 @@
     .total-label {
         font-size: 0.9375rem;
         font-weight: 600;
-        color: #005ceb;
+        color: #047857;
     }
 
     .total-amount {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #005ceb;
+        color: #047857;
     }
 
     /* Pay Button */
@@ -304,7 +304,7 @@
         display: block;
         width: 100%;
         padding: 0.875rem;
-        background: #005ceb;
+        background: #047857;
         color: white;
         border: none;
         border-radius: 8px;
@@ -318,7 +318,7 @@
     }
 
     .btn-pay:hover {
-        background: #0047b3;
+        background: #064e3b;
         color: white;
         text-decoration: none;
     }
@@ -536,9 +536,9 @@
                     {{ $order->payment_method ? 'Ganti Metode Pembayaran' : 'Bayar Sekarang' }}
                 </a>
             @elseif($order->payment_status == 'menunggu_verifikasi')
-                <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1rem;">
-                    <i class="fas fa-clock" style="font-size: 1.5rem; color: #005ceb; margin-bottom: 0.5rem;"></i>
-                    <p style="font-size: 0.875rem; color: #005ceb; margin: 0; font-weight: 600;">Pembayaran Sedang Diverifikasi</p>
+                <div style="background: #d1fae5; padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1rem;">
+                    <i class="fas fa-clock" style="font-size: 1.5rem; color: #047857; margin-bottom: 0.5rem;"></i>
+                    <p style="font-size: 0.875rem; color: #047857; margin: 0; font-weight: 600;">Pembayaran Sedang Diverifikasi</p>
                 </div>
             @elseif($order->payment_status == 'lunas')
                 <div style="background: #d1fae5; padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1rem;">

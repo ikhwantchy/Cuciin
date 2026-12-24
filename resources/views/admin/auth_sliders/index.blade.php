@@ -26,7 +26,7 @@
                     <div class="col-md-6 col-lg-4 col-xl-3">
                         <div class="card h-100 border rounded-4 shadow-sm hover-lift" style="transition: all 0.3s ease;">
                             {{-- Slider Image/Icon --}}
-                            <div class="position-relative" style="height: 200px; overflow: hidden; border-radius: 1rem 1rem 0 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="position-relative" style="height: 200px; overflow: hidden; border-radius: 1rem 1rem 0 0; background: linear-gradient(135deg, #10b981 0%, #064e3b 100%);">
                                 @if($slider->image_path)
                                     <img src="{{ asset('storage/' . $slider->image_path) }}" alt="{{ $slider->title }}" class="w-100 h-100" style="object-fit: cover;">
                                 @else

@@ -5,7 +5,7 @@
     <div class="quick-actions-grid">
         {{-- Buat Pesanan Baru --}}
         <a href="{{ route('customer.orders.create') }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);">
+            <div class="quick-action-icon" style="background: linear-gradient(135deg, #047857 0%, #047857 100%);">
                 <i class="fas fa-plus"></i>
             </div>
             <span class="quick-action-label">Pesan Baru</span>
@@ -13,7 +13,7 @@
 
         {{-- Lacak Pesanan --}}
         <a href="{{ route('track-order') }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);">
+            <div class="quick-action-icon" style="background: linear-gradient(135deg, #047857 0%, #047857 100%);">
                 <i class="fas fa-box"></i>
             </div>
             <span class="quick-action-label">Lacak Pesanan</span>
@@ -46,7 +46,7 @@
 
         {{-- Antar Jemput --}}
         <a href="{{ route('customer.orders.create', ['pickup' => true]) }}" class="quick-action-item">
-            <div class="quick-action-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+            <div class="quick-action-icon" style="background: linear-gradient(135deg, #0f766e 0%, #0f766e 100%);">
                 <i class="fas fa-truck"></i>
                 <span class="quick-action-badge">GRATIS</span>
             </div>

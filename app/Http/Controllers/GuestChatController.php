@@ -59,7 +59,7 @@ class GuestChatController extends Controller
                 'conversation_id' => $conversation->id,
                 'sender_type' => Message::SENDER_BOT,
                 'sender_id' => null,
-                'message' => "Halo {$request->guest_name}! 👋\n\nSelamat datang di Cuciin. Ada yang bisa saya bantu?\n\nAnda bisa bertanya tentang:\n• Harga layanan\n• Jam operasional\n• Cara pemesanan\n• Dan lainnya",
+                'message' => "Halo {$request->guest_name}! 👋\n\nSelamat datang di Dosbros. Ada yang bisa saya bantu?\n\nAnda bisa bertanya tentang:\n• Harga layanan\n• Jam operasional\n• Cara pemesanan\n• Dan lainnya",
             ]);
         }
 
@@ -220,7 +220,7 @@ class GuestChatController extends Controller
 
         // Cara pesan
         if (str_contains($message, 'pesan') || str_contains($message, 'order') || str_contains($message, 'cara')) {
-            return "Cara pemesanan mudah:\n\n1. Daftar/Login di website\n2. Pilih layanan yang diinginkan\n3. Tentukan jadwal jemput\n4. Kami akan jemput cucian Anda\n5. Selesai! Tinggal tunggu bersih 😊";
+            return "Cara pemesanan mudah:\n\n1. Daftar/Login di website\n2. Pilih layanan yang diinginkan\n3. Tentukan jadwal jemput\n4. Kami akan jemput sepatu Anda\n5. Selesai! Tinggal tunggu bersih 😊";
         }
 
         // Lokasi

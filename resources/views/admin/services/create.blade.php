@@ -11,7 +11,7 @@
                 <i class="fa-solid fa-plus-circle page-title-icon"></i>
                 <div>
                     <h1 class="page-title">Tambah Layanan Baru</h1>
-                    <p class="page-subtitle">Buat layanan laundry baru</p>
+                    <p class="page-subtitle">Buat layanan baru</p>
                 </div>
             </div>
         </div>

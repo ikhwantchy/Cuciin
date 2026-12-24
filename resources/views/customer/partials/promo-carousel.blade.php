@@ -75,21 +75,21 @@
     .promo-cta-btn {
         display: inline-block;
         padding: 0.75rem 1.5rem;
-        background: linear-gradient(135deg, #005ef7, #0066ff);
+        background: linear-gradient(135deg, #047857, #047857);
         color: white;
         border-radius: 25px;
         text-decoration: none;
         font-size: 0.9375rem;
         font-weight: 700;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(10, 36, 114, 0.4);
+        box-shadow: 0 4px 12px rgba(6, 78, 59, 0.4);
     }
     
     .promo-cta-btn:hover {
-        background: linear-gradient(135deg, #0052d9, #1a3470);
+        background: linear-gradient(135deg, #047857, #064e3b);
         color: white;
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(10, 36, 114, 0.6);
+        box-shadow: 0 6px 16px rgba(6, 78, 59, 0.6);
     }
     
     /* Mobile Responsive */

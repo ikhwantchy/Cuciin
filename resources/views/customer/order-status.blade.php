@@ -51,7 +51,7 @@
                     <tfoot>
                         <tr>
                             <td colspan="2" style="text-align: right; font-weight: 600; color: #64748b; padding-top: 1rem;">Total Tagihan</td>
-                            <td style="font-weight: 700; color: #3b82f6; font-size: 1.125rem; padding-top: 1rem;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</td>
+                            <td style="font-weight: 700; color: #10b981; font-size: 1.125rem; padding-top: 1rem;">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>

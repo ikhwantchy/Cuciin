@@ -1,7 +1,7 @@
 {{-- Mobile Header Component --}}
 <header class="mobile-header">
     <div class="mobile-header-brand">
-        <img src="{{ asset('images/logo-white.png') }}" alt="Cuciin" style="height: 32px; width: auto;">
+        <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros" style="height: 32px; width: auto;">
     </div>
     
     <div class="mobile-header-actions">
@@ -24,7 +24,7 @@
         top: 0;
         left: 0;
         right: 0;
-        background: linear-gradient(135deg, #005ef7 0%, #0066ff 100%);
+        background: linear-gradient(135deg, #047857 0%, #047857 100%);
         padding: 12px 16px;
         padding-top: calc(12px + env(safe-area-inset-top));
         z-index: 999;

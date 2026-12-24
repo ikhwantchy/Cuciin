@@ -6,15 +6,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="Laundry Management System">
-    <meta name="author" content="Laundry System">
-    <title>@yield('title', 'Admin - Laundry Management System')</title>
+    <meta name="description" content="Dosbros Shoes">
+    <meta name="author" content="Dosbros">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>@yield('title', 'Admin - Dosbros Shoes')</title>
 
     {{-- Font Awesome --}}
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
     {{-- Bootstrap CSS --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
 
     {{-- Admin Custom Styles --}}
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
@@ -69,18 +71,18 @@
         .btn-primary-action {
             padding: 12px 24px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%);
+            background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
             border: none;
             color: white;
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);
             cursor: pointer;
             transition: all 0.2s;
         }
         
         .btn-primary-action:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 92, 235, 0.4);
+            box-shadow: 0 6px 16px rgba(4, 120, 87, 0.4);
         }
         
         @media (max-width: 768px) {
@@ -366,7 +368,7 @@
             <h3 id="modal-message" style="margin: 0 0 24px 0; font-size: 1.25rem; font-weight: 700; color: #1e293b; line-height: 1.4;">
                 <!-- Message will be inserted here -->
             </h3>
-            <button onclick="closeNotificationModal()" style="width: 100%; padding: 14px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); color: white; border: none; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0, 92, 235, 0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0, 92, 235, 0.3)';">
+            <button onclick="closeNotificationModal()" style="width: 100%; padding: 14px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); color: white; border: none; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(4, 120, 87, 0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(4, 120, 87, 0.3)';">
                 OK
             </button>
         </div>

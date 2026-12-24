@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cuciin - Nyuci Jadi Semudah Upload Instastory</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Dosbros - Nyuci Jadi Semudah Upload Instastory</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@
             top: 0;
             left: 0;
             right: 0;
-            background: #005ceb;
+            background: #047857;
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -66,12 +67,12 @@
 
         .btn-outline:hover {
             background: white;
-            color: #005ceb;
+            color: #047857;
         }
 
         .btn-primary {
             background: white;
-            color: #005ceb;
+            color: #047857;
         }
 
         .btn-primary:hover {
@@ -120,27 +121,27 @@
         .hero-button {
             display: inline-block;
             padding: 1rem 2.5rem;
-            background: #005ceb;
+            background: #047857;
             color: white;
             font-size: 1.125rem;
             font-weight: 700;
             border-radius: 12px;
             text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0, 92, 235, 0.4);
+            box-shadow: 0 8px 20px rgba(4, 120, 87, 0.4);
             transition: all 0.3s ease;
         }
 
         .hero-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 92, 235, 0.5);
-            background: #0047b3;
+            box-shadow: 0 12px 30px rgba(4, 120, 87, 0.5);
+            background: #064e3b;
         }
 
         /* Tracking Section */
         .tracking-section {
             position: relative;
             padding: 0 0 4rem 0;
-            background: #005ceb;
+            background: #047857;
             /* Background biru tetap di posisi normal */
             margin-top: 0;
         }
@@ -207,7 +208,7 @@
 
         .tracking-button {
             padding: 1rem 2rem;
-            background: #005ceb;
+            background: #047857;
             color: #ffffffff;
             border: 2px solid #ffffffff;
             border-radius: 12px;
@@ -219,9 +220,9 @@
         }
 
         .tracking-button:hover {
-            background: #0047b3;
+            background: #064e3b;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 92, 235, 0.4);
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.4);
         }
 
         /* Chat Card */
@@ -268,7 +269,7 @@
             display: inline-block;
             padding: 1rem 2.5rem;
             background: white;
-            color: #005ceb;
+            color: #047857;
             font-size: 1.125rem;
             font-weight: 700;
             border-radius: 12px;
@@ -374,7 +375,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <a href="/">
-            <img src="{{ asset('images/logo-white.png') }}" alt="Cuciin" class="logo">
+            <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros" class="logo">
         </a>
         <div class="nav-buttons">
             @auth
@@ -428,7 +429,7 @@
             <div class="tracking-card">
                 <h2 class="tracking-title">Lacak Pesanan Anda</h2>
                 <p class="tracking-subtitle">
-                    Masukkan kode pesanan untuk melacak status laundry Anda secara real-time
+                    Masukkan kode pesanan untuk melacak status sepatu Anda secara real-time
                 </p>
                 <form action="{{ route('track-order.search') }}" method="POST" class="tracking-form">
                     @csrf

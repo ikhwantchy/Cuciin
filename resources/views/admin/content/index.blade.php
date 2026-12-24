@@ -27,14 +27,14 @@
 }
 
 .content-tab:hover {
-    border-color: #005ceb;
-    color: #005ceb;
-    background: #e0f2fe;
+    border-color: #047857;
+    color: #047857;
+    background: #d1fae5;
 }
 
 .content-tab.active {
-    border-color: #005ceb;
-    background: #005ceb;
+    border-color: #047857;
+    background: #047857;
     color: white;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .section-title i {
-    color: #005ceb;
+    color: #047857;
     font-size: 1.375rem;
 }
 
@@ -225,7 +225,7 @@
 }
 
 .thumb-action-btn:hover {
-    background: #005ceb;
+    background: #047857;
     color: white;
     transform: scale(1.1);
 }
@@ -245,14 +245,14 @@
     gap: 1rem;
     padding: 1.25rem;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    border: 1px solid #7dd3fc;
-    border-left: 4px solid #005ceb;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border: 1px solid #34d399;
+    border-left: 4px solid #047857;
     border-radius: 10px;
 }
 
 .content-info-box i {
-    color: #005ceb;
+    color: #047857;
     font-size: 1.25rem;
     margin-top: 0.125rem;
     flex-shrink: 0;
@@ -264,14 +264,14 @@
 
 .content-info-text strong {
     display: block;
-    color: #1E40AF;
+    color: #064e3b;
     font-size: 0.9375rem;
     font-weight: 700;
     margin-bottom: 0.375rem;
 }
 
 .content-info-text p {
-    color: #1E40AF;
+    color: #064e3b;
     font-size: 0.875rem;
     margin: 0;
     line-height: 1.5;
@@ -513,7 +513,7 @@
     {{-- Header Section (inside card) --}}
     <div style="padding: 24px 24px 20px 24px; border-bottom: 1px solid #f1f5f9;">
         <div class="d-flex align-items-center gap-3">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem;">
                 <i class="fa-solid fa-image"></i>
             </div>
             <div>
@@ -526,17 +526,17 @@
     {{-- Tab Pills (inside card) --}}
     <div style="padding: 0 24px; background: white;">
         <div class="d-flex gap-2" style="padding-top: 16px;">
-            <button class="content-tab {{ $activeTab == 'banners' ? 'active' : '' }}" onclick="switchTab('banners')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'banners' ? '#005ceb' : '#f1f5f9' }}; color: {{ $activeTab == 'banners' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
+            <button class="content-tab {{ $activeTab == 'banners' ? 'active' : '' }}" onclick="switchTab('banners')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'banners' ? '#047857' : '#f1f5f9' }}; color: {{ $activeTab == 'banners' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-bullhorn"></i>
                 <span>Banner Promo</span>
                 <span class="tab-count" style="background: {{ $activeTab == 'banners' ? 'rgba(255, 255, 255, 0.25)' : '#e2e8f0' }}; color: {{ $activeTab == 'banners' ? 'white' : '#64748b' }}; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; min-width: 20px; text-align: center;">{{ $banners->total() }}</span>
             </button>
-            <button class="content-tab {{ $activeTab == 'sliders' ? 'active' : '' }}" onclick="switchTab('sliders')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'sliders' ? '#005ceb' : '#f1f5f9' }}; color: {{ $activeTab == 'sliders' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
+            <button class="content-tab {{ $activeTab == 'sliders' ? 'active' : '' }}" onclick="switchTab('sliders')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'sliders' ? '#047857' : '#f1f5f9' }}; color: {{ $activeTab == 'sliders' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-images"></i>
                 <span>Slider Login</span>
                 <span class="tab-count" style="background: {{ $activeTab == 'sliders' ? 'rgba(255, 255, 255, 0.25)' : '#e2e8f0' }}; color: {{ $activeTab == 'sliders' ? 'white' : '#64748b' }}; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; min-width: 20px; text-align: center;">{{ $sliders->total() }}</span>
             </button>
-            <button class="content-tab {{ $activeTab == 'promo-banners' ? 'active' : '' }}" onclick="switchTab('promo-banners')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'promo-banners' ? '#005ceb' : '#f1f5f9' }}; color: {{ $activeTab == 'promo-banners' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
+            <button class="content-tab {{ $activeTab == 'promo-banners' ? 'active' : '' }}" onclick="switchTab('promo-banners')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: none; border-radius: 8px; background: {{ $activeTab == 'promo-banners' ? '#047857' : '#f1f5f9' }}; color: {{ $activeTab == 'promo-banners' ? 'white' : '#64748b' }}; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-rectangle-ad"></i>
                 <span>Banner Customer</span>
                 <span class="tab-count" style="background: {{ $activeTab == 'promo-banners' ? 'rgba(255, 255, 255, 0.25)' : '#e2e8f0' }}; color: {{ $activeTab == 'promo-banners' ? 'white' : '#64748b' }}; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; min-width: 20px; text-align: center;">{{ $promoBanners->total() }}</span>
@@ -548,14 +548,14 @@
     <div id="banners-section" class="content-section {{ $activeTab == 'banners' ? 'active' : '' }}" style="padding: 20px 24px 24px 24px; border-top: 1px solid #f1f5f9;">
         {{-- Section Header --}}
         <div class="d-flex align-items-center gap-2 mb-3">
-            <i class="fa-solid fa-bullhorn" style="color: #005ceb; font-size: 1.1rem;"></i>
+            <i class="fa-solid fa-bullhorn" style="color: #047857; font-size: 1.1rem;"></i>
             <h5 style="margin: 0; font-weight: 600; font-size: 1rem; color: #1e293b;">Banner Promo Landing Page</h5>
         </div>
         <p style="margin: 0 0 20px 0; font-size: 0.875rem; color: #64748b;">Banner yang ditampilkan di halaman utama website</p>
         
         {{-- Add Button --}}
         <div class="mb-3 text-end">
-            <button type="button" class="btn btn-primary" onclick="openBannerModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+            <button type="button" class="btn btn-primary" onclick="openBannerModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
                 <i class="fa-solid fa-plus"></i> Tambah Banner
             </button>
         </div>
@@ -661,14 +661,14 @@
     <div id="sliders-section" class="content-section {{ $activeTab == 'sliders' ? 'active' : '' }}" style="padding: 20px 24px 24px 24px; border-top: 1px solid #f1f5f9;">
         {{-- Section Header --}}
         <div class="d-flex align-items-center gap-2 mb-3">
-            <i class="fa-solid fa-images" style="color: #005ceb; font-size: 1.1rem;"></i>
+            <i class="fa-solid fa-images" style="color: #047857; font-size: 1.1rem;"></i>
             <h5 style="margin: 0; font-weight: 600; font-size: 1rem; color: #1e293b;">Slider Halaman Login</h5>
         </div>
         <p style="margin: 0 0 20px 0; font-size: 0.875rem; color: #64748b;">Konten yang ditampilkan di sisi kanan halaman login/register</p>
         
         {{-- Add Button --}}
         <div class="mb-3 text-end">
-            <button type="button" class="btn btn-primary" onclick="openSliderModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #005ceb 0%, #0047b3 100%); border: none; box-shadow: 0 4px 12px rgba(0, 92, 235, 0.3);">
+            <button type="button" class="btn btn-primary" onclick="openSliderModal()" style="border-radius: 12px; padding: 12px 24px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); border: none; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);">
                 <i class="fa-solid fa-plus"></i> Tambah Slider
             </button>
         </div>
@@ -911,7 +911,7 @@ function switchTab(tab) {
     const activeBtn = document.querySelector(`.content-tab[onclick="switchTab('${tab}')"]`);
     if (activeBtn) {
         activeBtn.classList.add('active');
-        activeBtn.style.background = '#005ceb';
+        activeBtn.style.background = '#047857';
         activeBtn.style.color = 'white';
         
         // Update active badge

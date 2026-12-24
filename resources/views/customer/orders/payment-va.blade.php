@@ -273,25 +273,23 @@
             <div class="va-bank-icon">
                 <i class="fas fa-university"></i>
             </div>
-            <div class="va-bank-name">{{ strtoupper($bank) }} Virtual Account</div>
+            <div class="va-bank-name">{{ strtoupper($payment['bank'] ?? '') }} Virtual Account</div>
             <div class="va-bank-subtitle">Transfer melalui ATM/Mobile Banking</div>
         </div>
 
-        @php
-            $vaNumbers = is_object($response) && isset($response->va_numbers) 
-                ? $response->va_numbers 
-                : (isset($response['va_numbers']) ? $response['va_numbers'] : []);
-        @endphp
+        @if($payment['simulation'] ?? false)
+            <div style="background: #fff3cd; color: #664d03; border: 1px solid #ffda6a; border-radius: 8px; padding: 0.875rem; margin-bottom: 1rem; font-size: 0.875rem; font-weight: 600;">
+                SIMULASI: pembayaran online belum aktif. Jangan transfer ke kode ini. Pilih COD atau bayar di outlet.
+            </div>
+        @endif
 
-        @if(!empty($vaNumbers) && count($vaNumbers) > 0)
-            @php
-                $vaNumber = is_object($vaNumbers[0]) 
-                    ? $vaNumbers[0]->va_number 
-                    : $vaNumbers[0]['va_number'];
-            @endphp
+        @if($payment['va_number'] ?? null)
+            @if($payment['biller_code'] ?? null)
+                <p style="text-align: center; font-weight: 600;">Kode perusahaan: {{ $payment['biller_code'] }}</p>
+            @endif
             <div class="va-number-card">
                 <div class="va-number-label">Nomor Virtual Account</div>
-                <div class="va-number" id="vaNumber">{{ $vaNumber }}</div>
+                <div class="va-number" id="vaNumber">{{ $payment['va_number'] }}</div>
                 <button class="btn-copy" onclick="copyVA()">
                     <i class="fas fa-copy me-1"></i>Salin Nomor
                 </button>
@@ -315,7 +313,7 @@
             <ol>
                 <li>Buka aplikasi mobile banking atau ATM</li>
                 <li>Pilih menu Transfer / Bayar</li>
-                <li>Pilih Virtual Account {{ strtoupper($bank) }}</li>
+                <li>Pilih Virtual Account {{ strtoupper($payment['bank'] ?? '') }}</li>
                 <li>Masukkan nomor VA di atas</li>
                 <li>Masukkan nominal: Rp {{ number_format($order->final_amount, 0, ',', '.') }}</li>
                 <li>Periksa detail pembayaran</li>
@@ -401,54 +399,39 @@ function showCopySuccess(btn, originalText) {
     }, 2000);
 }
 
+function fetchPaymentStatus() {
+    return fetch(@json(route('customer.orders.check-payment-status', $order)), { headers: { Accept: 'application/json' } })
+        .then(response => response.json())
+        .then(data => {
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            }
+            return data;
+        });
+}
+
 function checkPaymentStatus() {
     if (isChecking) return;
-    
+
     isChecking = true;
     const btn = document.getElementById('checkStatusBtn');
     const originalText = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Mengecek...';
     btn.disabled = true;
-    
-    fetch('{{ route("customer.orders.check-payment-status", $order) }}')
-        .then(response => {
-            if (response.redirected) {
-                window.location.href = response.url;
-            } else {
-                return response.json();
-            }
-        })
-        .then(data => {
-            if (data && data.status === 'pending') {
-                btn.innerHTML = '<i class="fas fa-check me-2"></i>Belum Dibayar';
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                    isChecking = false;
-                }, 2000);
-            }
-        })
-        .catch(error => {
-            console.log('Check status error:', error);
+
+    fetchPaymentStatus()
+        .then(data => { btn.textContent = data.status === 'pending' ? 'Belum Dibayar' : data.message; })
+        .catch(() => { btn.textContent = 'Gagal mengecek, coba lagi'; })
+        .finally(() => setTimeout(() => {
             btn.innerHTML = originalText;
             btn.disabled = false;
             isChecking = false;
-        });
+        }, 2000));
 }
 
-// Auto check payment status every 10 seconds
 const checkInterval = setInterval(function() {
     if (!isChecking) {
-        fetch('{{ route("customer.orders.check-payment-status", $order) }}')
-            .then(response => {
-                if (response.redirected) {
-                    clearInterval(checkInterval);
-                    window.location.href = response.url;
-                }
-            })
-            .catch(error => {
-                console.log('Auto check error:', error);
-            });
+        fetchPaymentStatus().catch(() => {});
     }
 }, 10000);
 

@@ -2,359 +2,187 @@
 
 namespace App\Services;
 
-use Midtrans\Config;
-use Midtrans\Snap;
-use Midtrans\Transaction;
-use Midtrans\CoreApi;
+use App\Models\Order;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
+/**
+ * Midtrans Core API client. Without a server key it runs in simulation mode:
+ * it returns clearly fake codes, contacts nobody, and never reports a payment
+ * as received.
+ */
 class MidtransService
 {
-    public function __construct()
+    public const BANKS = ['bca', 'bni', 'bri', 'mandiri', 'permata'];
+
+    public function isSimulation(): bool
     {
-        Config::$serverKey = config('midtrans.server_key');
-        Config::$isProduction = config('midtrans.is_production');
-        Config::$isSanitized = config('midtrans.is_sanitized');
-        Config::$is3ds = config('midtrans.is_3ds');
-        
-        // Set proper cURL options for both development and production
-        Config::$curlOptions = [
-            CURLOPT_SSL_VERIFYHOST => 0,
-            CURLOPT_SSL_VERIFYPEER => false,
-            CURLOPT_TIMEOUT => 60,
-            CURLOPT_CONNECTTIMEOUT => 30,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_FOLLOWLOCATION => true,
+        return empty(config('midtrans.server_key'));
+    }
+
+    /**
+     * @return array{order_id: string, transaction_id: ?string, qr_string: ?string, qr_url: ?string, simulation: bool}
+     */
+    public function createQrisPayment(Order $order): array
+    {
+        $orderId = $this->newOrderId($order);
+
+        if ($this->isSimulation()) {
+            return [
+                'order_id' => $orderId,
+                'transaction_id' => null,
+                'qr_string' => 'SIMULASI PEMBAYARAN ' . $order->order_number,
+                'qr_url' => null,
+                'simulation' => true,
+            ];
+        }
+
+        $response = $this->request('post', '/v2/charge', ['payment_type' => 'qris'] + $this->params($order, $orderId));
+
+        return [
+            'order_id' => $orderId,
+            'transaction_id' => $response['transaction_id'] ?? null,
+            'qr_string' => $response['qr_string'] ?? null,
+            'qr_url' => collect($response['actions'] ?? [])->firstWhere('name', 'generate-qr-code')['url'] ?? null,
+            'simulation' => false,
         ];
-        
-        // Set CA certificate bundle if available (Windows fix)
-        $caPath = ini_get('curl.cainfo');
-        if (empty($caPath) || !file_exists($caPath)) {
-            // Common CA bundle locations
-            $caPaths = [
-                'C:/xampp/php/extras/ssl/cacert.pem',
-                'C:/laragon/etc/ssl/cacert.pem',
-                base_path('cacert.pem'),
-            ];
-            foreach ($caPaths as $path) {
-                if (file_exists($path)) {
-                    Config::$curlOptions[CURLOPT_CAINFO] = $path;
-                    break;
-                }
-            }
-        }
     }
 
-    public function createTransaction($order)
+    /**
+     * @return array{order_id: string, transaction_id: ?string, bank: string, va_number: ?string, biller_code: ?string, simulation: bool}
+     */
+    public function createVaPayment(Order $order, string $bank): array
     {
-        // Load order items with service
-        $order->load('items.service', 'customer.user');
-        
-        // Validate order has items
-        if ($order->items->isEmpty()) {
-            throw new \Exception('Order tidak memiliki item.');
-        }
-        
-        // Get customer info
-        $customer = $order->customer;
-        $user = $customer->user ?? null;
-        
-        // Build item details from order items
-        $itemDetails = [];
-        
-        // Add each order item
-        foreach ($order->items as $item) {
-            $itemDetails[] = [
-                'id' => 'item_' . $item->id,
-                'price' => (int) $item->total_price, // Use total price as single unit
-                'quantity' => 1, // Always 1 since price is already total
-                'name' => $item->item_name ?? ($item->service->name ?? 'Laundry Item'),
-            ];
-        }
-        
-        // Add fees if any
-        if ($order->admin_fee > 0) {
-            $itemDetails[] = [
-                'id' => 'admin_fee',
-                'price' => (int) $order->admin_fee,
-                'quantity' => 1,
-                'name' => 'Biaya Admin',
+        $orderId = $this->newOrderId($order);
+
+        if ($this->isSimulation()) {
+            return [
+                'order_id' => $orderId,
+                'transaction_id' => null,
+                'bank' => $bank,
+                'va_number' => str_pad((string) $order->id, 12, '0', STR_PAD_LEFT),
+                'biller_code' => null,
+                'simulation' => true,
             ];
         }
 
-        if ($order->delivery_fee > 0) {
-            $itemDetails[] = [
-                'id' => 'delivery_fee',
-                'price' => (int) $order->delivery_fee,
-                'quantity' => 1,
-                'name' => 'Biaya Antar',
-            ];
-        }
+        $method = $bank === 'mandiri'
+            ? ['payment_type' => 'echannel', 'echannel' => ['bill_info1' => 'Pembayaran', 'bill_info2' => $order->order_number]]
+            : ['payment_type' => 'bank_transfer', 'bank_transfer' => ['bank' => $bank]];
 
-        if ($order->discount > 0) {
-            $itemDetails[] = [
-                'id' => 'discount',
-                'price' => -(int) $order->discount,
-                'quantity' => 1,
-                'name' => 'Diskon',
-            ];
-        }
-        
-        $params = [
-            'transaction_details' => [
-                'order_id' => $order->order_number,
-                'gross_amount' => (int) $order->final_amount,
-            ],
-            'customer_details' => [
-                'first_name' => $customer->name ?? 'Customer',
-                'email' => $user->email ?? 'customer@laundry.com',
-                'phone' => $customer->phone ?? '08123456789',
-            ],
-            'item_details' => $itemDetails,
+        $response = $this->request('post', '/v2/charge', $method + $this->params($order, $orderId));
+
+        return [
+            'order_id' => $orderId,
+            'transaction_id' => $response['transaction_id'] ?? null,
+            'bank' => $bank,
+            'va_number' => $response['va_numbers'][0]['va_number'] ?? $response['permata_va_number'] ?? $response['bill_key'] ?? null,
+            'biller_code' => $response['biller_code'] ?? null,
+            'simulation' => false,
         ];
+    }
 
-        // Log params for debugging
-        \Log::info('Midtrans Transaction Params:', $params);
-        
-        // Calculate sum for validation
-        $itemSum = array_reduce($itemDetails, function($carry, $item) {
-            return $carry + ($item['price'] * $item['quantity']);
-        }, 0);
-        
-        \Log::info('Item details sum: ' . $itemSum . ', Gross amount: ' . $order->final_amount);
-        
-        // Validate sum matches
-        if ($itemSum != $order->final_amount) {
-            \Log::warning('Item sum mismatch! Adjusting...');
-            // Add adjustment item if there's a mismatch
-            $diff = (int)$order->final_amount - $itemSum;
-            if ($diff != 0) {
-                $itemDetails[] = [
-                    'id' => 'adjustment',
-                    'price' => $diff,
-                    'quantity' => 1,
-                    'name' => 'Penyesuaian',
-                ];
-                $params['item_details'] = $itemDetails;
+    /**
+     * Transaction status as Midtrans names it: pending, settlement, expire, ...
+     */
+    public function transactionStatus(string $midtransOrderId): string
+    {
+        if ($this->isSimulation()) {
+            return 'pending';
+        }
+
+        $response = $this->request('get', '/v2/' . rawurlencode($midtransOrderId) . '/status');
+
+        return $this->effectiveStatus($response);
+    }
+
+    /**
+     * A card capture only counts once the fraud check accepted it.
+     */
+    public function effectiveStatus(array $payload): string
+    {
+        $status = $payload['transaction_status'] ?? 'pending';
+
+        if ($status === 'capture') {
+            return ($payload['fraud_status'] ?? null) === 'accept' ? 'settlement' : 'pending';
+        }
+
+        return $status;
+    }
+
+    /**
+     * Without a server key nothing can be verified, so everything is rejected.
+     */
+    public function hasValidSignature(array $payload): bool
+    {
+        foreach (['order_id', 'status_code', 'gross_amount', 'signature_key'] as $key) {
+            if (!is_string($payload[$key] ?? null)) {
+                return false;
             }
         }
-        
-        try {
-            // Use custom HTTP request to avoid Midtrans SDK cURL issues
-            $response = $this->callMidtransApi($params);
-            \Log::info('Midtrans Snap Response:', (array) $response);
-            return (object) $response;
-        } catch (\Exception $e) {
-            \Log::error('Midtrans Snap::createTransaction Error: ' . $e->getMessage());
-            \Log::error('Error Code: ' . $e->getCode());
-            \Log::error('Error File: ' . $e->getFile() . ':' . $e->getLine());
-            throw $e;
+
+        if ($this->isSimulation()) {
+            return false;
         }
+
+        $expected = hash('sha512', $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . config('midtrans.server_key'));
+
+        return hash_equals($expected, $payload['signature_key']);
     }
 
-    /**
-     * Call Midtrans Snap API directly using Laravel HTTP client
-     * This avoids cURL SSL issues in the Midtrans PHP SDK
-     */
-    private function callMidtransApi($params)
+    // Midtrans rejects a reused order id, so every attempt gets a time suffix.
+    private function newOrderId(Order $order): string
     {
-        $serverKey = config('midtrans.server_key');
-        $isProduction = config('midtrans.is_production');
-        
-        $url = $isProduction 
-            ? 'https://app.midtrans.com/snap/v1/transactions'
-            : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
-        
-        try {
-            $response = \Illuminate\Support\Facades\Http::withBasicAuth($serverKey, '')
-                ->withOptions([
-                    'verify' => false, // Disable SSL verification for development
-                    'timeout' => 60,
-                    'connect_timeout' => 30,
-                ])
-                ->acceptJson()
-                ->asJson()
-                ->post($url, $params);
-            
-            if ($response->successful()) {
-                return $response->json();
-            }
-            
-            $errorBody = $response->json();
-            $errorMessage = $errorBody['error_messages'][0] ?? ($errorBody['status_message'] ?? 'Unknown error');
-            throw new \Exception('Midtrans API Error: ' . $errorMessage);
-            
-        } catch (\Illuminate\Http\Client\ConnectionException $e) {
-            \Log::error('Midtrans Connection Error: ' . $e->getMessage());
-            throw new \Exception('Tidak dapat terhubung ke server Midtrans. Periksa koneksi internet Anda.');
-        }
+        return $order->order_number . '-' . time();
     }
 
-    /**
-     * Create QRIS payment directly
-     */
-    public function createQrisPayment($order, $customOrderId = null)
+    public function orderNumberFrom(string $midtransOrderId): string
     {
-        $order->load('items.service', 'customer');
-        
-        $params = $this->buildTransactionParams($order, $customOrderId);
-        $params['payment_type'] = 'qris';
-        
-        try {
-            return (object) $this->callCoreApi($params);
-        } catch (\Exception $e) {
-            \Log::error('QRIS Payment Error: ' . $e->getMessage());
-            throw new \Exception('Gagal membuat pembayaran QRIS. Silakan coba lagi atau pilih metode pembayaran lain.');
-        }
+        return preg_replace('/-\d{10}$/', '', $midtransOrderId);
     }
 
-    /**
-     * Create VA payment directly
-     */
-    public function createVaPayment($order, $bank = 'bca', $customOrderId = null)
+    private function params(Order $order, string $orderId): array
     {
-        $order->load('items.service', 'customer');
-        
-        $params = $this->buildTransactionParams($order, $customOrderId);
-        $params['payment_type'] = 'bank_transfer';
-        $params['bank_transfer'] = [
-            'bank' => $bank
-        ];
-        
-        try {
-            return (object) $this->callCoreApi($params);
-        } catch (\Exception $e) {
-            \Log::error('VA Payment Error: ' . $e->getMessage());
-            throw new \Exception('Gagal membuat Virtual Account. Silakan coba lagi atau pilih metode pembayaran lain.');
-        }
-    }
+        $order->loadMissing('customer');
 
-    /**
-     * Call Midtrans Core API directly using Laravel HTTP client
-     * This avoids cURL SSL issues in the Midtrans PHP SDK
-     */
-    private function callCoreApi($params)
-    {
-        $serverKey = config('midtrans.server_key');
-        $isProduction = config('midtrans.is_production');
-        
-        $url = $isProduction 
-            ? 'https://api.midtrans.com/v2/charge'
-            : 'https://api.sandbox.midtrans.com/v2/charge';
-        
-        try {
-            $response = \Illuminate\Support\Facades\Http::withBasicAuth($serverKey, '')
-                ->withOptions([
-                    'verify' => false,
-                    'timeout' => 60,
-                    'connect_timeout' => 30,
-                ])
-                ->acceptJson()
-                ->asJson()
-                ->post($url, $params);
-            
-            if ($response->successful()) {
-                return $response->json();
-            }
-            
-            $errorBody = $response->json();
-            $errorMessage = $errorBody['error_messages'][0] ?? ($errorBody['status_message'] ?? 'Unknown error');
-            throw new \Exception('Midtrans Core API Error: ' . $errorMessage);
-            
-        } catch (\Illuminate\Http\Client\ConnectionException $e) {
-            \Log::error('Midtrans Core API Connection Error: ' . $e->getMessage());
-            throw new \Exception('Tidak dapat terhubung ke server Midtrans. Periksa koneksi internet Anda.');
-        }
-    }
-
-    /**
-     * Build transaction parameters
-     */
-    private function buildTransactionParams($order, $customOrderId = null)
-    {
-        $service = $order->items->first()?->service;
-        $serviceName = $service ? $service->name : 'Laundry Service';
-        
-        // Use custom order ID if provided, otherwise use order number
-        $orderId = $customOrderId ?? $order->order_number;
-        
-        $params = [
+        return [
             'transaction_details' => [
                 'order_id' => $orderId,
-                'gross_amount' => (int) $order->final_amount,
+                'gross_amount' => (int) round($order->final_amount),
             ],
-            'customer_details' => [
-                'first_name' => $order->customer->name,
-                'email' => $order->customer->email ?? 'customer@laundry.com',
-                'phone' => $order->customer->phone ?? '08123456789',
-            ],
-            'item_details' => [[
-                'id' => 'service_' . ($service->id ?? 1),
-                'price' => (int) ($order->subtotal ?? $order->total_amount),
-                'quantity' => 1,
-                'name' => $serviceName . ' - ' . ($order->actual_weight ?? $order->total_weight) . ' kg',
-            ]],
+            'customer_details' => array_filter([
+                'first_name' => $order->customer->name ?? 'Pelanggan',
+                'email' => $order->customer->email ?? null,
+                'phone' => $order->customer->phone ?? null,
+            ]),
         ];
-
-        if ($order->admin_fee > 0) {
-            $params['item_details'][] = [
-                'id' => 'admin_fee',
-                'price' => (int) $order->admin_fee,
-                'quantity' => 1,
-                'name' => 'Biaya Admin',
-            ];
-        }
-
-        if ($order->delivery_fee > 0) {
-            $params['item_details'][] = [
-                'id' => 'delivery_fee',
-                'price' => (int) $order->delivery_fee,
-                'quantity' => 1,
-                'name' => 'Biaya Antar',
-            ];
-        }
-
-        if ($order->discount > 0) {
-            $params['item_details'][] = [
-                'id' => 'discount',
-                'price' => -(int) $order->discount,
-                'quantity' => 1,
-                'name' => 'Diskon',
-            ];
-        }
-
-        return $params;
     }
 
-    public function getTransactionStatus($orderId)
+    private function request(string $method, string $path, array $data = []): array
     {
-        $serverKey = config('midtrans.server_key');
-        $isProduction = config('midtrans.is_production');
-        
-        $url = $isProduction 
-            ? "https://api.midtrans.com/v2/{$orderId}/status"
-            : "https://api.sandbox.midtrans.com/v2/{$orderId}/status";
-        
+        $base = config('midtrans.is_production') ? 'https://api.midtrans.com' : 'https://api.sandbox.midtrans.com';
+
         try {
-            $response = \Illuminate\Support\Facades\Http::withBasicAuth($serverKey, '')
-                ->withOptions([
-                    'verify' => false,
-                    'timeout' => 60,
-                    'connect_timeout' => 30,
-                ])
+            $response = Http::withBasicAuth(config('midtrans.server_key'), '')
+                ->timeout(60)
+                ->connectTimeout(30)
                 ->acceptJson()
-                ->get($url);
-            
-            if ($response->successful()) {
-                return (object) $response->json();
-            }
-            
-            $errorBody = $response->json();
-            $errorMessage = $errorBody['error_messages'][0] ?? ($errorBody['status_message'] ?? 'Unknown error');
-            throw new \Exception('Midtrans Status API Error: ' . $errorMessage);
-            
-        } catch (\Illuminate\Http\Client\ConnectionException $e) {
-            \Log::error('Midtrans Status API Connection Error: ' . $e->getMessage());
-            throw new \Exception('Tidak dapat terhubung ke server Midtrans. Periksa koneksi internet Anda.');
+                ->asJson()
+                ->$method($base . $path, $data);
+        } catch (ConnectionException $e) {
+            Log::error('Midtrans connection error: ' . $e->getMessage());
+            throw new \RuntimeException('Tidak dapat terhubung ke server Midtrans.');
         }
+
+        $body = $response->json() ?? [];
+
+        // Midtrans reports many failures as HTTP 200 with an error status_code.
+        if ($response->failed() || (int) ($body['status_code'] ?? 200) >= 400) {
+            Log::error('Midtrans API error', ['status' => $body['status_code'] ?? $response->status(), 'message' => $body['status_message'] ?? null]);
+            throw new \RuntimeException($body['status_message'] ?? 'Midtrans menolak permintaan.');
+        }
+
+        return $body;
     }
 }

@@ -275,9 +275,9 @@
                             <label class="filter-label">Status Pembayaran</label>
                             <select name="payment_status" class="filter-select">
                                 <option value="">Semua Status</option>
-                                <option value="unpaid" {{ $paymentStatus == 'unpaid' ? 'selected' : '' }}>Belum Lunas</option>
-                                <option value="partial" {{ $paymentStatus == 'partial' ? 'selected' : '' }}>Bayar Sebagian</option>
-                                <option value="paid" {{ $paymentStatus == 'paid' ? 'selected' : '' }}>Lunas</option>
+                                @foreach(\App\Models\Order::PAYMENT_STATUSES as $value => $label)
+                                    <option value="{{ $value }}" @selected($paymentStatus === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -387,23 +387,25 @@
                                         @elseif($payment->payment_method == 'ewallet')
                                             <i class="fa-solid fa-wallet"></i> E-Wallet
                                         @else
-                                            {{ ucfirst($payment->payment_method) }}
+                                            {{ ['cod' => 'COD', 'qris' => 'QRIS', 'virtual_account' => 'Virtual Account'][$payment->payment_method] ?? ucfirst($payment->payment_method) }}
                                         @endif
                                     </span>
                                 </td>
-                                <td class="font-semibold">Rp {{ number_format($payment->amount, 0, ',', '.') }}</td>
+                                <td class="font-semibold">
+                                    Rp {{ number_format($payment->amount, 0, ',', '.') }}
+                                    @if($payment->status !== 'paid')
+                                        <div class="small text-muted fw-normal">{{ $payment->status === 'pending' ? 'Belum diterima' : 'Dibatalkan' }}</div>
+                                    @endif
+                                </td>
                                 <td>
                                     @if($payment->order)
                                         @php
-                                            $statusClass = 'completed';
-                                            $statusText = 'Lunas';
-                                            if ($payment->order->payment_status == 'unpaid') {
-                                                $statusClass = 'cancelled';
-                                                $statusText = 'Belum Lunas';
-                                            } elseif ($payment->order->payment_status == 'partial') {
-                                                $statusClass = 'processing';
-                                                $statusText = 'Bayar Sebagian';
-                                            }
+                                            $statusClass = match ($payment->order->payment_status) {
+                                                'lunas' => 'completed',
+                                                'bayar_sebagian', 'menunggu_pembayaran', 'menunggu_verifikasi' => 'processing',
+                                                default => 'cancelled',
+                                            };
+                                            $statusText = $payment->order->payment_status_label;
                                         @endphp
                                         <span class="badge-status badge-status--{{ $statusClass }}">
                                             {{ $statusText }}

@@ -238,25 +238,19 @@
         <h2 class="qris-title">Scan QR Code untuk Membayar</h2>
         <p class="qris-subtitle">Gunakan aplikasi e-wallet favorit Anda</p>
 
-        @php
-            $actions = is_object($response) && isset($response->actions) 
-                ? $response->actions 
-                : (isset($response['actions']) ? $response['actions'] : []);
-        @endphp
-
-        @if(!empty($actions))
-            @foreach($actions as $action)
-                @php
-                    $actionName = is_object($action) ? $action->name : $action['name'];
-                    $actionUrl = is_object($action) ? $action->url : $action['url'];
-                @endphp
-                @if($actionName === 'generate-qr-code')
-                    <div class="qr-code-container">
-                        <img src="{{ $actionUrl }}" alt="QRIS Code">
-                    </div>
-                @endif
-            @endforeach
+        @if($payment['simulation'] ?? false)
+            <div style="background: #fff3cd; color: #664d03; border: 1px solid #ffda6a; border-radius: 8px; padding: 0.875rem; margin-bottom: 1rem; font-size: 0.875rem; font-weight: 600;">
+                SIMULASI: pembayaran online belum aktif. Jangan transfer ke kode ini. Pilih COD atau bayar di outlet.
+            </div>
         @endif
+
+        <div class="qr-code-container">
+            @if($payment['qr_url'] ?? null)
+                <img src="{{ $payment['qr_url'] }}" alt="Kode QRIS">
+            @else
+                <div id="qrCode" style="display: flex; justify-content: center;"></div>
+            @endif
+        </div>
 
         <div class="payment-info">
             <div class="payment-amount">Total Pembayaran</div>
@@ -295,57 +289,48 @@
 </div>
 
 @push('scripts')
+@unless($payment['qr_url'] ?? null)
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+new QRCode(document.getElementById('qrCode'), { text: @json($payment['qr_string'] ?? ''), width: 220, height: 220 });
+</script>
+@endunless
 <script>
 let isChecking = false;
 
+function fetchPaymentStatus() {
+    return fetch(@json(route('customer.orders.check-payment-status', $order)), { headers: { Accept: 'application/json' } })
+        .then(response => response.json())
+        .then(data => {
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            }
+            return data;
+        });
+}
+
 function checkPaymentStatus() {
     if (isChecking) return;
-    
+
     isChecking = true;
     const btn = document.getElementById('checkStatusBtn');
     const originalText = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Mengecek...';
     btn.disabled = true;
-    
-    fetch('{{ route("customer.orders.check-payment-status", $order) }}')
-        .then(response => {
-            if (response.redirected) {
-                window.location.href = response.url;
-            } else {
-                return response.json();
-            }
-        })
-        .then(data => {
-            if (data && data.status === 'pending') {
-                btn.innerHTML = '<i class="fas fa-check me-2"></i>Belum Dibayar';
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                    isChecking = false;
-                }, 2000);
-            }
-        })
-        .catch(error => {
-            console.log('Check status error:', error);
+
+    fetchPaymentStatus()
+        .then(data => { btn.textContent = data.status === 'pending' ? 'Belum Dibayar' : data.message; })
+        .catch(() => { btn.textContent = 'Gagal mengecek, coba lagi'; })
+        .finally(() => setTimeout(() => {
             btn.innerHTML = originalText;
             btn.disabled = false;
             isChecking = false;
-        });
+        }, 2000));
 }
 
-// Auto check payment status every 5 seconds
 const checkInterval = setInterval(function() {
     if (!isChecking) {
-        fetch('{{ route("customer.orders.check-payment-status", $order) }}')
-            .then(response => {
-                if (response.redirected) {
-                    clearInterval(checkInterval);
-                    window.location.href = response.url;
-                }
-            })
-            .catch(error => {
-                console.log('Auto check error:', error);
-            });
+        fetchPaymentStatus().catch(() => {});
     }
 }, 5000);
 

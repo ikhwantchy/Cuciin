@@ -79,15 +79,9 @@
                             <label class="form-label small fw-semibold text-muted text-uppercase">Status Order</label>
                             <select name="status" class="form-select bg-light border-0">
                                 <option value="">Semua Status</option>
-                                <option value="menunggu_penjemputan" {{ $status == 'menunggu_penjemputan' ? 'selected' : '' }}>Menunggu Penjemputan</option>
-                                <option value="sedang_dijemput" {{ $status == 'sedang_dijemput' ? 'selected' : '' }}>Sedang Dijemput</option>
-                                <option value="sedang_ditimbang" {{ $status == 'sedang_ditimbang' ? 'selected' : '' }}>Sedang Ditimbang</option>
-                                <option value="menunggu_pembayaran" {{ $status == 'menunggu_pembayaran' ? 'selected' : '' }}>Menunggu Pembayaran</option>
-                                <option value="dalam_proses" {{ $status == 'dalam_proses' ? 'selected' : '' }}>Dalam Proses</option>
-                                <option value="siap_diantar" {{ $status == 'siap_diantar' ? 'selected' : '' }}>Siap Diantar</option>
-                                <option value="dalam_pengantaran" {{ $status == 'dalam_pengantaran' ? 'selected' : '' }}>Dalam Pengantaran</option>
-                                <option value="selesai" {{ $status == 'selesai' ? 'selected' : '' }}>Selesai</option>
-                                <option value="batal" {{ $status == 'batal' ? 'selected' : '' }}>Dibatalkan</option>
+                                @foreach(\App\Models\Order::STATUSES as $value => $label)
+                                    <option value="{{ $value }}" @selected($status === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -96,10 +90,9 @@
                             <label class="form-label small fw-semibold text-muted text-uppercase">Status Pembayaran</label>
                             <select name="payment_status" class="form-select bg-light border-0">
                                 <option value="">Semua Status</option>
-                                <option value="belum_dibayar" {{ $paymentStatus == 'belum_dibayar' ? 'selected' : '' }}>Belum Dibayar</option>
-                                <option value="menunggu_verifikasi" {{ $paymentStatus == 'menunggu_verifikasi' ? 'selected' : '' }}>Menunggu Verifikasi</option>
-                                <option value="lunas" {{ $paymentStatus == 'lunas' ? 'selected' : '' }}>Lunas</option>
-                                <option value="ditolak" {{ $paymentStatus == 'ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                @foreach(\App\Models\Order::PAYMENT_STATUSES as $value => $label)
+                                    <option value="{{ $value }}" @selected($paymentStatus === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -237,10 +230,10 @@
                         <div class="status-item">
                             <div class="status-label">
                                 <span class="status-dot warning"></span>
-                                <span>Menunggu</span>
+                                <span>Diterima</span>
                             </div>
                             <span class="status-badge warning">
-                                {{ ($statusBreakdown['menunggu_penjemputan'] ?? 0) + ($statusBreakdown['sedang_dijemput'] ?? 0) + ($statusBreakdown['sedang_ditimbang'] ?? 0) + ($statusBreakdown['menunggu_pembayaran'] ?? 0) }}
+                                {{ $statusBreakdown['diterima'] ?? 0 }}
                             </span>
                         </div>
                         <div class="status-item">
@@ -248,14 +241,14 @@
                                 <span class="status-dot primary"></span>
                                 <span>Proses</span>
                             </div>
-                            <span class="status-badge primary">{{ $statusBreakdown['dalam_proses'] ?? 0 }}</span>
+                            <span class="status-badge primary">{{ $statusBreakdown['dalam_pengerjaan'] ?? 0 }}</span>
                         </div>
                         <div class="status-item">
                             <div class="status-label">
                                 <span class="status-dot info"></span>
                                 <span>Siap/Antar</span>
                             </div>
-                            <span class="status-badge info">{{ ($statusBreakdown['siap_diantar'] ?? 0) + ($statusBreakdown['dalam_pengantaran'] ?? 0) }}</span>
+                            <span class="status-badge info">{{ ($statusBreakdown['siap_diambil_diantar'] ?? 0) + ($statusBreakdown['dalam_pengantaran'] ?? 0) }}</span>
                         </div>
                         <div class="status-item">
                             <div class="status-label">
@@ -320,21 +313,13 @@
                                         <td>{{ $mainService }}</td>
                                         <td>{{ $order->employee->name ?? 'N/A' }}</td>
                                         <td>
-                                            <span class="badge bg-{{ 
-                                                $order->status == 'selesai' ? 'success' : 
-                                                (in_array($order->status, ['dalam_proses', 'siap_diantar', 'dalam_pengantaran']) ? 'primary' : 
-                                                (in_array($order->status, ['menunggu_penjemputan', 'sedang_dijemput', 'sedang_ditimbang', 'menunggu_pembayaran']) ? 'warning' : 'danger')) 
-                                            }}">
-                                                {{ ucfirst(str_replace('_', ' ', $order->status)) }}
+                                            <span class="badge bg-{{ $order->status_color }}">
+                                                {{ $order->status_label }}
                                             </span>
                                         </td>
                                         <td>
-                                            <span class="badge bg-{{
-                                                $order->payment_status == 'lunas' ? 'success' :
-                                                ($order->payment_status == 'menunggu_verifikasi' ? 'info' : 
-                                                ($order->payment_status == 'ditolak' ? 'danger' : 'warning'))
-                                            }}">
-                                                {{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                                            <span class="badge bg-{{ $order->payment_status_color }}">
+                                                {{ $order->payment_status_label }}
                                             </span>
                                         </td>
                                         <td class="fw-bold">Rp {{ number_format($order->final_amount, 0, ',', '.') }}</td>

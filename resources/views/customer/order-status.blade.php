@@ -15,22 +15,15 @@
             <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0;">
                 <h3 style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.5rem;">Status Saat Ini</h3>
                 <span class="badge badge-{{ $order->status }}" style="font-size: 1rem; padding: 0.5rem 1rem;">
-                    @switch($order->status)
-                        @case('pending') Menunggu @break
-                        @case('processing') Dikerjakan @break
-                        @case('completed') Selesai @break
-                        @case('delivered') Diantar @break
-                        @case('cancelled') Dibatalkan @break
-                        @default {{ ucfirst($order->status) }}
-                    @endswitch
+                    {{ $order->status_label }}
                 </span>
             </div>
 
             {{-- Payment --}}
             <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0;">
                 <h3 style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.5rem;">Pembayaran</h3>
-                <span class="badge badge-{{ $order->payment_status == 'paid' ? 'completed' : 'pending' }}" style="font-size: 1rem; padding: 0.5rem 1rem;">
-                    {{ ucfirst($order->payment_status) }}
+                <span class="badge badge-{{ $order->payment_status == 'lunas' ? 'completed' : 'pending' }}" style="font-size: 1rem; padding: 0.5rem 1rem;">
+                    {{ $order->payment_status_label }}
                 </span>
             </div>
         </div>
@@ -50,7 +43,7 @@
                         @foreach($order->orderItems as $item)
                             <tr>
                                 <td>{{ $item->service->name }}</td>
-                                <td>{{ $item->quantity }} {{ $item->service->type == 'kg' ? 'Kg' : 'Pcs' }}</td>
+                                <td>{{ $item->amount_label }}</td>
                                 <td>Rp {{ number_format($item->total_price, 0, ',', '.') }}</td>
                             </tr>
                         @endforeach
@@ -66,7 +59,7 @@
         </div>
 
         <div style="text-align: center;">
-            <a href="{{ route('check-status') }}" class="btn-secondary">
+            <a href="{{ route('customer.check-status') }}" class="btn-secondary">
                 <i class="fa-solid fa-search"></i> Cek Pesanan Lain
             </a>
         </div>

@@ -296,6 +296,7 @@ body.admin-body {
 /* Main Content Area */
 .admin-main {
     flex: 1;
+    min-width: 0; /* let wide tables scroll inside their card */
     margin-left: 260px;
     min-height: 100vh;
     display: flex;
@@ -643,6 +644,22 @@ body.admin-body {
 
 .kpi-new-customers .kpi-progress::after {
     background: linear-gradient(90deg, #a855f7, #6366f1);
+}
+
+.kpi-cancelled .kpi-icon {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+.kpi-cancelled .kpi-progress::after {
+    background: linear-gradient(90deg, #f87171, #dc2626);
+}
+
+.kpi-completed .kpi-icon {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+}
+
+.kpi-completed .kpi-progress::after {
+    background: linear-gradient(90deg, #14b8a6, #0f766e);
 }
 
 /* ========================================

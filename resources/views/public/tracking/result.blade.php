@@ -318,10 +318,8 @@
                     <div class="detail-row">
                         <span class="detail-label">{{ $item->service->name ?? $item->item_name ?? 'Layanan' }}</span>
                         <span class="detail-value">
-                            @if($item->total_price)
+                            @if($item->total_price > 0)
                                 Rp {{ number_format($item->total_price, 0, ',', '.') }}
-                            @elseif($item->price_per_unit && $item->quantity)
-                                Rp {{ number_format($item->price_per_unit * $item->quantity, 0, ',', '.') }}
                             @else
                                 Belum dihitung
                             @endif
@@ -363,14 +361,7 @@
                     <div class="info-section">
                         <p class="info-value">{{ $item->service->name ?? $item->item_name ?? 'Layanan' }}</p>
                         <p class="info-label">
-                            @if($item->quantity)
-                                {{ $item->quantity }} item
-                            @else
-                                Belum ditentukan
-                            @endif
-                            @if($item->weight)
-                                • {{ $item->weight }} kg
-                            @endif
+                            {{ $item->amount_label }}
                         </p>
                     </div>
                 @endforeach

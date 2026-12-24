@@ -465,16 +465,7 @@
             <span class="info-label">Status Pembayaran</span>
             <span class="info-value">
                 <span class="status-badge {{ $order->payment_status }}">
-                    @php
-                        $paymentLabels = [
-                            'belum_dihitung' => 'Belum Dihitung',
-                            'belum_dibayar' => 'Belum Dibayar',
-                            'menunggu_verifikasi' => 'Menunggu Verifikasi',
-                            'lunas' => 'Lunas',
-                            'ditolak' => 'Ditolak',
-                        ];
-                    @endphp
-                    {{ $paymentLabels[$order->payment_status] ?? ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                    {{ $order->payment_status_label }}
                 </span>
             </span>
         </div>
@@ -482,13 +473,7 @@
         <div class="info-row">
             <span class="info-label">Metode Pembayaran</span>
             <span class="info-value">
-                @if($order->midtrans_payment_type)
-                    {{ strtoupper($order->midtrans_payment_type) }}
-                @elseif($order->paymentMethod)
-                    {{ $order->paymentMethod->name }}
-                @else
-                    Belum Dipilih
-                @endif
+                {{ $order->payment_method_label }}
             </span>
         </div>
 
@@ -500,29 +485,7 @@
         <div class="info-row">
             <span class="info-label">Estimasi Selesai</span>
             <span class="info-value">
-                @php
-                    // Get max duration from order items
-                    $maxDuration = 0;
-                    
-                    if($order->items && $order->items->count() > 0) {
-                        foreach($order->items as $item) {
-                            if($item->service) {
-                                $duration = $item->service->duration_days ?? 0;
-                                if($duration > $maxDuration) {
-                                    $maxDuration = $duration;
-                                }
-                            }
-                        }
-                    }
-                    
-                    // Calculate estimated completion date
-                    if($order->pickup_date && $maxDuration > 0) {
-                        $estimatedDate = \Carbon\Carbon::parse($order->pickup_date)->addDays($maxDuration);
-                        echo $estimatedDate->format('d M Y') . ' (' . $maxDuration . ' hari)';
-                    } else {
-                        echo '-';
-                    }
-                @endphp
+                {{ $order->estimatedCompletionDate()?->format('d M Y') ?? '-' }}
             </span>
         </div>
     </div>
@@ -546,11 +509,7 @@
                     <div>
                         <div class="item-name">{{ $item->item_name }}</div>
                         <div class="item-detail">
-                            @if($item->service && $item->service->type == 'kg')
-                                {{ $item->quantity }} Kg × Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}
-                            @else
-                                {{ $item->quantity }} Pcs × Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}
-                            @endif
+                            {{ $item->amount_label }} × Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}
                         </div>
                     </div>
                     <div class="item-price">
@@ -569,9 +528,12 @@
             </div>
 
             <!-- Pay Button (if payment needed) -->
-            @if($order->payment_status == 'belum_dibayar')
+            @if($order->canBePaidByCustomer())
+                @if($order->payment_method === 'cod')
+                    <p style="text-align: center; margin: 1rem 0 0.5rem; font-size: 0.875rem; color: #333;">Bayar tunai ke kurir saat pesanan diantar.</p>
+                @endif
                 <a href="{{ route('customer.orders.payment', $order) }}" class="btn-pay">
-                    Bayar Sekarang
+                    {{ $order->payment_method ? 'Ganti Metode Pembayaran' : 'Bayar Sekarang' }}
                 </a>
             @elseif($order->payment_status == 'menunggu_verifikasi')
                 <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1rem;">

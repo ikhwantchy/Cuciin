@@ -128,29 +128,18 @@
                                     </td>
                                     <td class="text-center">
                                         @php
-                                            $statusClass = match($order->status) {
-                                                'menunggu_penjemputan', 'sedang_dijemput', 'sedang_ditimbang' => 'warning',
-                                                'menunggu_pembayaran' => 'info',
-                                                'dalam_proses', 'siap_diantar', 'dalam_pengantaran' => 'primary',
-                                                'selesai' => 'success',
-                                                'batal' => 'danger',
-                                                default => 'secondary'
-                                            };
+                                            $statusClass = $order->status_color;
                                         @endphp
                                         <span class="badge bg-{{ $statusClass }}-subtle text-{{ $statusClass }} border border-{{ $statusClass }}-subtle px-3 py-2 fw-medium">
-                                            {{ ucfirst(str_replace('_', ' ', $order->status)) }}
+                                            {{ $order->status_label }}
                                         </span>
                                     </td>
                                     <td class="text-center">
                                         @php
-                                            $paymentClass = match($order->payment_status) {
-                                                'lunas' => 'success',
-                                                'dibatalkan' => 'danger',
-                                                default => 'warning'
-                                            };
+                                            $paymentClass = $order->payment_status_color;
                                         @endphp
                                         <span class="badge bg-{{ $paymentClass }}-subtle text-{{ $paymentClass }} border border-{{ $paymentClass }}-subtle px-3 py-2 fw-medium">
-                                            {{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                                            {{ $order->payment_status_label }}
                                         </span>
                                     </td>
                                     <td class="text-center">

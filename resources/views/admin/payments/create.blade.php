@@ -99,6 +99,9 @@
                             <option value="ewallet" {{ old('payment_method') == 'ewallet' ? 'selected' : '' }}>
                                 <i class="fa-solid fa-wallet"></i> E-Wallet
                             </option>
+                            @foreach(['cod' => 'COD', 'qris' => 'QRIS', 'virtual_account' => 'Virtual Account'] as $value => $label)
+                                <option value="{{ $value }}" @selected(old('payment_method') === $value)>{{ $label }}</option>
+                            @endforeach
                         </select>
                         @error('payment_method')
                             <span class="form-error">{{ $message }}</span>

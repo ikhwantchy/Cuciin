@@ -153,7 +153,7 @@
                 @foreach($order->items as $item)
                     <tr>
                         <td>{{ $item->item_name }}</td>
-                        <td>{{ $item->quantity }} {{ $item->service && $item->service->type == 'kg' ? 'Kg' : 'Pcs' }}</td>
+                        <td>{{ $item->amount_label }}</td>
                         <td>Rp {{ number_format($item->price_per_unit, 0, ',', '.') }}</td>
                         <td style="text-align: right;">Rp {{ number_format($item->total_price, 0, ',', '.') }}</td>
                     </tr>

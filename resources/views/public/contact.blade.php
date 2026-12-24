@@ -101,7 +101,7 @@
             <a href="{{ route('services') }}" class="btn btn-primary me-2">
                 <i class="fas fa-list"></i> Lihat Layanan
             </a>
-            <a href="{{ route('check-status') }}" class="btn btn-info">
+            <a href="{{ route('customer.check-status') }}" class="btn btn-info">
                 <i class="fas fa-search"></i> Cek Status Pesanan
             </a>
         </div>

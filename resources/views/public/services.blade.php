@@ -48,7 +48,7 @@
 
     <div class="row mt-5">
         <div class="col-12 text-center">
-            <a href="{{ route('check-status') }}" class="btn btn-primary">
+            <a href="{{ route('customer.check-status') }}" class="btn btn-primary">
                 <i class="fas fa-search"></i> Cek Status Pesanan
             </a>
             <a href="{{ route('contact') }}" class="btn btn-success">

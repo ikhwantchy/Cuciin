@@ -27,7 +27,9 @@ class OrderController extends Controller
 
         $orders = $customer->orders()
             ->when($status, function ($query) use ($status) {
-                return $query->where('status', $status);
+                return $status === 'proses'
+                    ? $query->whereIn('status', Order::ACTIVE_STATUSES)
+                    : $query->where('status', $status);
             })
             ->latest()
             ->paginate(10)
@@ -179,16 +181,17 @@ class OrderController extends Controller
         $cancellableStatuses = ['diterima', 'dalam_pengerjaan'];
         $cancellablePaymentStatuses = ['belum_dihitung', 'belum_dibayar'];
         
-        if (!in_array($order->status, $cancellableStatuses) && !in_array($order->payment_status, $cancellablePaymentStatuses)) {
+        if (!in_array($order->status, $cancellableStatuses) || !in_array($order->payment_status, $cancellablePaymentStatuses)) {
             return redirect()->back()
                 ->with('error', 'Pesanan tidak dapat dibatalkan karena sudah diproses.');
         }
 
         // Update order status
         $order->update([
-            'status' => 'dibatalkan',
+            'status' => 'batal',
             'payment_status' => 'dibatalkan',
         ]);
+        $order->payments()->where('status', 'pending')->delete();
 
         return redirect()->route('customer.orders.index')
             ->with('success', 'Pesanan berhasil dibatalkan.');

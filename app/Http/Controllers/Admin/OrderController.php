@@ -9,7 +9,11 @@ use App\Models\Employee;
 use App\Models\Service;
 use App\Models\OrderItem;
 use App\Models\PaymentMethod;
+use App\Services\MidtransService;
+use App\Services\OrderPaymentService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
@@ -78,12 +82,12 @@ class OrderController extends Controller
         return view('admin.orders.create', compact('customers', 'employees', 'services', 'paymentMethods'));
     }
     
-    public function store(Request $request)
+    public function store(Request $request, OrderPaymentService $payments)
     {
         $validated = $request->validate([
             'customer_id' => 'required',
-            'customer_name' => 'required_if:customer_id,new|string|max:255',
-            'customer_phone' => 'required_if:customer_id,new|string|max:20',
+            'customer_name' => 'required_if:customer_id,new|nullable|string|max:255',
+            'customer_phone' => 'required_if:customer_id,new|nullable|string|max:20',
             'customer_address' => 'nullable|string',
             'employee_id' => 'required|exists:employees,id',
             'items' => 'required|array|min:1',
@@ -96,14 +100,14 @@ class OrderController extends Controller
             'delivery_fee' => 'nullable|numeric|min:0',
             'discount' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:500',
-            'status' => 'required|string',
-            'payment_status' => 'required|string',
+            'status' => ['required', Rule::in(array_keys(Order::STATUSES))],
+            'payment_status' => ['required', Rule::in(array_keys(Order::PAYMENT_STATUSES))],
             'payment_method' => 'nullable|string|in:qris,cash',
-            'paid_amount' => 'required_if:payment_method,cash|nullable|numeric|min:0',
+            'paid_amount' => 'nullable|numeric|min:0',
         ]);
 
         try {
-            DB::transaction(function () use ($request, $validated) {
+            DB::transaction(function () use ($validated, $payments) {
                 // Handle customer (new or existing)
                 if ($validated['customer_id'] === 'new') {
                     // Generate customer code: CIIN1712-XXX (fixed prefix, only number increments)
@@ -130,7 +134,7 @@ class OrderController extends Controller
                     $user = \App\Models\User::create([
                         'name' => $validated['customer_name'],
                         'email' => 'walkin_' . time() . '_' . rand(1000, 9999) . '@laundry.local',
-                        'password' => bcrypt('password123'), // Default password
+                        'password' => bcrypt(\Str::random(40)), // Walk-in accounts are not meant to log in
                         'role' => 'customer',
                     ]);
 
@@ -176,14 +180,6 @@ class OrderController extends Controller
                 $discount = $validated['discount'] ?? 0;
                 $finalAmount = $itemsSubtotal + $adminFee + $deliveryFee - $discount;
 
-                // Calculate cash payment details
-                $paidAmount = null;
-                $changeAmount = null;
-                if ($request->payment_method === 'cash' && $request->paid_amount) {
-                    $paidAmount = $request->paid_amount;
-                    $changeAmount = $paidAmount - $finalAmount;
-                }
-
                 // Create order
                 $order = Order::create([
                     'order_number' => 'ORD-' . strtoupper(\Str::random(7)),
@@ -191,7 +187,7 @@ class OrderController extends Controller
                     'employee_id' => $validated['employee_id'],
                     'order_date' => now(),
                     'pickup_date' => $validated['pickup_date'],
-                    'estimated_completion' => $validated['estimated_completion'],
+                    'estimated_completion' => $validated['estimated_completion'] ?? null,
                     'actual_weight' => $totalWeight > 0 ? $totalWeight : null,
                     'price_per_kg' => $avgPricePerKg > 0 ? $avgPricePerKg : null,
                     'subtotal' => $itemsSubtotal,
@@ -200,11 +196,10 @@ class OrderController extends Controller
                     'discount' => $discount,
                     'total_amount' => $itemsSubtotal,
                     'final_amount' => $finalAmount,
-                    'paid_amount' => $paidAmount,
-                    'change_amount' => $changeAmount,
+                    'total_weight' => $totalWeight,
                     'status' => $validated['status'],
-                    'payment_status' => $validated['payment_status'],
-                    'notes' => $validated['notes'],
+                    'payment_status' => 'belum_dihitung',
+                    'notes' => $validated['notes'] ?? null,
                 ]);
 
                 // Create order items
@@ -224,11 +219,16 @@ class OrderController extends Controller
                         'total_price' => $subtotal,
                     ]);
                 }
+
+                $input = \Arr::only($validated, ['status', 'payment_status', 'payment_method', 'paid_amount']);
+                $payments->applyAdminInput($order, $input);
             });
 
             return redirect()->route('admin.orders.index')
                 ->with('success', 'Pesanan berhasil dibuat!');
 
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
             return redirect()->back()
                 ->withInput()
@@ -335,7 +335,9 @@ class OrderController extends Controller
             $order->setAttribute('calculated_estimation', $calculatedEstimated);
         }
 
-        return view('admin.orders.show', compact('order', 'freshPrice'));
+        $employees = Employee::orderBy('name')->get();
+
+        return view('admin.orders.show', compact('order', 'freshPrice', 'employees'));
     }
     
     public function edit(Order $order)
@@ -345,33 +347,39 @@ class OrderController extends Controller
             ->with('info', 'Silakan update status di bagian "Update Status Pesanan" di bawah.');
     }
     
-    public function update(Request $request, Order $order)
+    public function update(Request $request, Order $order, OrderPaymentService $payments)
     {
         $validated = $request->validate([
-            'payment_method_id' => 'nullable|exists:payment_methods,id',
-            'status' => 'required|in:diterima,dalam_pengerjaan,siap_diambil_diantar,dalam_pengantaran,selesai,batal',
-            'payment_status' => 'required|in:belum_dihitung,belum_dibayar,menunggu_verifikasi,lunas,ditolak',
+            'status' => ['required', Rule::in(array_keys(Order::STATUSES))],
+            'payment_status' => ['required', Rule::in(array_keys(Order::PAYMENT_STATUSES))],
             'notes' => 'nullable|string|max:500',
             'payment_method' => 'nullable|string|in:qris,cash',
-            'paid_amount' => 'required_if:payment_method,cash|nullable|numeric|min:0',
+            'paid_amount' => 'nullable|numeric|min:0',
         ]);
-        
-        // Calculate change amount for cash payments
-        if ($request->payment_method === 'cash' && $request->paid_amount) {
-            $validated['paid_amount'] = $request->paid_amount;
-            $validated['change_amount'] = $request->paid_amount - $order->final_amount;
-        } else {
-            // Clear cash payment data if not cash
-            $validated['paid_amount'] = null;
-            $validated['change_amount'] = null;
-        }
-        
-        $order->update($validated);
-        
+
+        DB::transaction(function () use ($order, $validated, $payments) {
+            if (array_key_exists('notes', $validated)) {
+                $order->update(['notes' => $validated['notes']]);
+            }
+            $payments->applyAdminInput($order, \Arr::except($validated, 'notes'));
+        });
+
         return redirect()->route('admin.orders.show', $order)
             ->with('success', 'Status pesanan berhasil diperbarui!');
     }
-    
+
+    /**
+     * Assign the employee who handles or delivers the order. Only that
+     * employee sees it and can confirm its COD payment.
+     */
+    public function assignEmployee(Request $request, Order $order)
+    {
+        $order->update($request->validate(['employee_id' => 'nullable|exists:employees,id']));
+
+        return redirect()->route('admin.orders.show', $order)
+            ->with('success', 'Petugas order berhasil diperbarui.');
+    }
+
     public function updateWeight(Request $request, Order $order)
     {
         $validated = $request->validate([
@@ -447,7 +455,7 @@ class OrderController extends Controller
             'total_amount' => $totalBasePrice,
             'additional_charge' => $additionalCharge,
             'final_amount' => $finalAmount,
-            'status' => 'menunggu_pembayaran',
+            'status' => 'dalam_pengerjaan',
             'payment_status' => 'belum_dibayar',
         ]);
 
@@ -457,94 +465,65 @@ class OrderController extends Controller
     /**
      * Generate QRIS for offline payment
      */
-    public function generateQris(Order $order)
+    public function generateQris(Order $order, MidtransService $midtrans, OrderPaymentService $payments)
     {
-        try {
-            $qrisService = new \App\Services\MidtransQrisService();
-            $result = $qrisService->generateQris($order);
-
-            if ($result['success']) {
-                // Update order with Midtrans transaction details
-                $order->update([
-                    'midtrans_order_id' => $result['data']->order_id ?? null,
-                    'midtrans_transaction_id' => $result['transaction_id'],
-                    'midtrans_payment_type' => 'qris',
-                    'midtrans_transaction_status' => $result['transaction_status'],
-                ]);
-
-                return response()->json([
-                    'success' => true,
-                    'qr_string' => $result['qr_string'],
-                    'transaction_id' => $result['transaction_id'],
-                    'message' => 'QR Code berhasil digenerate!',
-                ]);
-            }
-
-            return response()->json([
-                'success' => false,
-                'message' => $result['message'] ?? 'Gagal generate QR Code',
-            ], 400);
-
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error: ' . $e->getMessage(),
-            ], 500);
+        if ($order->payment_status === 'lunas' || $order->status === 'batal' || $payments->outstanding($order) <= 0) {
+            return response()->json(['success' => false, 'message' => 'Order ini tidak punya tagihan. Simpan berat dan harganya dulu.'], 422);
         }
+
+        try {
+            $payment = $midtrans->createQrisPayment($order);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 502);
+        }
+
+        $payments->choosePending($order, 'qris', [
+            'gateway' => $payment['simulation'] ? 'simulasi' : 'midtrans',
+            'external_id' => $payment['order_id'],
+            'raw_callback' => $payment,
+        ]);
+        $order->update([
+            'payment_method' => 'qris',
+            'payment_status' => 'menunggu_pembayaran',
+            'midtrans_order_id' => $payment['order_id'],
+            'midtrans_transaction_id' => $payment['transaction_id'],
+            'midtrans_payment_type' => 'qris',
+            'midtrans_transaction_status' => 'pending',
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'qr_string' => $payment['qr_string'],
+            'simulation' => $payment['simulation'],
+            'message' => 'QR Code berhasil digenerate!',
+        ]);
     }
 
     /**
      * Check QRIS payment status
      */
-    public function checkQrisStatus(Order $order)
+    public function checkQrisStatus(Order $order, MidtransService $midtrans, OrderPaymentService $payments)
     {
-        try {
-            if (!$order->midtrans_order_id) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Tidak ada transaksi QRIS untuk order ini',
-                ], 400);
-            }
-
-            $qrisService = new \App\Services\MidtransQrisService();
-            $result = $qrisService->checkStatus($order->midtrans_order_id);
-
-            if ($result['success']) {
-                $status = $result['transaction_status'];
-
-                // Update order if payment is successful
-                if (in_array($status, ['capture', 'settlement'])) {
-                    $order->update([
-                        'payment_status' => 'lunas',
-                        'midtrans_transaction_status' => $status,
-                        'midtrans_settlement_time' => now(),
-                        'paid_at' => now(),
-                    ]);
-
-                    return response()->json([
-                        'success' => true,
-                        'status' => 'paid',
-                        'message' => 'Pembayaran berhasil!',
-                    ]);
-                }
-
-                return response()->json([
-                    'success' => true,
-                    'status' => $status,
-                    'message' => 'Status: ' . $status,
-                ]);
-            }
-
-            return response()->json([
-                'success' => false,
-                'message' => $result['message'] ?? 'Gagal cek status',
-            ], 400);
-
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error: ' . $e->getMessage(),
-            ], 500);
+        if ($order->payment_status === 'lunas') {
+            return response()->json(['success' => true, 'status' => 'paid', 'message' => 'Pembayaran berhasil!']);
         }
+
+        if (!$order->midtrans_order_id) {
+            return response()->json(['success' => false, 'message' => 'Tidak ada transaksi QRIS untuk order ini'], 400);
+        }
+
+        try {
+            $status = $midtrans->transactionStatus($order->midtrans_order_id);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 502);
+        }
+
+        if ($status === 'settlement') {
+            $order->update(['midtrans_transaction_status' => $status, 'midtrans_settlement_time' => now()]);
+            $payments->settle($order);
+            $status = 'paid';
+        }
+
+        return response()->json(['success' => true, 'status' => $status, 'message' => 'Status: ' . $status]);
     }
 }

@@ -6,14 +6,41 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
+    const STATUSES = [
+        'diterima' => 'Diterima',
+        'dalam_pengerjaan' => 'Dalam Pengerjaan',
+        'siap_diambil_diantar' => 'Siap Diambil/Diantar',
+        'dalam_pengantaran' => 'Dalam Pengantaran',
+        'selesai' => 'Selesai',
+        'batal' => 'Dibatalkan',
+    ];
+
+    const ACTIVE_STATUSES = ['diterima', 'dalam_pengerjaan', 'siap_diambil_diantar', 'dalam_pengantaran'];
+
+    const PAYMENT_STATUSES = [
+        'belum_dihitung' => 'Belum Dihitung',
+        'belum_dibayar' => 'Belum Dibayar',
+        'menunggu_pembayaran' => 'Menunggu Pembayaran',
+        'menunggu_verifikasi' => 'Menunggu Verifikasi',
+        'bayar_sebagian' => 'Bayar Sebagian',
+        'lunas' => 'Lunas',
+        'ditolak' => 'Ditolak',
+        'gagal' => 'Gagal',
+        'dibatalkan' => 'Dibatalkan',
+    ];
+
+    const UNPAID_STATUSES = ['belum_dibayar', 'menunggu_pembayaran', 'menunggu_verifikasi', 'bayar_sebagian', 'ditolak', 'gagal'];
+
     protected $fillable = [
         'order_number',
         'customer_id',
         'address_id',
         'employee_id',
         'payment_method_id',
+        'payment_method',
         'order_date',
         'pickup_date',
+        'estimated_completion',
         'delivery_date',
         'total_weight',
         'actual_weight',
@@ -109,16 +136,60 @@ class Order extends Model
     // Status label and color for display (NEW 5-status system)
     public function getStatusLabelAttribute()
     {
-        $labels = [
-            'diterima' => 'Diterima',
-            'dalam_pengerjaan' => 'Dalam Pengerjaan',
-            'siap_diambil_diantar' => 'Siap Diambil/Diantar',
-            'dalam_pengantaran' => 'Dalam Pengantaran',
-            'selesai' => 'Selesai',
-            'batal' => 'Dibatalkan',
-        ];
+        return self::STATUSES[$this->status] ?? 'Unknown';
+    }
 
-        return $labels[$this->status] ?? 'Unknown';
+    public function getPaymentStatusLabelAttribute()
+    {
+        return self::PAYMENT_STATUSES[$this->payment_status] ?? 'Unknown';
+    }
+
+    public function getPaymentStatusColorAttribute()
+    {
+        return match ($this->payment_status) {
+            'lunas' => 'success',
+            'ditolak', 'gagal', 'dibatalkan' => 'danger',
+            'menunggu_pembayaran', 'menunggu_verifikasi' => 'info',
+            default => 'warning',
+        };
+    }
+
+    public function getPaymentMethodLabelAttribute()
+    {
+        return match (true) {
+            !$this->payment_method => $this->paymentMethod->name ?? 'Belum Dipilih',
+            $this->payment_method === 'cash' => 'Tunai',
+            $this->payment_method === 'cod' => 'COD (Bayar di Tempat)',
+            str_starts_with($this->payment_method, 'va_') => 'Virtual Account ' . strtoupper(substr($this->payment_method, 3)),
+            default => strtoupper($this->payment_method),
+        };
+    }
+
+    /**
+     * Orders placed by the customer always carry one of their addresses;
+     * orders typed in by an admin never do.
+     */
+    public function isOnline(): bool
+    {
+        return $this->address_id !== null;
+    }
+
+    public function canBePaidByCustomer(): bool
+    {
+        return $this->status !== 'batal'
+            && $this->final_amount > 0
+            && in_array($this->payment_status, ['belum_dibayar', 'menunggu_pembayaran', 'ditolak', 'gagal']);
+    }
+
+    public function estimatedCompletionDate(): ?\Carbon\Carbon
+    {
+        if ($this->estimated_completion) {
+            return \Carbon\Carbon::parse($this->estimated_completion);
+        }
+
+        $hours = $this->items->max(fn ($item) => $item->service->estimated_hours ?? 0);
+
+        return $this->pickup_date && $hours ? \Carbon\Carbon::parse($this->pickup_date)->addHours($hours) : null;
     }
 
     public function getStatusColorAttribute()

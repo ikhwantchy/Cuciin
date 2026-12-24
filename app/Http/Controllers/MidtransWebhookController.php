@@ -3,104 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Services\MidtransService;
+use App\Services\OrderPaymentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class MidtransWebhookController extends Controller
 {
-    /**
-     * Handle Midtrans payment notification webhook
-     */
-    public function handle(Request $request)
+    public function handle(Request $request, MidtransService $midtrans, OrderPaymentService $payments)
     {
-        try {
-            // Get notification data from Midtrans
-            $notification = $request->all();
-            
-            // Log notification for debugging
-            Log::info('Midtrans Notification Received:', $notification);
-            
-            // Verify signature (optional but recommended for security)
-            $serverKey = config('midtrans.server_key');
-            $signatureKey = hash('sha512', 
-                $notification['order_id'] . 
-                $notification['status_code'] . 
-                $notification['gross_amount'] . 
-                $serverKey
-            );
-            
-            if ($notification['signature_key'] !== $signatureKey) {
-                Log::warning('Invalid Midtrans signature');
-                return response()->json(['message' => 'Invalid signature'], 403);
-            }
-            
-            // Get order record by order_number
-            $order = Order::where('order_number', $notification['order_id'])->first();
-            
-            if (!$order) {
-                Log::warning('Order not found:', ['order_id' => $notification['order_id']]);
-                return response()->json(['message' => 'Order not found'], 404);
-            }
-            
-            // Get transaction status
-            $transactionStatus = $notification['transaction_status'];
-            $fraudStatus = $notification['fraud_status'] ?? null;
-            
-            // Update payment status based on Midtrans response
-            if ($transactionStatus == 'capture') {
-                if ($fraudStatus == 'accept') {
-                    // Payment success via credit card
-                    $this->updateOrderPaymentStatus($order, 'lunas', $notification);
-                }
-            } elseif ($transactionStatus == 'settlement') {
-                // Payment success
-                $this->updateOrderPaymentStatus($order, 'lunas', $notification);
-            } elseif ($transactionStatus == 'pending') {
-                // Payment pending
-                $this->updateOrderPaymentStatus($order, 'menunggu_pembayaran', $notification);
-            } elseif ($transactionStatus == 'deny' || $transactionStatus == 'expire' || $transactionStatus == 'cancel') {
-                // Payment failed/cancelled
-                $this->updateOrderPaymentStatus($order, 'gagal', $notification);
-            }
-            
-            return response()->json(['message' => 'Notification processed successfully']);
-            
-        } catch (\Exception $e) {
-            Log::error('Midtrans Webhook Error:', [
-                'message' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+        $payload = $request->all();
+
+        if (!$midtrans->hasValidSignature($payload)) {
+            Log::warning('Midtrans notification rejected: invalid signature');
+
+            return response()->json(['message' => 'Invalid signature'], 403);
+        }
+
+        $order = Order::where('order_number', $midtrans->orderNumberFrom($payload['order_id']))->first();
+
+        if (!$order) {
+            return response()->json(['message' => 'Order not found'], 404);
+        }
+
+        $status = $midtrans->effectiveStatus($payload);
+
+        if ($status === 'settlement') {
+            $order->update([
+                'midtrans_order_id' => $payload['order_id'],
+                'midtrans_transaction_id' => $payload['transaction_id'] ?? null,
+                'midtrans_payment_type' => $payload['payment_type'] ?? null,
+                'midtrans_transaction_status' => $status,
+                'midtrans_settlement_time' => now(),
             ]);
-            
-            return response()->json(['message' => 'Internal server error'], 500);
-        }
-    }
-    
-    /**
-     * Update order payment status
-     */
-    private function updateOrderPaymentStatus(Order $order, string $paymentStatus, array $notification)
-    {
-        $updateData = [
-            'payment_status' => $paymentStatus,
-        ];
+            $payments->settle($order, null, 'Midtrans ' . $payload['order_id']);
+        } elseif ($payload['order_id'] === $order->midtrans_order_id && $order->payment_status !== 'lunas') {
+            // Older attempts may still expire after the customer switched
+            // methods, so only the current attempt may change the order.
+            $order->update(['midtrans_transaction_status' => $status]);
 
-        // If payment is successful, update order status
-        if ($paymentStatus === 'lunas') {
-            $updateData['paid_at'] = now();
-            
-            // Update order status based on current status
-            if (in_array($order->status, ['menunggu_pembayaran', 'sedang_ditimbang'])) {
-                $updateData['status'] = 'sedang_dikerjakan';
+            if (in_array($status, ['deny', 'expire', 'cancel', 'failure'])) {
+                $order->update(['payment_status' => 'gagal']);
             }
         }
 
-        $order->update($updateData);
-        
-        Log::info('Order payment status updated:', [
-            'order_id' => $order->id,
-            'order_number' => $notification['order_id'],
-            'payment_status' => $paymentStatus,
-            'transaction_status' => $notification['transaction_status']
-        ]);
+        return response()->json(['message' => 'OK']);
     }
 }

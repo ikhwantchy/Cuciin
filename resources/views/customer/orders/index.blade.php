@@ -354,8 +354,8 @@
            class="filter-tab {{ !request('status') ? 'active' : '' }}">
             Semua
         </a>
-        <a href="{{ route('customer.orders.index', ['status' => 'dalam_proses']) }}" 
-           class="filter-tab {{ request('status') == 'dalam_proses' ? 'active' : '' }}">
+        <a href="{{ route('customer.orders.index', ['status' => 'proses']) }}" 
+           class="filter-tab {{ request('status') == 'proses' ? 'active' : '' }}">
             Proses
         </a>
         <a href="{{ route('customer.orders.index', ['status' => 'selesai']) }}" 

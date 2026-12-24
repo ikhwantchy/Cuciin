@@ -118,7 +118,7 @@
                         <label for="category" class="form-label">Kategori</label>
                         <input type="text" name="category" id="category" list="categoryList" value="{{ old('category') }}" class="form-input" maxlength="50" placeholder="Sepatu">
                         <datalist id="categoryList">
-                            @foreach(['Sepatu', 'Paket', 'Express', 'Sepatu lain', 'Tas'] as $category)<option value="{{ $category }}">@endforeach
+                            @foreach(['Sepatu', 'Paket', 'Express', 'Tas'] as $category)<option value="{{ $category }}">@endforeach
                         </datalist>
                         <small class="form-hint">Layanan dikelompokkan menurut kategori di beranda dan form pesan</small>
                     </div>

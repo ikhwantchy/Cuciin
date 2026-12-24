@@ -36,7 +36,7 @@
         <div class="order-layout">
             <div>
                 <fieldset class="order-block">
-                    <legend>1. Pilih layanan</legend>
+                    <legend><span class="step-number">1</span>Pilih layanan</legend>
                     @forelse($services->groupBy(fn ($service) => $service->category ?: 'Lainnya') as $category => $group)
                         <h2 class="order-group-title">{{ $category }}</h2>
                         @foreach($group as $service)
@@ -45,7 +45,7 @@
                                 <input type="hidden" name="items[{{ $service->id }}][service_id]" value="{{ $service->id }}">
                                 <div>
                                     <strong>{{ $service->name }}</strong>
-                                    <span>{{ $service->price_from ? 'mulai ' : '' }}Rp {{ number_format($service->price, 0, ',', '.') }}/{{ $service->unit }}</span>
+                                    <span class="service-price">{{ $service->price_from ? 'mulai ' : '' }}Rp {{ number_format($service->price, 0, ',', '.') }}/{{ $service->unit }}</span>
                                     <small class="d-block">{{ $service->description }} Estimasi {{ lcfirst($service->estimate) }}.</small>
                                 </div>
                                 <div class="stepper">
@@ -70,21 +70,23 @@
                 </fieldset>
 
                 <fieldset class="order-block">
-                    <legend>2. Dijemput atau antar sendiri</legend>
+                    <legend><span class="step-number">2</span>Dijemput atau antar sendiri</legend>
                     <div class="choice-row">
                         <label class="choice">
                             <input type="radio" name="handover" value="pickup" @checked($handover === 'pickup')>
-                            <span>Dijemput kurir<small>{{ \App\Models\SiteSetting::get('pickup_area') }}</small></span>
+                            <i class="fa-solid fa-motorcycle"></i>
+                            <span><strong>Dijemput kurir</strong><small>{{ \App\Models\SiteSetting::get('pickup_area') }}</small></span>
                         </label>
                         <label class="choice">
                             <input type="radio" name="handover" value="dropoff" @checked($handover === 'dropoff')>
-                            <span>Antar sendiri ke outlet<small>{{ \App\Models\SiteSetting::get('address') }}</small></span>
+                            <i class="fa-solid fa-store"></i>
+                            <span><strong>Antar sendiri ke outlet</strong><small>{{ \App\Models\SiteSetting::get('address') }}</small></span>
                         </label>
                     </div>
                 </fieldset>
 
                 <fieldset class="order-block">
-                    <legend>3. Jadwal dan alamat</legend>
+                    <legend><span class="step-number">3</span>Jadwal dan alamat</legend>
                     <div class="row g-3 mb-3">
                         <div class="col-sm-6">
                             <label class="form-label" for="pickup_date" data-pickup-label="Tanggal jemput" data-dropoff-label="Rencana datang ke outlet">Tanggal jemput</label>
@@ -107,12 +109,12 @@
                                 @foreach($addresses as $address)
                                     <label class="choice">
                                         <input type="radio" name="address_id" value="{{ $address->id }}" @checked((int) $addressId === $address->id)>
-                                        <span>{{ $address->label }}<small>{{ $address->full_address }}</small></span>
+                                        <span><strong>{{ $address->label }}</strong><small>{{ $address->full_address }}</small></span>
                                     </label>
                                 @endforeach
                                 <label class="choice">
                                     <input type="radio" name="address_id" value="" @checked($isNewAddress)>
-                                    <span>Alamat baru</span>
+                                    <span><strong>Alamat baru</strong><small>Isi di bawah</small></span>
                                 </label>
                             </div>
                         @endif
@@ -142,21 +144,28 @@
                 </fieldset>
 
                 <fieldset class="order-block">
-                    <legend>4. Catatan (opsional)</legend>
+                    <legend><span class="step-number">4</span>Catatan (opsional)</legend>
                     <textarea class="form-control" name="notes" rows="3" maxlength="500" aria-label="Catatan" placeholder="Contoh: ada noda getah di sepatu kiri">{{ $value('notes') }}</textarea>
                 </fieldset>
             </div>
 
             <aside class="order-summary" aria-live="polite">
-                <h2 class="h5 fw-bold">Ringkasan</h2>
-                <ul id="summaryItems"></ul>
-                <div class="summary-total"><span id="totalLabel">Total</span><span id="total">Rp 0</span></div>
-                <p class="small text-muted" id="summaryNote"></p>
-                <button type="submit" class="btn btn-primary btn-lg w-100" id="submitOrder">{{ $customer ? 'Buat Pesanan' : 'Lanjut' }}</button>
-                @unless($customer)
-                    <p class="small text-muted mt-2 mb-0">Setelah ini kamu masuk atau daftar akun. Isian di atas tetap tersimpan.</p>
-                @endunless
+                <div class="order-summary-head">Ringkasan</div>
+                <div class="order-summary-body">
+                    <ul id="summaryItems"></ul>
+                    <div class="summary-total"><span id="totalLabel">Total</span><span id="total">Rp 0</span></div>
+                    <p class="summary-note" id="summaryNote"></p>
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="submitOrder">{{ $customer ? 'Buat Pesanan' : 'Lanjut' }}</button>
+                    @unless($customer)
+                        <p class="summary-note mt-2 mb-0">Setelah ini kamu masuk atau daftar akun. Isian di atas tetap tersimpan.</p>
+                    @endunless
+                </div>
             </aside>
+        </div>
+
+        <div class="order-bar" @if($customer) style="--order-bar-offset: 56px;" @endif>
+            <div><span id="barLabel">Total</span><strong id="barTotal">Rp 0</strong></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="submitOrderBar">{{ $customer ? 'Buat Pesanan' : 'Lanjut' }}</button>
         </div>
     </form>
 </div>
@@ -195,11 +204,14 @@
         });
 
         document.getElementById('total').textContent = rupiah(total);
+        document.getElementById('barTotal').textContent = rupiah(total);
         document.getElementById('totalLabel').textContent = needsCheck ? 'Perkiraan' : 'Total';
+        document.getElementById('barLabel').textContent = needsCheck ? 'Perkiraan' : 'Total';
         document.getElementById('summaryNote').textContent = !count ? 'Belum ada layanan dipilih.'
             : needsCheck ? 'Ada layanan "mulai dari". Harga akhir muncul setelah barang kami cek, baru kamu bayar.'
             : 'Harga pasti. Kamu bisa langsung bayar setelah pesanan dibuat.';
         document.getElementById('submitOrder').disabled = !count;
+        document.getElementById('submitOrderBar').disabled = !count;
     }
 
     function updateHandover() {
@@ -224,7 +236,7 @@
     });
     form.addEventListener('input', updateSummary);
     form.addEventListener('change', updateHandover);
-    form.addEventListener('submit', () => { document.getElementById('submitOrder').disabled = true; });
+    form.addEventListener('submit', () => { document.getElementById('submitOrder').disabled = true; document.getElementById('submitOrderBar').disabled = true; });
     // Coming back with the browser's back button must not leave the button locked.
     window.addEventListener('pageshow', () => { updateSummary(); updateHandover(); });
     updateSummary();

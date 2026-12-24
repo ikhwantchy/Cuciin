@@ -435,7 +435,7 @@
             
             <div class="visual-content">
                 <div class="visual-icon">
-                    <i class="fas fa-chart-pie"></i>
+                    <i class="fas fa-shoe-prints"></i>
                 </div>
                 <h2 class="visual-title">Terhubung dengan setiap pesanan.</h2>
                 <p class="visual-text">

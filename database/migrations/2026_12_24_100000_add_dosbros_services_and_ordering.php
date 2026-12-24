@@ -16,7 +16,7 @@ return new class extends Migration
         ['Paket Family', 500000, 'Paket', false, '3-5 hari', 120, 'Cuci 10 pasang sepatu sekaligus.'],
         ['Sameday', 85000, 'Express', false, 'Kurang dari 12 jam', 12, 'Cuci sepatu selesai di hari yang sama.'],
         ['Nextday', 65000, 'Express', false, '24 jam', 24, 'Cuci sepatu selesai keesokan harinya.'],
-        ['Kids / Flat Shoes / Heels', 45000, 'Sepatu lain', false, '2-3 hari', 72, 'Sepatu anak, flat shoes, dan heels.'],
+        ['Kids / Flat Shoes / Heels', 45000, 'Sepatu', false, '2-3 hari', 72, 'Sepatu anak, flat shoes, dan heels.'],
         ['Ransel', 50000, 'Tas', false, '2-3 hari', 72, 'Cuci tas ransel harian.'],
         ['Tas Gunung / Carrier', 65000, 'Tas', true, '3-5 hari', 120, 'Cuci tas gunung dan carrier.'],
         ['Tas Wanita', 70000, 'Tas', true, '3-5 hari', 120, 'Perawatan tas wanita sesuai bahannya.'],

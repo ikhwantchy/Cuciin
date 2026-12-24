@@ -24,7 +24,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark site-nav">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
-                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Shoes" width="87" height="60">
+                <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Shoes" width="75" height="52">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka menu">
                 <span class="navbar-toggler-icon"></span>
@@ -36,13 +36,13 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('track-order') }}">Lacak Pesanan</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#kontak">Kontak</a></li>
                 </ul>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 pt-3 pt-lg-0">
                     @auth
                         <a href="{{ url('/dashboard') }}" class="btn btn-outline-light">Akun Saya</a>
                     @else
                         <a href="{{ route('login') }}" class="btn btn-outline-light">Masuk</a>
                     @endauth
-                    <a href="{{ route('order.form') }}" class="btn btn-light fw-semibold">Pesan</a>
+                    <a href="{{ route('order.form') }}" class="btn btn-light">Pesan Sekarang</a>
                 </div>
             </div>
         </div>
@@ -53,17 +53,31 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
-            <div>
-                <strong>Dosbros Shoes</strong><br>
-                {{ $site['address'] }}<br>
-                {{ $site['hours'] }}
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <img src="{{ asset('images/logo-dosbros.png') }}" alt="Dosbros Shoes" width="87" height="60" class="mb-3">
+                    <p class="mb-0">{{ $site['address'] }}<br>{{ $site['hours'] }}</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Halaman</h4>
+                    <ul>
+                        <li><a href="{{ route('home') }}#layanan">Layanan & harga</a></li>
+                        <li><a href="{{ route('order.form') }}">Pesan</a></li>
+                        <li><a href="{{ route('track-order') }}">Lacak pesanan</a></li>
+                        <li><a href="{{ route('login') }}">Masuk</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h4>Hubungi kami</h4>
+                    <ul>
+                        <li><a href="{{ \App\Models\SiteSetting::whatsappUrl() }}" target="_blank" rel="noopener">WhatsApp {{ $site['whatsapp'] }}</a></li>
+                        <li><a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></li>
+                        <li><a href="{{ route('guest-chat') }}">Chat dengan admin</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="text-md-end">
-                <a href="{{ \App\Models\SiteSetting::whatsappUrl() }}" target="_blank" rel="noopener">WhatsApp {{ $site['whatsapp'] }}</a><br>
-                <a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a><br>
-                &copy; {{ date('Y') }} Dosbros
-            </div>
+            <div class="footer-bottom">&copy; {{ date('Y') }} Dosbros Shoes</div>
         </div>
     </footer>
 
